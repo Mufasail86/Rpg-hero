@@ -1,4 +1,5 @@
 import type { Ability } from "../types";
+import { CHAMPION_CAUSES, DEVOTION_SPELLS } from "./champion-devotion";
 import heritages from "./generated/pf-heritages.json";
 import paths from "./generated/pf-paths.json";
 
@@ -103,12 +104,12 @@ interface ClassRow {
   kit: string[];
 }
 
-function klass(row: Omit<ClassRow, "short" | "featLevel1" | "classDc" | "spellRank" | "feats" | "kit" | "choices"> & { choices?: ClassRow["choices"]; spell?: ClassRow["spell"] }): ClassRow {
+function klass(row: Omit<ClassRow, "short" | "featLevel1" | "classDc" | "spellRank" | "feats" | "kit" | "choices"> & { choices?: ClassRow["choices"]; spell?: ClassRow["spell"]; spellRank?: string }): ClassRow {
   return {
     ...row,
     short: "Импортировано, перевод не вычитан",
     classDc: "trained",
-    spellRank: row.spell ? "trained" : "untrained",
+    spellRank: row.spellRank ?? (row.spell ? "trained" : "untrained"),
     featLevel1: false,
     choices: row.choices ?? [],
     feats: [],
@@ -169,8 +170,21 @@ export const MORE_CLASSES: ClassRow[] = [
     extraSkills: 2,
     attacks: martial,
     armor: { unarmored: "trained", light: "trained", medium: "trained", heavy: "trained" },
-    features: [{ name: "Обет", info: `${DRAFT}Реакция защищает союзника или карает врага. Причина и божество пишутся в памятке. Урон реакции лист не считает.`, short: "Черновик" }],
-    info: "Тяжёлые доспехи и воинское оружие. Заклинания преданности в ячейки не кладутся: это черновик.",
+    spellRank: "trained",
+    choices: [
+      {
+        id: "cause",
+        title: "Дело",
+        options: CHAMPION_CAUSES.map((cause) => ({ id: cause.id, name: cause.name, info: cause.info })),
+      },
+      {
+        id: "devotion",
+        title: "Заклинание преданности",
+        options: DEVOTION_SPELLS.map((spell) => ({ id: spell.id, name: spell.name, info: `${spell.hint}. ${spell.info}` })),
+      },
+    ],
+    features: [{ name: "Обет", info: "Дело ниже задаёт реакцию поборника. Аура — 15 футов. Урон и сопротивление реакции лист сам не считает: числа написаны в выбранном деле.", short: "Реакция дела" }],
+    info: "Тяжёлые доспехи и воинское оружие. На 1 уровне выберите дело и одно заклинание преданности. Это фокус, а не ячейка: запас — 1 очко, сложность считает Харизма. Заклинание само повышается до половины уровня. Аура поборника — 15 футов.",
   }),
   klass({
     id: "investigator",
@@ -273,6 +287,12 @@ export const MORE_CLASSES: ClassRow[] = [
 
 const PATH_ROWS = paths as { classId: string; source: string; title: string; options: { id: string; name: string; info: string }[] }[];
 const FEAT_AT_1 = new Set(["alchemist", "barbarian", "champion", "investigator", "monk", "swashbuckler"]);
+const champion = MORE_CLASSES.find((job) => job.id === "champion");
+if (champion) {
+  champion.info = champion.info.replace(DRAFT, "");
+  champion.short = "10 хитов, щит и заклинание преданности";
+}
+
 for (const job of MORE_CLASSES) {
   if (FEAT_AT_1.has(job.id)) job.featLevel1 = true;
   const path = PATH_ROWS.find((row) => row.classId === job.id);

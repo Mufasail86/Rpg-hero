@@ -28,7 +28,9 @@ describe("полный список ORC", () => {
     expect(ANCESTRIES).toHaveLength(38);
     expect(CLASSES).toHaveLength(28);
     expect(ANCESTRIES.map((item) => item.name)).toEqual(expect.arrayContaining(["Автоматон", "Котолюд", "Холо", "Людоящер", "Крысолюд", "Пробуждённое животное"]));
-    expect(CLASSES.map((item) => item.name)).toEqual(expect.arrayContaining(["Защитник", "Следователь", "Колдун", "Экстрасенс", "Рунотворец"]));
+    expect(CLASSES.map((item) => item.name)).toEqual(expect.arrayContaining(["Защитник", "Следователь", "Магус", "Экстрасенс", "Рунотворец"]));
+    expect(CLASSES.find((item) => item.id === "magus")?.name).toBe("Магус");
+    expect(CLASSES.some((item) => item.id !== "magus" && item.name === "Колдун")).toBe(false);
     expect(ANCESTRIES.some((item) => item.id === "kitsune")).toBe(false);
     expect(CLASSES.some((item) => item.id === "kineticist")).toBe(false);
     expect(EXCLUDED.some((item) => item.id === "kineticist" && item.license === "OGL")).toBe(true);

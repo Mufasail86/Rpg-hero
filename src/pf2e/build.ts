@@ -1,3 +1,4 @@
+import { championChoiceName } from "../data/champion-devotion";
 import { archetypeLegal, CARD_BY_ID, gatesOk, isArchetypeFeat, isDedication } from "../data/cards";
 import { FEAT_BY_ID, FEAT_INDEX, pathGroup, pathOption, type PathOption } from "../data/pf-index";
 import { curseMax, curseMods, doctrineOptions, monkSaveOptions, resolveRanks } from "./progression";
@@ -280,6 +281,8 @@ export function derive(input: DeriveInput): Derived {
   const dex = mod(scores.dex.score);
   const wis = mod(scores.wis.score);
   const key = mod(scores[progress.keyAbility].score);
+  const spellAbility: Ability = progress.classId === "champion" ? "cha" : progress.keyAbility;
+  const spellMod = mod(scores[spellAbility].score);
   const toughness = taken.has("toughness");
   const fleet = taken.has("fleet");
   const drained = input.conditions?.drained ?? 0;
@@ -469,10 +472,10 @@ export function derive(input: DeriveInput): Derived {
     skills,
     classDc: classDc == null ? null : { value: classDc, rank: classRank, formula: line("Классовая СЛ", classDc, [`10`, `${ABILITY_NAME[progress.keyAbility]} ${fmt(key)}`, proficiencyPhrase(classRank, level)]), aside: [] },
     spell: ranksNow.spell === "untrained" ? null : {
-      value: 10 + key + rankBonus(ranksNow.spell, level) - statusPenalty,
+      value: 10 + spellMod + rankBonus(ranksNow.spell, level) - statusPenalty,
       rank: ranksNow.spell,
-      formula: line("СЛ заклинаний", 10 + key + rankBonus(ranksNow.spell, level) - statusPenalty, [`10`, `${ABILITY_NAME[progress.keyAbility]} ${fmt(key)}`, proficiencyPhrase(ranksNow.spell, level)]),
-      aside: [],
+      formula: line("СЛ заклинаний", 10 + spellMod + rankBonus(ranksNow.spell, level) - statusPenalty, [`10`, `${ABILITY_NAME[spellAbility]} ${fmt(spellMod)}`, proficiencyPhrase(ranksNow.spell, level)]),
+      aside: progress.classId === "champion" ? ["Заклинания преданности считают сложность по Харизме, даже если ключ класса — Сила или Ловкость."] : [],
     },
     attacks,
     armorRank,
@@ -720,6 +723,7 @@ export function choiceCaption(choice: { pick: string; source: string; detail?: R
     ?? SKILLS.find((skill) => skill.id === choice.pick)?.name
     ?? pathOption(choice.source, choice.pick)?.name
     ?? optionsForSlot(choice.source).find((option) => option.pick === choice.pick)?.name
+    ?? championChoiceName(choice.pick)
     ?? (choice.pick.startsWith("lore:") ? "знание" : "выбор");
   if (!choice.detail) return named;
   const bits = Object.values(choice.detail).map(detailWord).filter((word) => word.length > 0);

@@ -1,3 +1,4 @@
+import { devotionInst } from "./data/champion-devotion";
 import { versatileIds } from "./data/catalog";
 import { reminderFromClass } from "./reminder";
 import { VERSATILE } from "./data/versatile";
@@ -1144,7 +1145,7 @@ function build2(d: Draft, scores: Record<Ability, number>): Character {
   const ancestryHp = heritage?.hp ?? (custom ? Number(d.customAncestry.hp) || 8 : ancestry?.hp ?? 8);
   const key = classKey(d) ?? "str";
   const spellcasting = spellcasting2(d);
-  const focus = cls?.id === "druid" || c(d, "doctrine") === "cloister" || (cls?.id === "wizard" && c(d, "school") !== "unified") || c(d, "classFeat") === "gravity-weapon" ? { max: 1, current: 1 } : null;
+  const focus = cls?.id === "druid" || cls?.id === "champion" || c(d, "doctrine") === "cloister" || (cls?.id === "wizard" && c(d, "school") !== "unified") || c(d, "classFeat") === "gravity-weapon" ? { max: 1, current: 1 } : null;
   return {
     id: uid(),
     system: "pf2e",
@@ -1205,7 +1206,7 @@ function build2(d: Draft, scores: Record<Ability, number>): Character {
     weaponRanks: attacks,
     perceptionRank: cls?.perception ?? "trained",
     classDcRank: cls?.classDc ?? "trained",
-    spellRank: cls?.spell ? cls.spellRank : "untrained",
+    spellRank: cls?.id === "champion" ? "trained" : cls?.spell ? cls.spellRank : "untrained",
     thiefDamage: c(d, "racket") === "thief",
     resources: [],
     pendingAsi: false,
@@ -1275,6 +1276,9 @@ function spellcasting2(d: Draft): Character["spellcasting"] {
     return { kind: "prepared", ability: d.customClass.key, listName: d.customClass.caster, cantripLimit: 5, prepareLimit: 2, knownLimit: 10 };
   }
   const cls = CL2.find((x) => x.id === d.classId);
+  if (cls?.id === "champion") {
+    return { kind: "known", ability: "cha", listName: "преданность", cantripLimit: 0, prepareLimit: 0, knownLimit: 99 };
+  }
   if (!cls?.spell) return null;
   const spontaneous = cls.id === "bard" || cls.id === "sorcerer" || cls.id === "oracle";
   const kind = spontaneous ? "known" : cls.id === "wizard" ? "book" : "prepared";
@@ -1298,6 +1302,9 @@ function collectSpells(d: Draft, system: "dnd5e" | "pf2e"): SpellInst[] {
   } else if (d.classId === "bard") {
     const anthem = SP2.find(spell => spell.id === "courageous-anthem");
     if (anthem) spells.push(pfSpellInst(anthem));
+  } else if (d.classId === "champion") {
+    const devotion = devotionInst(c(d, "devotion"));
+    if (devotion) spells.push(devotion);
   }
   return spells;
 }

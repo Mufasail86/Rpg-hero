@@ -81,7 +81,7 @@ CLASS_RU = {
     "sorcerer": "Чародей",
     "exemplar": "Экземплар",
     "psychic": "Экстрасенс",
-    "magus": "Колдун",
+    "magus": "Магус",
     "champion": "Поборник",
     "rogue": "Плут",
 }

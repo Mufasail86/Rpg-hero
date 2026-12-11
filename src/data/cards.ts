@@ -2,6 +2,7 @@ import cards from "./generated/pf-cards.json";
 import { polishDuration, polishName, polishProse } from "./voice";
 import traits from "./generated/pf-traits.json";
 import features from "./generated/pf-class-features.json";
+import { polishPrereqNote } from "./prereq-note";
 import { reviewedPfText } from "./pf-reviewed-text";
 
 export interface CardGate {
@@ -58,7 +59,7 @@ export const CARDS = (cards as RuleCard[]).map((card) => {
     ...card,
     name: checked?.name ?? polishName(card.name, card.originalName),
     summary: checked?.summary ?? polishProse(card.summary),
-    prereqNote: checked?.prereqNote ?? card.prereqNote,
+    prereqNote: checked?.prereqNote ?? polishPrereqNote(card.prereqNote),
     duration: card.duration ? polishDuration(card.duration) : card.duration,
     heightened: checked?.heightened ?? (card.heightened ? polishProse(card.heightened) : card.heightened),
   };
