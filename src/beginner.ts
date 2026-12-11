@@ -6,6 +6,7 @@ import {
   creationMasteryOptions,
   creationSpellOptions,
   fixedSkills,
+  gearPreview,
   scoresOf,
   skillNeed,
   spellBudget,
@@ -20,7 +21,7 @@ import {
   SKILLS as SK2,
   backgroundById,
 } from "./data/pf2e";
-import { CLASSES as CL5, SKILLS as SK5 } from "./data/dnd5e";
+import { CLASSES as CL5, SKILLS as SK5, itemById as item5 } from "./data/dnd5e";
 import {
   type Ability,
   type Draft,
@@ -896,6 +897,29 @@ function fillSkills(draft: Draft): Partial<Draft> {
   return { multi: { ...draft.multi, skills } };
 }
 
+/** Оружие из набора класса, происхождения и покупок. Надетое идёт первым, затем другое ближнее, затем дальнобойное, метательное — в конце. */
+function masteryFromGear(draft: Draft): string[] {
+  const cls = CL5.find((item) => item.id === draft.classId);
+  const gearMode = draft.gearMode || cls?.packages[0]?.id || "";
+  const preview = gearPreview({ ...draft, gearMode });
+  if (!preview.ok) return [];
+  const rows = preview.items.flatMap((item) => {
+    const weapon = item5(item.id)?.weapon;
+    if (!weapon?.mastery) return [];
+    return [{ id: item.id, equipped: Boolean(item.equipped), ranged: Boolean(weapon.ranged), thrown: Boolean(weapon.thrown) }];
+  });
+  const rank = (row: (typeof rows)[number]) => (row.equipped ? 0 : row.ranged ? 2 : row.thrown ? 3 : 1);
+  rows.sort((a, b) => rank(a) - rank(b));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const row of rows) {
+    if (seen.has(row.id)) continue;
+    seen.add(row.id);
+    out.push(row.id);
+  }
+  return out;
+}
+
 function fillFeats(draft: Draft): Partial<Draft> {
   const choices = { ...draft.choices };
   const multi = { ...draft.multi };
@@ -903,9 +927,14 @@ function fillFeats(draft: Draft): Partial<Draft> {
     const cls = CL5.find((item) => item.id === draft.classId);
     if (cls?.fightingStyle && !choices.style) choices.style = "defense";
     if (cls?.mastery) {
-      const weapons = ["longsword", "longbow", "greatsword", "shortsword", "dagger", "mace"];
-      const allowed = creationMasteryOptions(draft).map(item => item.id);
-      multi.mastery = [...new Set([...(multi.mastery ?? []), ...weapons, ...allowed].filter(id => allowed.includes(id)))].slice(0, cls.mastery);
+      const allowed = creationMasteryOptions(draft).map((item) => item.id);
+      const carried = masteryFromGear(draft).filter((id) => allowed.includes(id));
+      const current = multi.mastery ?? [];
+      const alreadyMatches = current.length === cls.mastery && new Set(current).size === current.length && current.every((id) => carried.includes(id));
+      if (!alreadyMatches) {
+        const kept = current.filter((id) => carried.includes(id));
+        multi.mastery = [...new Set([...kept, ...carried, ...allowed])].slice(0, cls.mastery);
+      }
     }
     if (cls?.expertise && (multi.expertise ?? []).length !== cls.expertise) {
       const have = [...new Set([...fixedSkills(draft), ...(draft.multi.skills ?? [])])];

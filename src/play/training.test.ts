@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createCharacter } from "../create";
 import { starterDraft } from "../beginner";
-import { actionBlock, criticalFormula, damageFormula, equipTraining, newTraining, rollDice, trainingAction, trainingGear, trainingStats, type TrainingConfig, type Roll } from "./training";
+import { actionBlock, criticalFormula, damageFormula, equipTraining, formulaBounds, newTraining, rollDice, trainingAction, trainingGear, trainingStats, type TrainingConfig, type Roll } from "./training";
 
 const config: TrainingConfig = { place: "arena", difficulty: "easy", enemy: "guard" };
 function hero(system: "pf2e" | "dnd5e" = "pf2e") {
@@ -97,6 +97,17 @@ describe("учебный бой", () => {
     const lost = trainingAction(real, { ...newTraining(real, config), hp: 1, distance: 5 }, config, "end", 0, rolls(20, 10));
     expect(lost.status).toBe("lost"); expect(lost.hp).toBe(0);
     expect(newTraining(real, config).hp).toBe(trainingStats(real).hp);
+  });
+  it("страж уровня 1 переживает один удар, в том числе критический", () => {
+    const real = hero();
+    const state = newTraining(real, config);
+    const formula = damageFormula(trainingStats(real).weapons[0].damage)!;
+    const bounds = formulaBounds(formula);
+    expect(state.enemyMax).toBeGreaterThan(bounds.max * 2);
+    const hits = Math.ceil(state.enemyMax / bounds.average);
+    expect(hits).toBeGreaterThanOrEqual(3);
+    expect(hits).toBeLessThanOrEqual(6);
+    expect(formulaBounds(`1d6+${Math.floor(real.level / 3)}`).max).toBeLessThan(state.hp);
   });
   it("манекен не отвечает, кость 1 D&D промахивается при большом бонусе", () => {
     const real = hero("dnd5e"); const dummy = { ...config, enemy: "dummy" as const };

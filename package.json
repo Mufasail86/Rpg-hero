@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@dice-roller/rpg-dice-roller": "^5.5.1",
+    "@dice-roller/rpg-dice-roller": "^5.5.4",
     "lucide-react": "^1.78.0",
     "pathfinding": "^0.4.18",
     "react": "^19.1.0",
@@ -23,7 +23,7 @@
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5",
-    "vitest": "^3.1.3"
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
   }
 }

@@ -108,10 +108,39 @@ export function equipTraining(hero: Character, weaponId: string, armorId: string
   return copy;
 }
 
+/** Минимум, максимум и среднее арифметической формулы вроде 1d8+4. */
+export function formulaBounds(formula: string): { min: number; max: number; average: number } {
+  let min = 0, max = 0, average = 0;
+  const body = formula.replace(/(\d+)d(\d+)/g, (_, count: string, sides: string) => {
+    const n = Number(count), d = Number(sides);
+    min += n; max += n * d; average += n * (d + 1) / 2;
+    return "0";
+  });
+  for (const flat of body.match(/[+-]?\d+/g) ?? []) {
+    const n = Number(flat);
+    min += n; max += n; average += n;
+  }
+  return { min, max, average };
+}
+
+/**
+ * Здоровье учебного противника.
+ * Раньше брали 70% хитов героя: у воина 1 уровня Pathfinder это 15, а критический удар длинным мечом (до 24) убивал стража одним попаданием.
+ * Страж должен пережить один удар, включая критический, и всё же пасть за короткий бой.
+ */
+export function trainingFoeHp(heroHp: number, rawDamage: string, difficulty: TrainingDifficulty, system: Character["system"]): number {
+  const plain = damageFormula(rawDamage) ?? "1d6";
+  const span = formulaBounds(plain);
+  const critMax = system === "pf2e" ? span.max * 2 : formulaBounds(criticalFormula(plain, system)).max;
+  const rounds = difficulty === "easy" ? 2 : difficulty === "hard" ? 4 : 3;
+  const perRound = Math.ceil(span.average * (system === "pf2e" ? 1.5 : 1));
+  return Math.max(critMax + 1, perRound * rounds, Math.round(heroHp * (difficulty === "easy" ? 1 : difficulty === "hard" ? 1.35 : 1.15)));
+}
+
 export function newTraining(hero: Character, config: TrainingConfig): TrainingState {
   const stats = trainingStats(hero);
   const power = config.difficulty === "easy" ? -2 : config.difficulty === "hard" ? 2 : 0;
-  const enemyMax = Math.max(8, Math.round(stats.hp * (config.difficulty === "easy" ? 0.7 : config.difficulty === "hard" ? 1.4 : 1)));
+  const enemyMax = trainingFoeHp(stats.hp, stats.weapons[0]?.damage ?? "1d6", config.difficulty, hero.system);
   const attack = stats.weapons[0]?.attack ?? 3;
   return { round: 1, hp: stats.hp, enemyHp: enemyMax, enemyMax, enemyAc: Math.max(10, attack + 10 + power), enemyAttack: stats.ac - 11 + power, distance: config.enemy === "dummy" ? 5 : 20, pf: emptyCombat(), dnd: emptyDndCombat(), movement: stats.speed, defending: false, status: "active", log: ["Тренировка началась. Здоровье, вещи и опыт настоящего героя не меняются. Первый ход ваш."], hint: "Сначала оцените дистанцию: до ближнего удара нужно подойти, дальним оружием можно атаковать издалека." };
 }

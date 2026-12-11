@@ -66,6 +66,21 @@ describe("готовые герои новичка", () => {
     };
     expect(validateStep(filled, "review")).toBeNull();
   });
+
+  it("«выбрать за меня» ставит мастерство на оружие, которое герой носит", () => {
+    const draft = blankDraft();
+    draft.system = "dnd5e";
+    draft.edition = "dnd-2024";
+    draft.name = "Страж";
+    draft.ancestryId = "human";
+    draft.backgroundId = "soldier";
+    draft.classId = "fighter";
+    draft.gearMode = "a";
+    const feats = fillStep(draft, "feats");
+    expect(feats.multi?.mastery).toEqual(["greatsword", "flail", "shortbow"]);
+    expect(feats.multi?.mastery).not.toContain("longsword");
+    expect(feats.multi?.mastery).not.toContain("longbow");
+  });
 });
 
 describe("выбор народа", () => {

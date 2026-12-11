@@ -19,6 +19,7 @@ import { skillRows } from "../rules";
 import { TacticalEffects } from "./tactical-effects";
 import { useTacticalPlayback } from "./tactical-playback";
 import { TacticalResources } from "./tactical-resources";
+import { arenaCellMin, arenaCellSize, arenaScrollToFit, arenaTokenInset } from "./arena-layout";
 
 function guest(system: Character["system"], role: BeginnerRole, name: string): Character {
   const made = createCharacter(starterDraft(system, role, name).draft);
@@ -66,7 +67,7 @@ function TacticalTable({ source, onRunning, openChoices }: { source: Character; 
   const [tab, setTab] = useState<Tab>("move"); const [target, setTarget] = useState("guard");
   const [targets, setTargets] = useState<string[]>([]); const [point, setPoint] = useState<Cell | null>(null); const [hover, setHover] = useState<Cell | null>(null);
   const [spellId, setSpell] = useState(""); const [action, setAction] = useState<Extract<TacticalIntent, { type: "action" }>["action"]>("defend");
-  const [step, setStep] = useState(false); const [zoom, setZoom] = useState(() => typeof innerWidth !== "undefined" && innerWidth < 600 ? 28 : 44);
+  const [step, setStep] = useState(false); const viewportWidth = typeof innerWidth !== "undefined" ? innerWidth : 1200; const [zoom, setZoom] = useState(() => arenaCellSize(viewportWidth)); const tokenInset = arenaTokenInset(viewportWidth); const mapScroll = useRef<HTMLDivElement>(null); const framed = useRef(false);
   const [pending, setPending] = useState<Pending | null>(null); const [typed, setTyped] = useState(""); const [error, setError] = useState("");
   const [dice, setDice] = useState("1к20"); const [save, setSave] = useState<SaveKey>(source.system === "pf2e" ? "ref" : "dex"); const [dc, setDc] = useState(14);
   const [gm, setGm] = useState(false); const [condition, setCondition] = useState<EffectId>("prone");
@@ -104,6 +105,23 @@ function TacticalTable({ source, onRunning, openChoices }: { source: Character; 
   }, []);
   useEffect(() => { if (state) try { sessionStorage.setItem(storageKey, JSON.stringify({ source: sourceSignature, preferences: { weapon: weaponId, spare: equippedSpare, armor: armorId, shield, prepared, setup }, state })); } catch { /* стол работает без хранилища */ } }, [state, sourceSignature, storageKey, weaponId, equippedSpare, armorId, shield, prepared, setup]);
   useEffect(() => { if (pending) dialogInput.current?.focus(); }, [pending]);
+  useEffect(() => { if (!state) framed.current = false; }, [state]);
+  useEffect(() => {
+    const scroller = mapScroll.current;
+    if (!state || framed.current || !scroller) return;
+    const tokens = [...scroller.querySelectorAll<HTMLElement>(".tactical-token")];
+    if (!tokens.length) return;
+    const origin = scroller.getBoundingClientRect();
+    const box = tokens.reduce((acc, token) => {
+      const rect = token.getBoundingClientRect();
+      const left = rect.left - origin.left + scroller.scrollLeft;
+      const top = rect.top - origin.top + scroller.scrollTop;
+      return { left: Math.min(acc.left, left), top: Math.min(acc.top, top), right: Math.max(acc.right, left + rect.width), bottom: Math.max(acc.bottom, top + rect.height) };
+    }, { left: Infinity, top: Infinity, right: 0, bottom: 0 });
+    const frame = arenaScrollToFit({ width: scroller.clientWidth, height: scroller.clientHeight }, box);
+    scroller.scrollTo(frame);
+    framed.current = true;
+  }, [state, zoom]);
   function run(intent?: TacticalIntent, values: number[] = []) {
     if (playback.busy) return;
     setError(""); const traces: { formula: string; total: number; label: string }[] = []; const raw = battleRoller(manual, values);
@@ -166,13 +184,13 @@ function TacticalTable({ source, onRunning, openChoices }: { source: Character; 
     {!state && <>{startBlock && <div className="warn stack" id="training-start-block"><span>{startBlock.message}</span><button type="button" className="btn" onClick={openChoices}>Исправить выбор</button></div>}
       <button type="button" className="btn primary tactical-start-button" disabled={!!startBlock} aria-describedby={startBlock ? "training-start-block" : undefined} data-testid="tactical-start" onClick={() => run()}>{setup.scenario === "dummy" ? "Тренироваться на манекенах" : "Начать схватку"}</button></>}
     {state && player && <>
-      <div className="tactical-toolbar"><div><b>{hero.name} · {hero.level} уровень · {map.title}</b><span role="status">Раунд {state.round} · {playback.busy ? `Действует ${state.actors.find(row => row.id === playback.actor)?.name ?? "участник боя"}` : state.status === "won" ? "Победа" : state.status === "lost" ? "Поражение" : "Ваш ход"}</span></div><div className="tactical-tool-buttons"><button type="button" className="icon-btn" title={coordinates ? "Скрыть координаты клеток" : "Показать координаты клеток"} aria-label="Координаты клеток" aria-pressed={coordinates} data-testid="map-coordinates" onClick={() => setCoordinates(!coordinates)}><Grid2X2 size={18} /></button><button type="button" className="icon-btn" title="Анимация атак и заклинаний" aria-label="Анимация атак и заклинаний" aria-pressed={effects} onClick={() => setEffects(!effects)}><Sparkles size={18} /></button><button type="button" className="icon-btn" title="Новая схватка и настройки" aria-label="Начать заново" onClick={reset}><RotateCcw size={18} /></button><label className="tactical-zoom"><ZoomIn size={16} /><input aria-label="Размер клеток" type="range" min={28} max={72} step={4} value={zoom} onChange={event => setZoom(Number(event.target.value))} /></label></div></div>
+      <div className="tactical-toolbar"><div><b>{hero.name} · {hero.level} уровень · {map.title}</b><span role="status">Раунд {state.round} · {playback.busy ? `Действует ${state.actors.find(row => row.id === playback.actor)?.name ?? "участник боя"}` : state.status === "won" ? "Победа" : state.status === "lost" ? "Поражение" : "Ваш ход"}</span></div><div className="tactical-tool-buttons"><button type="button" className="icon-btn" title={coordinates ? "Скрыть координаты клеток" : "Показать координаты клеток"} aria-label="Координаты клеток" aria-pressed={coordinates} data-testid="map-coordinates" onClick={() => setCoordinates(!coordinates)}><Grid2X2 size={18} /></button><button type="button" className="icon-btn" title="Анимация атак и заклинаний" aria-label="Анимация атак и заклинаний" aria-pressed={effects} onClick={() => setEffects(!effects)}><Sparkles size={18} /></button><button type="button" className="icon-btn" title="Новая схватка и настройки" aria-label="Начать заново" onClick={reset}><RotateCcw size={18} /></button><label className="tactical-zoom"><ZoomIn size={16} /><input aria-label="Размер клеток" type="range" min={arenaCellMin(viewportWidth)} max={72} step={4} value={zoom} onChange={event => setZoom(Number(event.target.value))} /></label></div></div>
       {setup.scenario === "dummy" && <div className="tactical-dummy-notice"><span>Манекены не двигаются и не отвечают.</span><button type="button" className="btn" onClick={() => { reset(); setSetup({ ...setup, scenario: "duel", ally: "none" }); }}>Перейти к живому противнику</button></div>}
       <p className="tactical-light-status" hidden={environment.light === "bright" && !environment.torch}>{environment.light === "bright" ? "Яркий свет" : environment.light === "dim" ? "Сумрак" : "Полная темнота"} · {environment.vision === "character" ? hero.senses : environment.vision === "normal" ? "Обычное зрение" : environment.vision === "low-light" ? "Сумеречное зрение" : "Тёмное зрение"}{environment.torch ? " · факел включён" : ""}</p>
       <details className="tactical-order"><summary>Очередь ходов</summary><div className="tactical-initiative" aria-label="Порядок ходов">{state.order.map(id => { const actor = state.actors.find(row => row.id === id)!; return <button type="button" key={id} className={`${currentActor(state).id === id ? "active" : ""} ${actor.hp === 0 ? "down" : ""}`} onClick={() => setTarget(id)}><img src={actor.portrait} alt="" /><span>{actor.name}<small>Инициатива {actor.initiative}</small></span><b>{actor.hp}</b></button>; })}</div></details>
       <div className="tactical-layout" data-testid="tactical-layout" data-replaying={playback.busy}><section className="tactical-play-area">
         <div className="tactical-economy" data-testid="tactical-economy"><div className="tactical-vitals"><span><Heart size={16} />{player.hp}/{player.maxHp}</span><span><Shield size={16} />КБ {effectiveAc(player, hero.system)}</span></div><TacticalResources hero={hero} actor={player} perAction={stats.perAction} /></div>
-        <div className="tactical-map-scroll" data-testid="tactical-map-scroll"><div className={`tactical-map ${setup.map}`} role="group" aria-label="Карта боя, одна клетка 5 футов" data-testid="tactical-map" style={{ "--cell": `${zoom}px`, gridTemplateColumns: `repeat(${map.width}, var(--cell))`, backgroundImage: `url("${import.meta.env.BASE_URL}art/tactical/${setup.map}.webp")` } as CSSProperties}>
+        <div className="tactical-map-scroll" data-testid="tactical-map-scroll" ref={mapScroll}><div className={`tactical-map ${setup.map}`} role="group" aria-label="Карта боя, одна клетка 5 футов" data-testid="tactical-map" style={{ "--cell": `${zoom}px`, gridTemplateColumns: `repeat(${map.width}, var(--cell))`, backgroundImage: `url("${import.meta.env.BASE_URL}art/tactical/${setup.map}.webp")` } as CSSProperties}>
           <div className="tactical-night-layer" aria-hidden="true" hidden={!nightPath} style={{ clipPath: nightPath ? `path("${nightPath}")` : "inset(100%)" }} />
           {map.tiles.flatMap((row, y) => row.map((tile, x) => {
             const cell = { x, y }, sight = actorSight(viewState!, hero, player, cell), actor = viewState!.actors.find(row => sameCell(row.pos, cell) && (row.id === "hero" || sight.visible)), inPath = path?.path.some(row => sameCell(row, cell)), inArea = area.some(row => sameCell(row, cell));
@@ -183,7 +201,7 @@ function TacticalTable({ source, onRunning, openChoices }: { source: Character; 
               {inPath && !actor && <span className="path-dot" />}
             </button>;
           }))}
-          {viewState!.actors.filter(actor => actor.id === "hero" || actorSight(viewState!, hero, player, actor.pos).visible).map(actor => <button type="button" key={actor.id} data-testid={`token-${actor.id}`} title={actor.name} aria-label={actor.name} className={`tactical-token ${actor.team} ${target === actor.id ? "selected" : ""} ${actor.hp === 0 ? "down" : ""} ${actorSight(viewState!, hero, player, actor.pos).monochrome ? "nightvision" : ""}`} style={{ transform: `translate(${(actor.pos.x + .09) * zoom}px, ${(actor.pos.y + .09) * zoom}px)` }} onClick={() => choose(actor.pos)} draggable={actor.id === "hero" && ready} onDragStart={event => event.dataTransfer.setData("text/plain", actor.id)}><img src={actor.portrait} alt="" /><span className="token-name">{actor.name}</span><span className="token-hp" style={{ width: `${100 * actor.hp / actor.maxHp}%` }} />{actor.effects.length > 0 && <span className="token-effects" title={actor.effects.map(row => `${EFFECTS[row.id]} ${row.value}`).join(", ")}>{actor.effects.length}</span>}</button>)}
+          {viewState!.actors.filter(actor => actor.id === "hero" || actorSight(viewState!, hero, player, actor.pos).visible).map(actor => <button type="button" key={actor.id} data-testid={`token-${actor.id}`} title={actor.name} aria-label={actor.name} className={`tactical-token ${actor.team} ${target === actor.id ? "selected" : ""} ${actor.hp === 0 ? "down" : ""} ${actorSight(viewState!, hero, player, actor.pos).monochrome ? "nightvision" : ""}`} style={{ transform: `translate(${(actor.pos.x + tokenInset) * zoom}px, ${(actor.pos.y + tokenInset) * zoom}px)` }} onClick={() => choose(actor.pos)} draggable={actor.id === "hero" && ready} onDragStart={event => event.dataTransfer.setData("text/plain", actor.id)}><img src={actor.portrait} alt="" /><span className="token-name">{actor.name}</span><span className="token-hp" style={{ width: `${100 * actor.hp / actor.maxHp}%` }} />{actor.effects.length > 0 && <span className="token-effects" title={actor.effects.map(row => `${EFFECTS[row.id]} ${row.value}`).join(", ")}>{actor.effects.length}</span>}</button>)}
           <TacticalEffects batch={playback.batch} cell={zoom} state={viewState!} hero={hero} enabled={effects} />
         </div></div>
         <div className="tactical-map-legend"><span>Клетка · 5 футов</span><span>Пунктир · путь</span><span>Бирюзовый · дальность</span><span>Красный · область</span>

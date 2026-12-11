@@ -5,7 +5,7 @@ import { createCharacter } from "../create";
 import { tutorialSpellPool, tutorialSpells } from "../data/tutorial-spells";
 import { battleMap, findPath, gridDistance, lineOfSight, pathCost } from "./tactical-map";
 import { RollRequired, battleRoller, executeTactical, heroActor, lightExtraDamage, movePreview, rollBounds, runeHint, spellArea, startTactical, type BattleRoller, type TacticalSetup, type TacticalState } from "./tactical";
-import { equipTraining, ownedTrainingWeapons, trainingStats } from "./training";
+import { damageFormula, equipTraining, formulaBounds, ownedTrainingWeapons, trainingStats } from "./training";
 import type { Character } from "../types";
 import { readTacticalSave } from "./tactical-storage";
 import { skillRows } from "../rules";
@@ -326,5 +326,21 @@ describe("заклинания, эффекты и спасброски", () => {
   it("не смешивает старые редакции с новым договором стола", () => {
     const row = hero("dnd5e"); row.rules = { ...row.rules!, edition: "dnd-2014" };
     expect(() => start(row)).toThrow("2024");
+  });
+  it("учебный страж зала испытаний не падает от одного критического удара воина 1 уровня", () => {
+    const row = hero("pf2e");
+    const arena: TacticalSetup = { map: "arena", scenario: "duel", difficulty: "easy", ally: "none" };
+    const state = startTactical(row, arena, battleRoller(true, [18, 2]));
+    const guard = state.actors.find(actor => actor.id === "guard")!;
+    guard.pos = { x: 3, y: 6 };
+    const formula = damageFormula(trainingStats(row).weapons[0].damage)!;
+    const maxCrit = formulaBounds(formula).max * 2;
+    expect(guard.maxHp).toBeGreaterThan(maxCrit);
+    const struck = executeTactical(row, state, { type: "attack", target: "guard", weapon: 0 }, battleRoller(true, [20, maxCrit]));
+    const after = struck.actors.find(actor => actor.id === "guard")!;
+    expect(after.hp).toBeGreaterThan(0);
+    expect(after.hp).toBe(guard.maxHp - maxCrit);
+    expect(struck.status).toBe("active");
+    expect(formulaBounds(guard.damage).max).toBeLessThan(heroActor(state).maxHp);
   });
 });
