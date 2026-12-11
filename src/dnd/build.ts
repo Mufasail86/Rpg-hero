@@ -1,4 +1,5 @@
 import { CLASSES, EPIC_BOONS, fullSlots, GENERAL_FEATS, halfSlots, ITEMS, MASTERY, ORIGIN_FEATS, pactSlots, SKILLS, SPECIES, STYLE_FEATS } from "../data/dnd5e";
+import { class2014, proficient2014 } from "../data/dnd2014";
 import type { RulesEdition } from "../data/editions";
 import {
   ABILITY_NAME,
@@ -64,7 +65,8 @@ const ASI_LEVELS: Record<string, number[]> = {
   rogue: [4, 8, 10, 12, 16],
 };
 
-function classSkillCount(classId: string): number {
+function classSkillCount(classId: string, edition: RulesEdition): number {
+  if (edition === "dnd-2014") return class2014(classId)?.skillCount ?? 2;
   return CLASSES.find((item) => item.id === classId)?.skillCount ?? 2;
 }
 
@@ -84,10 +86,10 @@ export function slotsForProgress(progress: DndProgress, level: number): Slot[] {
     if (at <= level) slots.push({ id, level: at, source, label });
   };
   if (edition !== "dnd-2014" && progress.backgroundId !== "custom") push("origin-feat", 1, "feat", "Черта происхождения");
-  if (speciesPicksSkill(progress.speciesId)) push("skill-species", 1, "skill", "Навык народа");
-  const skills = classSkillCount(progress.classId);
+  if (edition !== "dnd-2014" && speciesPicksSkill(progress.speciesId)) push("skill-species", 1, "skill", "Навык народа");
+  const skills = classSkillCount(progress.classId, edition);
   for (let i = 0; i < skills; i += 1) push(`skill-class-${i}`, 1, "skill", "Навык класса");
-  const expertise = CLASSES.find((item) => item.id === progress.classId)?.expertise ?? 0;
+  const expertise = (edition === "dnd-2014" ? class2014(progress.classId)?.expertise : CLASSES.find((item) => item.id === progress.classId)?.expertise) ?? 0;
   for (let i = 0; i < expertise; i += 1) push(`expertise-${i}`, 1, "expertise", "Экспертиза");
   if (progress.classId === "fighter") push("style-1", 1, "style", "Боевой стиль");
   if (progress.classId === "fighter" && progress.subclassId === "champion") push("style-7", 7, "style", "Второй боевой стиль чемпиона");
@@ -95,7 +97,7 @@ export function slotsForProgress(progress: DndProgress, level: number): Slot[] {
     for (let i = 0; i < 3; i += 1) push(`lore-skill-${i}`, 3, "skill", "Навык коллегии знаний");
     push("lore-expertise", 3, "expertise", "Экспертиза коллегии знаний");
   }
-  const mastery = progress.classId === "fighter" ? masteryCount(level) : (CLASSES.find((item) => item.id === progress.classId)?.mastery ?? 0);
+  const mastery = edition === "dnd-2014" ? 0 : progress.classId === "fighter" ? masteryCount(level) : (CLASSES.find((item) => item.id === progress.classId)?.mastery ?? 0);
   if (mastery > 0) {
     for (let i = 0; i < mastery; i += 1) {
       const at = i < 3 ? 1 : i === 3 ? 4 : i === 4 ? 10 : 16;
@@ -103,7 +105,8 @@ export function slotsForProgress(progress: DndProgress, level: number): Slot[] {
     }
   }
   for (const at of ASI_LEVELS[progress.classId] ?? [4, 8, 12, 16]) push(`asi-${at}`, at, "asi", "Повышение характеристик или черта");
-  push("epic-19", 19, "epic", "Эпический дар");
+  if (edition === "dnd-2014") push("asi-19", 19, "asi", "Повышение характеристик");
+  else push("epic-19", 19, "epic", "Эпический дар");
   return slots;
 }
 
@@ -113,7 +116,7 @@ export function deriveProgress(progress: DndProgress, items: ItemInst[], conditi
   const skills = new Map<string, "untrained" | "proficient" | "expertise">();
   const styles: string[] = [];
   const feats = new Set<string>();
-  if (progress.backgroundId === "soldier") feats.add("savage");
+  if ((progress.edition ?? "dnd-2024") !== "dnd-2014" && progress.backgroundId === "soldier") feats.add("savage");
   for (const id of BACKGROUND_SKILLS[progress.backgroundId] ?? []) skills.set(id, "proficient");
   for (const id of progress.grantedSkills ?? []) if (SKILLS.some(skill => skill.id === id)) skills.set(id, "proficient");
   if (!BACKGROUND_SKILLS[progress.backgroundId]) {
@@ -308,6 +311,10 @@ function deriveNumbers(input: NumberInput): DndDerived {
   } else if (input.unarmored === "monk" && !shield) {
     ac = 10 + dex + wis;
     acParts.push("10", `Ловкость ${fmt(dex)}`, `Мудрость ${fmt(wis)}`);
+  } else if (input.edition === "dnd-2014" && input.classId === "sorcerer" && input.subclassId === "draconic") {
+    ac = 13 + dex + shieldAc;
+    acParts.push("13", `Ловкость ${fmt(dex)}`);
+    if (shieldAc) acParts.push(`щит ${fmt(shieldAc)}`);
   } else {
     ac = 10 + dex + shieldAc;
     acParts.push("10", `Ловкость ${fmt(dex)}`);
@@ -325,7 +332,7 @@ function deriveNumbers(input: NumberInput): DndDerived {
   if (alert) initParts.push(`бдительный ${fmt(pb)}`);
   if (penalty) initParts.push(`истощение −${penalty}`);
   const initAside: string[] = [];
-  if (input.classId === "fighter" && input.subclassId === "champion" && level >= 3) {
+  if ((input.edition ?? "dnd-2024") !== "dnd-2014" && input.classId === "fighter" && input.subclassId === "champion" && level >= 3) {
     initAside.push("Замечательный атлет: преимущество на инициативу. К числу оно не прибавляется.");
   }
 
@@ -351,7 +358,7 @@ function deriveNumbers(input: NumberInput): DndDerived {
     else parts.push("не владеет");
     if (penalty) parts.push(`истощение −${penalty}`);
     const aside: string[] = [];
-    if (skill.id === "athletics" && input.subclassId === "champion" && level >= 3) aside.push("Замечательный атлет: преимущество на Атлетику. Число то же.");
+    if ((input.edition ?? "dnd-2024") !== "dnd-2014" && skill.id === "athletics" && input.subclassId === "champion" && level >= 3) aside.push("Замечательный атлет: преимущество на Атлетику. Число то же.");
     if (skill.id === "stealth" && armor?.armor?.stealth) aside.push("Помеха от доспеха. Число то же.");
     if (input.flags.includes("poisoned") || input.flags.includes("frightened")) aside.push("Отравление или испуг дают помеху на проверки. Модификатор не режется.");
     skills[skill.id] = { value, formula: line(skill.name, value, parts), aside, ability: skill.ability, rank, name: skill.name };
@@ -362,7 +369,7 @@ function deriveNumbers(input: NumberInput): DndDerived {
     const weapon = item.weapon!;
     const abilityMod = weapon.ranged && !weapon.thrown ? dex : weapon.attr === "dex" ? dex : weapon.attr === "finesse" ? Math.max(str, dex) : str;
     const abilityName = weapon.ranged && !weapon.thrown ? "Ловкость" : weapon.attr === "finesse" && dex > str ? "Ловкость" : weapon.attr === "dex" ? "Ловкость" : "Сила";
-    const proficient = weaponProficient(input.classId, weapon, input.edition);
+    const proficient = weaponProficient(input.classId, weapon, input.edition, item.catalogId);
     const magic = item.magicBonus ?? 0;
     const archery = input.styles.includes("archery") && weapon.ranged ? 2 : 0;
     let attack = abilityMod + (proficient ? pb : 0) + magic + archery - penalty;
@@ -385,7 +392,7 @@ function deriveNumbers(input: NumberInput): DndDerived {
       uid: item.uid,
       name: item.name,
       equipped: item.equipped,
-      traits: [weapon.traits, weapon.mastery ? MASTERY[weapon.mastery]?.name : ""].filter(Boolean).join(", "),
+      traits: [weapon.traits, input.edition === "dnd-2014" ? "" : weapon.mastery ? MASTERY[weapon.mastery]?.name : ""].filter(Boolean).join(", "),
       ranged: Boolean(weapon.ranged),
       attack: { value: attack, formula: line(item.name, attack, parts), aside },
       damage,
@@ -404,10 +411,10 @@ function deriveNumbers(input: NumberInput): DndDerived {
   if (input.classId === "fighter" && level >= 10 && input.subclassId === "champion") {
     issues.push({ kind: "limit", message: "Герой войны сам выдаёт вдохновение в бою. На постоянные модификаторы это не влияет." });
   }
-  if (input.classId === "fighter" && level >= 2) {
+  if ((input.edition ?? "dnd-2024") !== "dnd-2014" && input.classId === "fighter" && level >= 2) {
     issues.push({ kind: "limit", message: "Тактический ум тратит Второе дыхание на проверку, а не на хиты. Постоянный модификатор навыка от этого не растёт." });
   }
-  if (["fighter", "barbarian", "rogue"].includes(input.classId)) {
+  if ((input.edition ?? "dnd-2024") !== "dnd-2014" && ["fighter", "barbarian", "rogue"].includes(input.classId)) {
     issues.push({ kind: "limit", message: "Свойства мастерства оружия не входят в постоянный модификатор атаки." });
   }
   if (!["fighter", "barbarian", "monk", "rogue", "cleric", "wizard", "bard", "druid", "paladin", "ranger", "sorcerer", "warlock"].includes(input.classId) && input.classId !== "custom") {
@@ -598,11 +605,11 @@ function resourcesOf(classId: string, level: number, subclassId: string, edition
   if (classId === "fighter") {
     const wind = edition === "dnd-2014" ? 1 : level >= 10 ? 4 : level >= 4 ? 3 : 2;
     list.push({ id: "wind", name: "Второе дыхание", max: wind, info: "Бонусное действие: 1d10 + уровень воина хитов. Короткий отдых возвращает одно." });
-    if (level >= 2) list.push({ id: "surge", name: "Всплеск действий", max: level >= 17 ? 2 : 1, info: "Ещё одно действие в этот ход, кроме магии. Не чаще одного раза за ход." });
-    if (level >= 9) list.push({ id: "indomitable", name: "Несгибаемость", max: level >= 17 ? 3 : level >= 13 ? 2 : 1, info: "Переброс проваленного спасброска с бонусом, равным уровню воина." });
+    if (level >= 2) list.push({ id: "surge", name: "Всплеск действий", max: level >= 17 ? 2 : 1, info: edition === "dnd-2014" ? "Ещё одно действие в этот ход, в том числе сотворение заклинания. Не чаще одного раза за ход." : "Ещё одно действие в этот ход, кроме магии. Не чаще одного раза за ход." });
+    if (level >= 9) list.push({ id: "indomitable", name: "Несгибаемость", max: level >= 17 ? 3 : level >= 13 ? 2 : 1, info: edition === "dnd-2014" ? "Переброс проваленного спасброска. Берут новый результат." : "Переброс проваленного спасброска с бонусом, равным уровню воина." });
   }
-  if (classId === "barbarian") list.push({ id: "rage", name: "Ярость", max: level >= 17 ? 6 : level >= 12 ? 5 : level >= 6 ? 4 : level >= 3 ? 3 : 2, info: "Бонусное действие. Сопротивление физическому урону и бонус к урону, пока ярость включена на листе." });
-  if (subclassId === "champion" && level >= 10) list.push({ id: "heroic", name: "Героическое вдохновение", max: 1, info: "Чемпион может выдать его себе в начале хода, если его нет." });
+  if (classId === "barbarian") list.push({ id: "rage", name: "Ярость", max: level >= 17 ? 6 : level >= 12 ? 5 : level >= 6 ? 4 : level >= 3 ? 3 : 2, info: edition === "dnd-2014" ? "Бонусное действие. Сопротивление дробящему, колющему и рубящему урону. Возвращается после долгого отдыха." : "Бонусное действие. Сопротивление физическому урону и бонус к урону, пока ярость включена на листе." });
+  if (edition !== "dnd-2014" && subclassId === "champion" && level >= 10) list.push({ id: "heroic", name: "Героическое вдохновение", max: 1, info: "Чемпион может выдать его себе в начале хода, если его нет." });
   return list;
 }
 
@@ -615,9 +622,9 @@ function spellSlots(classId: string, level: number, edition: RulesEdition = "dnd
   return table.map((max, index) => ({ rank: index + 1, max }));
 }
 
-function weaponProficient(classId: string, weapon: NonNullable<ItemInst["weapon"]>, edition?: RulesEdition): boolean {
+function weaponProficient(classId: string, weapon: NonNullable<ItemInst["weapon"]>, edition?: RulesEdition, catalogId?: string): boolean {
   if (weapon.category === "unarmed") return true;
-  if (edition === "dnd-2014") return weapon.category === "simple" || weapon.category === "martial" && ["barbarian", "fighter", "paladin", "ranger"].includes(classId);
+  if (edition === "dnd-2014") return proficient2014(classId, catalogId, weapon.category);
   const rules = CLASSES.find(row => row.id === classId)?.weaponRules;
   if (weapon.category === "simple") return rules?.simple ?? true;
   if (weapon.category !== "martial") return false;

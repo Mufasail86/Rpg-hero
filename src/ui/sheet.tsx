@@ -413,9 +413,11 @@ function Health({ character, commit }: { character: Character; commit: (next: Ch
         const regain = Math.max(1, Math.floor(next.hitDice.max / 2));
         next.hitDice.current = Math.min(next.hitDice.max, next.hitDice.current + regain);
       } else next.hitDice.current = next.hitDice.max;
-      if (character.ancestryId === "human") next.hero = Math.max(1, next.hero);
+      if (character.ancestryId === "human" && rulesOf(character).edition !== "dnd-2014") next.hero = Math.max(1, next.hero);
       if (next.conditionValues.exhaustion) next.conditionValues.exhaustion = Math.max(0, next.conditionValues.exhaustion - 1);
-      setHarmText("Долгий отдых возвращает все хиты. В правилах 2024 года возвращаются и все кости хитов.");
+      setHarmText(rulesOf(character).edition === "dnd-2014"
+        ? "Долгий отдых возвращает все хиты и половину костей хитов, не меньше одной."
+        : "Долгий отдых возвращает все хиты. В правилах 2024 года возвращаются и все кости хитов.");
       commit(next);
       return;
     }

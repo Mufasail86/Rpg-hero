@@ -21,6 +21,8 @@ import {
   backgroundById,
 } from "./data/pf2e";
 import { CLASSES as CL5, SKILLS as SK5 } from "./data/dnd5e";
+import { class2014 } from "./data/dnd2014";
+import { resolveEdition } from "./data/editions";
 import {
   type Ability,
   type Draft,
@@ -803,7 +805,7 @@ export function fillStep(draft: Draft, step: StepId): Partial<Draft> {
 
 function fillAbilities(draft: Draft): Partial<Draft> {
   if (draft.system === "dnd5e") {
-    const primary = CL5.find((item) => item.id === draft.classId)?.primary ?? ["str"];
+    const primary = (resolveEdition("dnd5e", draft.edition) === "dnd-2014" ? class2014(draft.classId) : CL5.find((item) => item.id === draft.classId))?.primary ?? ["str"];
     const order = unique([...primary, "con", "wis", "dex", "int", "cha", "str"]).slice(0, 6);
     const values = [15, 14, 13, 12, 10, 8];
     const scores = { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 };
@@ -900,8 +902,16 @@ function fillFeats(draft: Draft): Partial<Draft> {
   const choices = { ...draft.choices };
   const multi = { ...draft.multi };
   if (draft.system === "dnd5e") {
-    const cls = CL5.find((item) => item.id === draft.classId);
+    const legacy = resolveEdition("dnd5e", draft.edition) === "dnd-2014";
+    const cls = legacy ? class2014(draft.classId) : CL5.find((item) => item.id === draft.classId);
     if (cls?.fightingStyle && !choices.style) choices.style = "defense";
+    if (legacy) {
+      if (cls?.expertise && (multi.expertise ?? []).length !== cls.expertise) {
+        const have = [...new Set([...fixedSkills(draft), ...(draft.multi.skills ?? [])])];
+        multi.expertise = have.slice(0, cls.expertise);
+      }
+      return { choices, multi };
+    }
     if (cls?.mastery) {
       const weapons = ["longsword", "longbow", "greatsword", "shortsword", "dagger", "mace"];
       const allowed = creationMasteryOptions(draft).map(item => item.id);
@@ -959,7 +969,7 @@ function fillSpells(draft: Draft): Partial<Draft> {
 function fillGear(draft: Draft): Partial<Draft> {
   if (draft.system === "pf2e") return { gearMode: "kit" };
   if (draft.system === "dnd5e") {
-    const pack = CL5.find((item) => item.id === draft.classId)?.packages[0];
+    const pack = (resolveEdition("dnd5e", draft.edition) === "dnd-2014" ? class2014(draft.classId) : CL5.find((item) => item.id === draft.classId))?.packages[0];
     return { gearMode: pack?.id ?? "a" };
   }
   return {};
