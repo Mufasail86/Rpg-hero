@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arenaCellMin, arenaCellSize, arenaScrollToFit, arenaTokenInset, arenaTokenScale } from "./arena-layout";
+import { arenaCellMax, arenaCellMin, arenaCellSize, arenaScrollToFit, arenaTokenInset, arenaTokenScale } from "./arena-layout";
 
 describe("размер клеток арены", () => {
   it("на ширине телефона клетка и жетон остаются удобными для нажатия", () => {
@@ -17,9 +17,16 @@ describe("размер клеток арены", () => {
     expect(frame.left + 349).toBeGreaterThan(382);
   });
 
-  it("на компьютере размер клетки не меняется", () => {
-    expect(arenaCellSize(1366)).toBe(44);
+  it("на компьютере клетка заметно крупнее и заполняет колонку карты", () => {
+    expect(arenaCellSize(1280)).toBe(64);
+    expect(arenaCellSize(1366)).toBe(65);
+    expect(arenaCellSize(1440)).toBe(71);
+    expect(arenaCellSize(1920)).toBe(96);
+    expect(arenaCellSize(1440) * 12).toBeGreaterThan(800);
+    expect(arenaCellSize(1440)).toBeGreaterThan(44);
     expect(arenaCellMin(1366)).toBe(28);
+    expect(arenaCellMax(390)).toBe(72);
+    expect(arenaCellMax(1440)).toBe(112);
     expect(arenaTokenScale(1366)).toBe(0.82);
     expect(arenaTokenInset(1366)).toBeCloseTo(0.09);
   });

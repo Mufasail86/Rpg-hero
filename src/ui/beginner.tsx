@@ -59,15 +59,18 @@ export function StepExplain({ step }: { step: StepId }) {
   return (
     <div className="explain" data-testid="step-explain">
       <p>{text.what}</p>
-      <p className="tiny">Пример: {text.example}</p>
-      {terms.length > 0 && (
-        <p className="term-row">
-          {terms.map((id) => {
-            const term = termById(id);
-            return term ? <span key={id}>{term.title} <Term id={id} /></span> : null;
-          })}
-        </p>
-      )}
+      <details className="choice-more">
+        <summary>Подробнее</summary>
+        <p className="tiny">Пример: {text.example}</p>
+        {terms.length > 0 && (
+          <p className="term-row">
+            {terms.map((id) => {
+              const term = termById(id);
+              return term ? <span key={id}>{term.title} <Term id={id} /></span> : null;
+            })}
+          </p>
+        )}
+      </details>
     </div>
   );
 }

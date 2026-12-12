@@ -81,8 +81,7 @@ h1, h2, .display { font-family: Palatino, "Iowan Old Style", Georgia, serif; fon
   align-items: center;
   gap: 10px;
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-  background: var(--bar);
-  backdrop-filter: blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid transparent;
 }
 .topbar h1 { font-size: 1.15rem; margin: 0; letter-spacing: -0.02em; }
@@ -1098,7 +1097,16 @@ select {
   border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 1.4rem;
 }
 .portrait-grid { display: grid; gap: 12px; }
-.choice-entry { min-width: 0; }
+.choice-entry { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 92px; }
+.builder-app .option { box-shadow: none; }
+.choice-more { margin: 0 0 8px; }
+.choice-more > summary, .quiet-fold > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+.choice-more > summary { color: var(--muted); font-size: 0.86rem; padding: 0 14px; }
+.choice-more-body { display: grid; gap: 8px; padding: 0 14px 10px; }
+.choice-more-body p { margin: 0; white-space: pre-line; }
+.quiet-fold { border-top: 1px solid var(--line); padding: 2px 0 8px; }
+.quiet-fold > summary { font-weight: 650; }
+.library-grid > article { content-visibility: auto; contain-intrinsic-size: auto 140px; }
 .choice-description { padding: 12px 4px 18px; border-bottom: 1px solid var(--line); }
 .choice-description p { margin: 0; overflow-wrap: anywhere; }
 .development-planner { padding: 18px 0; border-block: 1px solid var(--line); }
@@ -1286,19 +1294,29 @@ body:has(.tactical-app) .quickbar { display: none; }
   .tactical-journal ol { max-height: 420px; }
 }
 @media (min-width: 1180px) {
-  .tactical-play-area, .tactical-sidebar { display: contents; }
-  .tactical-economy { grid-column: 1; grid-row: 1; align-self: center; }
-  .tactical-inspector { grid-column: 2; grid-row: 1; padding: 4px 0; }
+  .tactical-layout {
+    height: calc(100dvh - 188px);
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .tactical-play-area { display: contents; }
+  .tactical-sidebar {
+    display: flex; flex-direction: column; grid-column: 2; grid-row: 5; min-height: 0; max-height: 120px; overflow: auto;
+  }
+  .tactical-map-scroll { grid-column: 1; grid-row: 1 / -1; min-height: 0; height: 100%; align-self: stretch; }
+  .tactical-map-legend { grid-column: 1; grid-row: 1 / -1; align-self: end; z-index: 2; padding: 4px 0; pointer-events: none; background: linear-gradient(transparent, #121820 70%); }
+  .tactical-map-legend details { pointer-events: auto; }
+  .tactical-economy { grid-column: 2; grid-row: 1; align-self: start; }
+  .tactical-economy .tactical-turn-meters { grid-template-columns: 1fr 1fr; }
+  .tactical-tabs { grid-column: 2; grid-row: 2; }
+  .tactical-controls { grid-column: 2; grid-row: 3; border-left: 0; padding: 8px 0 0; min-height: 0; align-content: start; overflow: auto; }
+  .tactical-turn-bar { grid-column: 2; grid-row: 4; }
+  .tactical-inspector { padding: 4px 0; }
   .tactical-inspector .tiny { display: none; }
-  .tactical-map-scroll { grid-column: 1; grid-row: 2; }
-  .tactical-map-legend { grid-column: 1; grid-row: 3; padding: 0; }
-  .tactical-tabs { grid-column: 1; grid-row: 4; }
-  .tactical-controls { grid-column: 2; grid-row: 2 / 5; border-left: 1px solid var(--line); padding: 0 0 0 16px; align-content: start; max-height: 500px; overflow: auto; }
-  .tactical-turn-bar { grid-column: 1; grid-row: 5; }
-  .tactical-last-die { grid-column: 2; grid-row: 5; }
-  .tactical-coach { grid-column: 1 / -1; grid-row: 6; margin-top: 0; }
-  .tactical-journal { grid-column: 1 / -1; grid-row: 7; }
-  .tactical-journal ol { max-height: 300px; }
+  .tactical-coach { margin-top: 0; }
+  .tactical-journal ol { max-height: 120px; }
   .tactical-spell-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
@@ -1366,6 +1384,9 @@ body:has(.tactical-app) .quickbar { display: none; }
 .tactical-simple .tactical-coach > summary, .tactical-simple .tactical-order > summary { cursor: pointer; color: var(--muted); font-size: 13px; padding-block: 4px; }
 .tactical-simple .tactical-map-legend span:not(:first-child) { display: none; }
 .tactical-simple .tactical-dummy-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .tactical-map .token-name { font-size: 12px; line-height: 16px; }
+}
 @media (max-width: 480px) {
   .tactical-map-scroll { max-height: min(62dvh, 460px); }
   .tactical-simple .tactical-map > .tactical-token { width: calc(var(--cell) * 0.92); height: calc(var(--cell) * 0.92); }

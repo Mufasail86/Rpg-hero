@@ -67,8 +67,13 @@ export function levelOneClassFeats(classId: string): { id: string; name: string;
   }));
 }
 
+const featChoiceCache = new Map<string, IndexedFeat[]>();
+
 export function featChoices(filter: { kind: IndexedFeat["kind"]; classId?: string; ancestryId?: string; level?: number }): IndexedFeat[] {
-  return FEAT_INDEX.filter((feat) => {
+  const key = `${filter.kind}\0${filter.classId ?? ""}\0${filter.ancestryId ?? ""}\0${filter.level ?? ""}`;
+  const cached = featChoiceCache.get(key);
+  if (cached) return cached;
+  const rows = FEAT_INDEX.filter((feat) => {
     if (filter.kind === "archetype") {
       if (feat.kind !== "archetype" && !feat.id.endsWith("-dedication")) return false;
     } else if (feat.kind !== filter.kind) {
@@ -80,6 +85,8 @@ export function featChoices(filter: { kind: IndexedFeat["kind"]; classId?: strin
     if (filter.kind === "ancestry" && filter.ancestryId && feat.ancestries.length > 0 && !feat.ancestries.includes(filter.ancestryId)) return false;
     return true;
   }).sort(byRu((feat) => feat.name));
+  featChoiceCache.set(key, rows);
+  return rows;
 }
 
 export function featInfo(feat: IndexedFeat): string {

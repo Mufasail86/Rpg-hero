@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { allEntries, entryByToken, packCounts, type RuleEntry } from "../data/catalog";
+import { allEntries, entryByToken, entryHaystack, packCounts, type RuleEntry } from "../data/catalog";
 import { EDITION_NAME, PACKS, fold, licenseCaption, marksLabel, packById, statusVerified, type RulesEdition } from "../data/editions";
 import { SYSTEM_DND, SYSTEM_PF } from "../labels";
 import { ruSort } from "../sort";
 import { ART, ART_CAPTION, artSrc, cardArt } from "./art";
 import { go, useHash } from "./common";
 import { cardFor, RuleCardView } from "./rule-card";
+import { choiceFace } from "./choice-face";
 
 const SECTIONS: { id: string; title: string; categories: string[] }[] = [
   { id: "ancestry", title: "Народы", categories: ["species", "ancestry", "lineage"] },
@@ -71,16 +72,22 @@ export function Library() {
   const packs = useMemo(packCounts, []);
   const needle = fold(query.trim());
   const sectionCategories = SECTIONS.find((item) => item.id === section)?.categories;
-  const filtered = ruSort(all.filter((row) => {
+  const filtered = useMemo(() => ruSort(all.filter((row) => {
     if (system !== "все" && row.system !== system) return false;
     if (edition === "cores" && row.edition !== "dnd-2024" && row.edition !== "pf-remaster") return false;
     if (edition !== "cores" && edition !== "all" && row.edition !== edition) return false;
     if (sectionCategories && !sectionCategories.includes(row.category)) return false;
     if (verifiedOnly && !statusVerified(row.status)) return false;
     if (!needle) return true;
-    const hay = fold(`${row.name} ${row.originalName} ${row.altNames.join(" ")} ${row.categoryTitle} ${row.short} ${row.text}`);
-    return hay.includes(needle);
-  }), (row) => row.name);
+    return entryHaystack(row).includes(needle);
+  }), (row) => row.name), [all, system, edition, sectionCategories, verifiedOnly, needle]);
+  const titlesBySection = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const item of SECTIONS) {
+      map.set(item.id, ruSort([...new Set(all.filter((row) => item.categories.includes(row.category)).map((row) => row.categoryTitle))], (title) => title));
+    }
+    return map;
+  }, [all]);
   const shown = filtered.slice(0, count);
   const more = shown.length < filtered.length;
   const sentinel = useRef<HTMLDivElement>(null);
@@ -147,8 +154,8 @@ export function Library() {
           <img src={artSrc(ART.drake)} alt="Речной змей с медной чешуёй, свой рисунок, не существо из бестиария" loading="lazy" decoding="async" />
           <figcaption className="caption">{ART_CAPTION} Чудовища книг открываются на экране бестиария, не в этом списке правил.</figcaption>
         </figure>
-        <section className="card stack">
-          <b>Пакеты источников</b>
+        <details className="card stack">
+          <summary>Пакеты источников</summary>
           {PACKS.filter((pack) => pack.edition !== "lore").map((pack) => {
             const row = packs.find((item) => item.id === pack.id);
             return (
@@ -158,7 +165,7 @@ export function Library() {
             );
           })}
           <p className="tiny">Предания лежат на своём экране и в этот список правил не подмешиваются.</p>
-        </section>
+        </details>
         <nav className="library-tree" data-testid="library-tree" aria-label="Разделы справочника">
           <details open>
             <summary>Разделы</summary>
@@ -172,10 +179,7 @@ export function Library() {
             </div>
           </details>
           {SECTIONS.filter((item) => section === "все" || section === item.id).map((item) => {
-            const titles = ruSort(
-              [...new Set(all.filter((row) => item.categories.includes(row.category)).map((row) => row.categoryTitle))],
-              (title) => title,
-            );
+            const titles = titlesBySection.get(item.id) ?? [];
             if (titles.length === 0) return null;
             return (
               <details key={item.id}>
@@ -229,7 +233,7 @@ export function Library() {
         <p className="tiny" data-testid="library-count">Показано {shown.length} из {filtered.length}</p>
         <div className="library-grid">
           {shown.map((row) => (
-            <EntryCard key={row.token} entry={row} fav={favs.includes(row.token)} compared={compare.includes(row.token)} onFav={() => toggleFav(row.token)} onCompare={() => toggleCompare(row.token)} />
+            <EntryCard key={row.token} entry={row} compact fav={favs.includes(row.token)} compared={compare.includes(row.token)} onFav={() => toggleFav(row.token)} onCompare={() => toggleCompare(row.token)} />
           ))}
         </div>
         {filtered.length === 0 && <p>Ничего не нашлось. Попробуйте «Лечение» или Heal. Если пусто снова, снимите «Только сверенное» или смените редакцию.</p>}
@@ -244,31 +248,10 @@ export function Library() {
   );
 }
 
-function EntryCard({
-  entry,
-  fav,
-  compared,
-  showTitle = true,
-  onFav,
-  onCompare,
-}: {
-  entry: RuleEntry;
-  fav: boolean;
-  compared: boolean;
-  showTitle?: boolean;
-  onFav: () => void;
-  onCompare: () => void;
-}) {
-  const art = cardArt(entry.localId.split(":").pop() ?? entry.localId) ?? cardArt(entry.localId);
-  const pack = packById(entry.sourceId);
-  const card = cardFor(entry.localId);
-  const sourceNote = `${systemName(entry.system)} · ${editionLabel(entry)} · ${entry.categoryTitle} · ${pack?.title ?? entry.sourceId}. ${marksLabel(entry.status, entry.location)} · ${licenseCaption(entry.license)}.`;
+function EntryBody({ entry, card, sourceNote }: { entry: RuleEntry; card: ReturnType<typeof cardFor>; sourceNote: string }) {
   return (
-    <article className="card stack">
-      {art && <img className="card-art" src={art} alt="" loading="lazy" decoding="async" />}
-      {showTitle && <b>{entry.name}</b>}
+    <>
       <p className="tiny" data-testid="data-marks">{marksLabel(entry.status, entry.location)}</p>
-      {card ? <p className="en-name">{card.originalName}</p> : entry.originalName ? <p className="en-name">{entry.originalName}</p> : null}
       {card ? <RuleCardView card={card} sourceNote={sourceNote} /> : (
         <>
           <p className="tiny">{sourceNote}</p>
@@ -277,7 +260,47 @@ function EntryCard({
         </>
       )}
       {entry.relations.length > 0 && (
-        <p className="tiny">Связанные записи: {entry.relations.map((id) => entryByToken(id)?.name ?? id).join(", ")}</p>
+        <p className="tiny">Связанные записи: {entry.relations.map((id) => entryByToken(id)?.name ?? "связанная запись").join(", ")}</p>
+      )}
+    </>
+  );
+}
+
+function EntryCard({
+  entry,
+  fav,
+  compared,
+  showTitle = true,
+  compact = false,
+  onFav,
+  onCompare,
+}: {
+  entry: RuleEntry;
+  fav: boolean;
+  compared: boolean;
+  showTitle?: boolean;
+  compact?: boolean;
+  onFav: () => void;
+  onCompare: () => void;
+}) {
+  const [open, setOpen] = useState(!compact);
+  const art = cardArt(entry.localId.split(":").pop() ?? entry.localId) ?? cardArt(entry.localId);
+  const pack = packById(entry.sourceId);
+  const card = open ? cardFor(entry.localId) : undefined;
+  const sourceNote = `${systemName(entry.system)} · ${editionLabel(entry)} · ${entry.categoryTitle} · ${pack?.title ?? entry.sourceId}. ${marksLabel(entry.status, entry.location)} · ${licenseCaption(entry.license)}.`;
+  const line = choiceFace({ hint: entry.short, info: entry.text });
+  return (
+    <article className="card stack">
+      {art && <img className="card-art" src={art} alt="" loading="lazy" decoding="async" />}
+      {showTitle && <b>{entry.name}</b>}
+      {compact && line ? <p className="tiny">{line}</p> : null}
+      {compact ? (
+        <details className="choice-more" onToggle={(event) => setOpen(event.currentTarget.open)}>
+          <summary>Подробнее</summary>
+          {open ? <EntryBody entry={entry} card={card} sourceNote={sourceNote} /> : null}
+        </details>
+      ) : (
+        <EntryBody entry={entry} card={cardFor(entry.localId)} sourceNote={sourceNote} />
       )}
       <div className="wrap">
         <button type="button" className={`pill ${fav ? "on" : ""}`} aria-pressed={fav} onClick={onFav}>{fav ? "В избранном" : "В избранное"}</button>

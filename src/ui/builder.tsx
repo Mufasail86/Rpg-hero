@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { VERSATILE } from "../data/versatile";
 import { CALLINGS, COMPANIONS, englishName } from "../data/roster";
-import { featChoices, featInfo } from "../data/pf-index";
+import { FEAT_BY_ID, featChoices, featInfo } from "../data/pf-index";
 import { rulesCatalog } from "../data/catalog";
 import { ruSort } from "../sort";
 import { PickList } from "./feat-picker";
@@ -56,7 +56,7 @@ import {
   type Draft,
 } from "../types";
 import { GENERAL_FEAT_IDS, skillFeatBlock } from "../pf2e/eligibility";
-import { Choice, go, Info, money } from "./common";
+import { Choice, QuietFold, go, Info, money } from "./common";
 import { Advise, classChips, FillButton, orderedIds, reasonFor, StepExplain } from "./beginner";
 import { adviceReason, levelAdvice } from "../data/build-advice";
 import { developmentAdvice } from "../data/development";
@@ -285,8 +285,10 @@ function SystemStep({
       <figure className="figure-card">
         <img src={artSrc(ART.castle)} alt="Ночной замок, свой рисунок" />
       </figure>
-      <p className="lead">Выберите игру и редакцию. Дальше шаги идут по порядку: имя, народ, наследие, происхождение, класс, числа, навыки, черты, вещи. Закрытый шаг не открыть, пока предыдущий не закончен.</p>
-      <p className="tiny">Характеристика, навык, черта и владение — разные слова. <Info title="Как читать лист" text="Характеристика — Сила, Ловкость, Телосложение, Интеллект, Мудрость или Харизма. Навык — подготовка в одном деле. Черта — отдельное правило. Владение — бонус за обучение. Если на листе уже +7, к кости к20 прибавьте только 7. к20 — двадцатигранная кость, 2к6 — две шестигранные. СЛ — сложность, КБ — защита, ПЗ — здоровье. КБ и СЛ сами не бросают." /></p>
+      <p className="lead">Дальше шаги идут по порядку. Закрытый шаг не открыть, пока предыдущий не закончен.</p>
+      <QuietFold title="Как читать лист">
+        <p>Характеристика — Сила, Ловкость, Телосложение, Интеллект, Мудрость или Харизма. Навык — подготовка в одном деле. Черта — отдельное правило. Владение — бонус за обучение. Если на листе уже +7, к кости к20 прибавьте только 7. к20 — двадцатигранная кость, 2к6 — две шестигранные. СЛ — сложность, КБ — защита, ПЗ — здоровье. КБ и СЛ сами не бросают.</p>
+      </QuietFold>
       <Choice
         id="dnd5e"
         testId="system-dnd5e"
@@ -338,13 +340,13 @@ function Meters({ draft }: { draft: Draft }) {
   const rows = creationMeters(draft);
   if (!rows.length) return null;
   return (
-    <div className="chips" data-testid="choice-meters">
-      {rows.map((row) => (
-        <span key={row.id} className={`chip ${row.have === row.need ? "on" : ""}`} data-testid={`meter-${row.id}`}>
-          {row.label}: {row.have} из {row.need}
+    <p className="tiny" data-testid="choice-meters">
+      {rows.map((row, index) => (
+        <span key={row.id} data-testid={`meter-${row.id}`}>
+          {index > 0 ? " · " : ""}{row.label}: {row.have} из {row.need}
         </span>
       ))}
-    </div>
+    </p>
   );
 }
 
@@ -389,6 +391,14 @@ function AncestryStep({
     const legacy = edition === "dnd-2014";
     const people = ruSort(legacy ? SPECIES_2014 : SPECIES, (item) => item.name);
     const { recommended, all } = peopleSplit(ancestryAdvice("dnd5e"), people, query);
+    const rest = all.filter((item) => !recommended.some((row) => row.id === item.id));
+    const restGrid = (
+      <div className="portrait-grid">
+        {rest.map((item) => (
+          <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} facts={ancestryFacts(item)} info={item.info} short={item.short} art={portraitSrc(item.id) ?? undefined} on={draft.ancestryId === item.id} onPick={() => update({ ancestryId: item.id, choices: { ...draft.choices, lineage: "", lineageAbility: "", elfSkill: "", size: "" } })} />
+        ))}
+      </div>
+    );
     return (
       <>
         {!legacy && !filledEdition(edition) && <UnfilledNote edition={edition} ancestry />}
@@ -401,12 +411,7 @@ function AncestryStep({
         ))}
         </div>
         {draft.ancestryId === "custom" && <CustomAncestry draft={draft} update={update} speedLabel="Скорость, футы" />}
-        <p className="kicker">Все народы</p>
-        <div className="portrait-grid">
-        {all.map((item) => (
-          <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} facts={ancestryFacts(item)} info={item.info} short={item.short} art={portraitSrc(item.id) ?? undefined} on={draft.ancestryId === item.id} onPick={() => update({ ancestryId: item.id, choices: { ...draft.choices, lineage: "", lineageAbility: "", elfSkill: "", size: "" } })} />
-        ))}
-        </div>
+        {query.trim() ? restGrid : <QuietFold title={`Все народы · ${rest.length}`}>{restGrid}</QuietFold>}
         <Choice id="custom" name="Своя запись" hint="Народ, которого нет в открытом справочнике" info={legacy ? "Вы сами пишете название, скорость и размер. Прибавки этой редакции происхождение не даёт: запишите их в описании." : "Вы сами пишете название, скорость и размер. Прибавки к характеристикам всё равно даёт происхождение, как в правилах 2024 года."} on={draft.ancestryId === "custom"} onPick={() => update({ ancestryId: "custom" })} />
       </>
     );
@@ -415,6 +420,14 @@ function AncestryStep({
   const edition = resolveEdition("pf2e", draft.edition);
   const people = ruSort(ANCESTRIES, (item) => item.name);
   const { recommended, all } = peopleSplit(ancestryAdvice("pf2e"), people, query, (item) => englishName(item.id));
+  const rest = all.filter((item) => !recommended.some((row) => row.id === item.id));
+  const restGrid = (
+    <div className="portrait-grid">
+      {rest.map((item) => (
+        <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} facts={ancestryFacts(item)} info={item.info} short={item.short} art={portraitSrc(item.id) ?? undefined} on={draft.ancestryId === item.id} onPick={() => update({ ancestryId: item.id, heritageId: "", choices: { ...draft.choices, ancestryMode: item.boosts.length ? "listed" : "free", ancFree: "" } })} />
+      ))}
+    </div>
+  );
   return (
     <div data-testid="ancestry-list">
       {!filledEdition(edition) && <UnfilledNote edition={edition} ancestry />}
@@ -426,12 +439,7 @@ function AncestryStep({
       ))}
       </div>
       {draft.ancestryId === "custom" && <CustomAncestry draft={draft} update={update} speedLabel="Скорость, футы" />}
-      <p className="kicker">Все народы</p>
-      <div className="portrait-grid">
-      {all.map((item) => (
-        <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} facts={ancestryFacts(item)} info={item.info} short={item.short} art={portraitSrc(item.id) ?? undefined} on={draft.ancestryId === item.id} onPick={() => update({ ancestryId: item.id, heritageId: "", choices: { ...draft.choices, ancestryMode: item.boosts.length ? "listed" : "free", ancFree: "" } })} />
-      ))}
-      </div>
+      {query.trim() ? restGrid : <QuietFold title={`Все народы · ${rest.length}`}>{restGrid}</QuietFold>}
       <Choice id="custom" name="Своя запись" hint="Свой народ" info="Название, хиты народа, скорость и размер. Два свободных повышения без изъяна задаются на шаге характеристик." on={draft.ancestryId === "custom"} onPick={() => update({ ancestryId: "custom", heritageId: "custom", choices: { ...draft.choices, ancestryMode: "free" } })} />
     </div>
   );
@@ -457,7 +465,7 @@ function advisedLine(draft: Draft, id: string): string | undefined {
   if (!draft.system || !draft.classId) return;
   const edition = resolveEdition(draft.system, draft.edition);
   const reason = adviceReason(edition, draft.classId, 1, id);
-  return reason ? `★ Почему советуем: ${reason}` : undefined;
+  return reason || undefined;
 }
 
 function Heritage2014({
@@ -598,12 +606,12 @@ function HeritageStep({
       {free && (
         <MultiAbilities group="anc" label="Два свободных повышения" picked={draft.multi.ancestryBoosts ?? []} max={2} onToggle={(ability) => toggleMulti("ancestryBoosts", ability, 2)} />
       )}
-      <p className="kicker">Универсальное наследие</p>
-      <p className="tiny">Оно складывается с народом и обычным наследием и не заменяет их.</p>
-      <Choice id="versatile-none" name="Без универсального наследия" info="Народ и его обычное наследие остаются единственными." on={draft.versatileHeritageId === ""} onPick={() => update({ versatileHeritageId: "" })} />
-      {ruSort(VERSATILE, (item) => item.name).map((item) => (
-        <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.versatileHeritageId === item.id} onPick={() => update({ versatileHeritageId: item.id })} />
-      ))}
+      <QuietFold title={draft.versatileHeritageId ? "Универсальное наследие · выбрано" : "Универсальное наследие · по желанию"} note="Оно складывается с народом и обычным наследием и не заменяет их.">
+        <Choice id="versatile-none" name="Без универсального наследия" info="Народ и его обычное наследие остаются единственными." on={draft.versatileHeritageId === ""} onPick={() => update({ versatileHeritageId: "" })} />
+        {ruSort(VERSATILE, (item) => item.name).map((item) => (
+          <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.versatileHeritageId === item.id} onPick={() => update({ versatileHeritageId: item.id })} />
+        ))}
+      </QuietFold>
       {draft.heritageId === "skilled" && (
         <>
           <p className="kicker">Навык умелого наследия</p>
@@ -616,7 +624,36 @@ function HeritageStep({
   );
 }
 
+function BackgroundRest({
+  open,
+  items,
+  picked,
+  factsFor,
+  onPick,
+}: {
+  open: boolean;
+  items: { id: string; name: string; hint?: string; info: string; short?: string }[];
+  picked: string;
+  factsFor: (id: string) => string | undefined;
+  onPick: (id: string) => void;
+}) {
+  const [shown, setShown] = useState(18);
+  if (!items.length) return null;
+  const chosen = items.find((item) => item.id === picked);
+  const page = items.slice(0, shown);
+  const list = (
+    <>
+      {page.map((item) => (
+        <Choice key={item.id} id={item.id} name={item.name} hint={factsFor(item.id) ? undefined : item.hint} facts={factsFor(item.id)} info={item.info} short={item.short} on={picked === item.id} onPick={() => onPick(item.id)} />
+      ))}
+      {shown < items.length && <button type="button" className="btn" onClick={() => setShown((value) => value + 18)}>Показать ещё</button>}
+    </>
+  );
+  return open ? list : <QuietFold title={chosen ? `Другие происхождения · ${chosen.name}` : `Другие происхождения · ${items.length}`} startOpen={Boolean(chosen)}>{list}</QuietFold>;
+}
+
 function BackgroundStep({ draft, update, setChoice }: { draft: Draft; update: (partial: Partial<Draft>) => void; setChoice: (key: string, value: string) => void }) {
+  const [backgroundQuery, setBackgroundQuery] = useState("");
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
   const legacyDnd = edition === "dnd-2014";
   const unfilled = Boolean(draft.system && !filledEdition(edition) && !legacyDnd);
@@ -642,15 +679,21 @@ function BackgroundStep({ draft, update, setChoice }: { draft: Draft; update: (p
     <>
       {legacyDnd && <p className="lead">В справочнике 5.1 одно происхождение: послушник. Оно даёт навыки и снаряжение. Прибавок к характеристикам и черты происхождения нет.</p>}
       {unfilled && <UnfilledNote edition={edition} />}
-      {edition === "dnd-2024" && <p className="tiny">Готовые происхождения из открытых правил: {BG5.length}. Остальные можно записать вручную по правилам вашей игры.</p>}
-      <p className="kicker">Советуем новичку</p>
-      {list.filter((item) => advised.has(item.id)).map((item) => (
+      <label className="field">
+        <span>Найти происхождение</span>
+        <input className="search" type="search" value={backgroundQuery} placeholder="Например, стражник" onChange={(event) => setBackgroundQuery(event.target.value)} />
+      </label>
+      {!backgroundQuery.trim() && <p className="kicker">Советуем новичку</p>}
+      {list.filter((item) => advised.has(item.id) && (!backgroundQuery.trim() || `${item.name} ${item.hint ?? ""}`.toLocaleLowerCase("ru").includes(backgroundQuery.trim().toLocaleLowerCase("ru")))).map((item) => (
         <Choice key={`top-${item.id}`} id={item.id} name={item.name} hint={item.hint} reason={reasonFor("background", game, item.id)} facts={factsFor(item.id)} info={item.info} short={item.short} on={draft.backgroundId === item.id} onPick={() => update({ backgroundId: item.id, choices: { ...draft.choices, bgSkill: "", bgFeat: "", bgCraft: "" } })} />
       ))}
-      {list.some(item => !advised.has(item.id)) && <p className="kicker">Другие происхождения</p>}
-      {list.filter((item) => !advised.has(item.id)).map((item) => (
-        <Choice key={item.id} id={item.id} name={item.name} hint={factsFor(item.id) ? undefined : item.hint} facts={factsFor(item.id)} info={item.info} short={item.short} on={draft.backgroundId === item.id} onPick={() => update({ backgroundId: item.id, choices: { ...draft.choices, bgSkill: "", bgFeat: "", bgCraft: "" } })} />
-      ))}
+      <BackgroundRest
+        open={Boolean(backgroundQuery.trim())}
+        items={list.filter((item) => !advised.has(item.id) && (!backgroundQuery.trim() || `${item.name} ${item.hint ?? ""}`.toLocaleLowerCase("ru").includes(backgroundQuery.trim().toLocaleLowerCase("ru"))))}
+        picked={draft.backgroundId}
+        factsFor={factsFor}
+        onPick={(id) => update({ backgroundId: id, choices: { ...draft.choices, bgSkill: "", bgFeat: "", bgCraft: "" } })}
+      />
       {picked && skillOptions.length > 0 && (
         <>
           <p className="kicker">Навык происхождения</p>
@@ -709,6 +752,17 @@ function BackgroundStep({ draft, update, setChoice }: { draft: Draft; update: (p
           <label className="field"><span>Описание</span><textarea value={draft.customBackground.info} onChange={(event) => update({ customBackground: { ...draft.customBackground, info: event.target.value } })} /></label>
         </div>
       )}
+    </>
+  );
+}
+
+function CompanionLists({ companion, calling, onPick }: { companion: string; calling: string; onPick: (key: string, value: string) => void }) {
+  const companions = useMemo(() => ruSort(COMPANIONS, (item) => item.name).map((item) => ({ id: item.id, name: item.name, info: item.info, hint: item.title })), []);
+  const callings = useMemo(() => ruSort(CALLINGS, (item) => item.name).map((item) => ({ id: item.id, name: item.name, info: item.info })), []);
+  return (
+    <>
+      <PickList title="Звериные спутники, фамильяры и спутники" testId="companion-picker" rows={companions} selected={companion} onPick={(row) => onPick("companion", row.id)} note="Список взят из открытых данных. Отдельных описаний животных в выгрузке нет." />
+      <PickList title="Мифические призвания" testId="calling-picker" rows={callings} selected={calling} onPick={(row) => onPick("calling", row.id)} />
     </>
   );
 }
@@ -776,7 +830,7 @@ function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partia
             ))}
           </>
         )}
-        {draft.classId && <DevelopmentPlanner system={draft.system ?? undefined} classId={draft.classId} value={draft.development} onChange={development => update({ development })} />}
+        {draft.classId && <QuietFold title="Путь развития · по желанию"><DevelopmentPlanner system={draft.system ?? undefined} classId={draft.classId} value={draft.development} onChange={development => update({ development })} /></QuietFold>}
       </>
     );
   }
@@ -809,7 +863,7 @@ function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partia
           ))}
         </div>
       ))}
-      {draft.classId && <DevelopmentPlanner system={draft.system ?? undefined} classId={draft.classId} value={draft.development} onChange={development => update({ development })} />}
+      {draft.classId && <QuietFold title="Путь развития · по желанию"><DevelopmentPlanner system={draft.system ?? undefined} classId={draft.classId} value={draft.development} onChange={development => update({ development })} /></QuietFold>}
       {cls?.id === "fighter" && (
         <>
           <p className="kicker">Навык воина</p>
@@ -833,21 +887,9 @@ function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partia
       {cls && cls.key.length > 1 && (
         <AbilityRow label="Ключ класса" value={draft.choices.key ?? ""} allowed={cls.key} onPick={(ability) => setChoice("key", ability)} />
       )}
-      <PickList
-        title="Звериные спутники, фамильяры и спутники"
-        testId="companion-picker"
-        rows={ruSort(COMPANIONS, (item) => item.name).map((item) => ({ id: item.id, name: item.name, info: item.info, hint: item.title }))}
-        selected={draft.choices.companion ?? ""}
-        onPick={(row) => setChoice("companion", row.id)}
-        note="Список взят из открытых данных. Отдельных описаний животных в выгрузке нет."
-      />
-      <PickList
-        title="Мифические призвания"
-        testId="calling-picker"
-        rows={ruSort(CALLINGS, (item) => item.name).map((item) => ({ id: item.id, name: item.name, info: item.info }))}
-        selected={draft.choices.calling ?? ""}
-        onPick={(row) => setChoice("calling", row.id)}
-      />
+      <QuietFold title="Спутники и призвания · по желанию">
+        <CompanionLists companion={draft.choices.companion ?? ""} calling={draft.choices.calling ?? ""} onPick={setChoice} />
+      </QuietFold>
     </>
   );
 }
@@ -1135,7 +1177,7 @@ function SkillStep({ draft, update, toggleMulti }: { draft: Draft; update: (part
         <div className="card stack" data-testid="builder-skill-plan">
           <b>Тебе советуем развивать</b>
           <button type="button" className="btn primary" data-testid="take-recommended-skills" onClick={() => update(fillStep(draft, "skills"))}>Взять советованные</button>
-          <p className="tiny">Можно не вкладываться: {plan.skip.map((row) => skillTitle(draft.system!, row.id)).join(", ")}.</p>
+          <details className="choice-more"><summary>Подробнее</summary><p className="tiny">Можно не вкладываться: {plan.skip.map((row) => skillTitle(draft.system!, row.id)).join(", ")}.</p></details>
         </div>
       )}
       <details className="card" data-testid="builder-skill-guide">
@@ -1330,14 +1372,14 @@ function FeatStep({
   const generalSlot = draft.heritageId === "versatile" || draft.choices.ancestryFeat === "general-training";
   const skillRows = [
     ...SKILL_FEATS.filter((feat) => !GENERAL_FEAT_IDS.has(feat.id)).map((feat) => ({ id: feat.id, name: feat.name, info: feat.info, level: 1 })),
-    ...featChoices({ kind: "skill", level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level })),
+    ...featChoices({ kind: "skill", level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level })),
   ];
   const generalRows = [
     ...SKILL_FEATS.filter((feat) => GENERAL_FEAT_IDS.has(feat.id)).map((feat) => ({ id: feat.id, name: feat.name, info: feat.info, level: 1 })),
     { id: "fleet", name: "Быстроногий", info: "Скорость +5 футов.", level: 1 },
     { id: "canny-acumen", name: "Дальновидность", info: "Выбранное испытание или Восприятие становится экспертом, а с 17 уровня — мастером.", level: 1 },
     { id: "breath-control", name: "Контроль дыхания", info: "Вы дольше задерживаете дыхание и легче переносите вдыхаемые угрозы.", level: 1 },
-    ...featChoices({ kind: "general", level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level })),
+    ...featChoices({ kind: "general", level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level })),
   ];
   const ancestrySeen = new Set<string>();
   const heritageFeats = draft.versatileHeritageId
@@ -1345,8 +1387,8 @@ function FeatStep({
     : [];
   const ancestryRows = [
     ...(ancestry?.feats ?? []).map((feat) => ({ id: feat.id, name: feat.name, info: feat.info, level: feat.level })),
-    ...featChoices({ kind: "ancestry", ancestryId: draft.ancestryId, level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level })),
-    ...heritageFeats.map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level })),
+    ...featChoices({ kind: "ancestry", ancestryId: draft.ancestryId, level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level })),
+    ...heritageFeats.map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level })),
   ].filter((feat) => {
     if (ancestrySeen.has(feat.id)) return false;
     ancestrySeen.add(feat.id);
@@ -1354,89 +1396,107 @@ function FeatStep({
   });
   const classRows = [
     ...(cls?.feats ?? []).map((feat) => ({ id: feat.id, name: feat.name, info: feat.info, level: 1 })),
-    ...(cls ? featChoices({ kind: "class", classId: cls.id, level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level })) : []),
+    ...(cls ? featChoices({ kind: "class", classId: cls.id, level: featLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level })) : []),
   ];
-  const archetypeRows = featChoices({ kind: "archetype", level: archetypeLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: featInfo(feat), hint: `Уровень ${feat.level}`, level: feat.level }));
+  const archetypeRows = featChoices({ kind: "archetype", level: archetypeLevel || undefined }).map((feat) => ({ id: feat.id, name: feat.name, info: "", hint: `Уровень ${feat.level}`, level: feat.level }));
   function mark<T extends { id: string; hint?: string }>(rows: T[]): T[] {
     return rows.map((row) => {
       const line = advisedLine(draft, row.id);
       return line ? { ...row, hint: line } : row;
     });
   }
-  function remember(row: { name: string; info: string }) {
-    update({ customFeats: [...draft.customFeats, { name: row.name, info: row.info }] });
+  function remember(row: { id: string; name: string; info: string }) {
+    const indexed = FEAT_BY_ID.get(row.id);
+    update({ customFeats: [...draft.customFeats, { name: row.name, info: row.info || (indexed ? featInfo(indexed) : row.name) }] });
   }
+  const needSkill = skillFeatAtCreation(draft.classId);
+  const needClass = Boolean((cls?.featLevel1 || ambition) && draft.classId !== "custom");
+  const focus = !draft.choices.ancestryFeat ? "ancestry" : needSkill && !draft.choices.skillFeat ? "skill" : generalSlot && !draft.choices.generalFeat ? "general" : needClass && !draft.choices.classFeat ? "class" : "";
+  const slotTitle = (title: string, id: string | undefined, required: boolean) => {
+    const name = id ? FEAT_BY_ID.get(id)?.name : "";
+    return name ? `${title} · ${name}` : required ? `${title} · выберите одну` : `${title} · по желанию`;
+  };
   return (
     <>
       <FeatAdvise draft={draft} setChoice={setChoice} />
       {draft.heritageId === "skilled" && <p className="tiny">Навык умелого наследия выбирается на шаге наследия.</p>}
-      <p className="tiny">Черта 1 уровня закрывает слот создания. Черта другого уровня записывается на лист текстом и не подменяет слот 1 уровня.</p>
-      <PickList
-        title="Черта народа"
-        testId="feat-picker"
-        rows={mark(ancestryRows)}
-        selected={draft.choices.ancestryFeat ?? ""}
-        level={featLevel}
-        onLevel={setFeatLevel}
-        onPick={(row) => { if ((row.level ?? 1) <= 1) setChoice("ancestryFeat", row.id); else remember(row); }}
-        empty="У этого народа в выбранном уровне нет черты. Поставьте другой уровень."
-      />
-      {skillFeatAtCreation(draft.classId) ? (
+      <p className="tiny">Откройте одну строку и выберите черту. Правило откроется по «Подробнее».</p>
+      <QuietFold title={slotTitle("Черта народа", draft.choices.ancestryFeat, draft.ancestryId !== "custom")} startOpen={focus === "ancestry"}>
         <PickList
-          title="Черта навыка"
-          testId="skill-feat-picker"
-          rows={mark(skillRows)}
-          selected={draft.choices.skillFeat ?? ""}
+          title="Черта народа"
+          testId="feat-picker"
+          rows={mark(ancestryRows)}
+          selected={draft.choices.ancestryFeat ?? ""}
           level={featLevel}
           onLevel={setFeatLevel}
-          note="Если черта серая в коротком списке, не хватает навыка. Остальные черты книги выбираются по имени."
-          onPick={(row) => {
-            const reason = skillFeatBlock(row.id, trained);
-            if (reason) return;
-            if ((row.level ?? 1) <= 1) setChoice("skillFeat", row.id);
-            else remember(row);
-          }}
+          onPick={(row) => { if ((row.level ?? 1) <= 1) setChoice("ancestryFeat", row.id); else remember(row); }}
+          empty="У этого народа в выбранном уровне нет черты. Поставьте другой уровень."
         />
+      </QuietFold>
+      {needSkill ? (
+        <QuietFold title={slotTitle("Черта навыка", draft.choices.skillFeat, true)} startOpen={focus === "skill"}>
+          <PickList
+            title="Черта навыка"
+            testId="skill-feat-picker"
+            rows={mark(skillRows)}
+            selected={draft.choices.skillFeat ?? ""}
+            level={featLevel}
+            onLevel={setFeatLevel}
+            note="Если черта серая в коротком списке, не хватает навыка. Остальные черты книги выбираются по имени."
+            onPick={(row) => {
+              const reason = skillFeatBlock(row.id, trained);
+              if (reason) return;
+              if ((row.level ?? 1) <= 1) setChoice("skillFeat", row.id);
+              else remember(row);
+            }}
+          />
+        </QuietFold>
       ) : (
         <p className="tiny">Черта навыка у этого класса начинается со 2 уровня. На создании её нет.</p>
       )}
-      <PickList
-        title="Общие черты"
-        testId="general-feat-picker"
-        rows={mark(generalRows)}
-        selected={draft.choices.generalFeat ?? ""}
-        level={featLevel}
-        onLevel={setFeatLevel}
-        note={generalSlot ? "Общий слот открыт." : "Без универсального наследия или «Общей подготовки» общий слот 1 уровня закрыт. Черту всё равно можно записать на лист."}
-        onPick={(row) => {
-          if (generalSlot && (row.level ?? 1) <= 1) setChoice("generalFeat", row.id);
-          else remember(row);
-        }}
-      />
-      <PickList
-        title="Черта класса"
-        testId="class-feat-picker"
-        rows={mark(classRows)}
-        selected={draft.choices.classFeat ?? ""}
-        level={featLevel}
-        onLevel={setFeatLevel}
-        note={(cls?.featLevel1 || ambition) ? "На 1 уровне этому классу нужна черта класса." : "На 1 уровне отдельный слот класса может быть закрыт. Черты следующих уровней всё равно открыты."}
-        empty="На этом уровне у класса нет черты. Выберите другой уровень: список не пустой на тех ступенях, где книга даёт черту."
-        onPick={(row) => {
-          if ((row.level ?? 1) <= 1 && (cls?.featLevel1 || ambition)) setChoice("classFeat", row.id);
-          else remember(row);
-        }}
-      />
-      <PickList
-        title="Архетипы и посвящения"
-        testId="archetype-picker"
-        rows={mark(archetypeRows)}
-        selected={draft.choices.archetype ?? ""}
-        level={archetypeLevel}
-        onLevel={setArchetypeLevel}
-        note="Посвящение обычно берётся со 2 уровня. Здесь его можно выбрать и записать на лист."
-        onPick={(row) => { setChoice("archetype", row.id); remember(row); }}
-      />
+      <QuietFold title={slotTitle("Общая черта", draft.choices.generalFeat, generalSlot)} startOpen={focus === "general"}>
+        <PickList
+          title="Общие черты"
+          testId="general-feat-picker"
+          rows={mark(generalRows)}
+          selected={draft.choices.generalFeat ?? ""}
+          level={featLevel}
+          onLevel={setFeatLevel}
+          note={generalSlot ? "Общий слот открыт." : "Без универсального наследия или «Общей подготовки» общий слот 1 уровня закрыт. Черту всё равно можно записать на лист."}
+          onPick={(row) => {
+            if (generalSlot && (row.level ?? 1) <= 1) setChoice("generalFeat", row.id);
+            else remember(row);
+          }}
+        />
+      </QuietFold>
+      <QuietFold title={slotTitle("Черта класса", draft.choices.classFeat, needClass)} startOpen={focus === "class"}>
+        <PickList
+          title="Черта класса"
+          testId="class-feat-picker"
+          rows={mark(classRows)}
+          selected={draft.choices.classFeat ?? ""}
+          level={featLevel}
+          onLevel={setFeatLevel}
+          note={needClass ? "На 1 уровне этому классу нужна черта класса." : "На 1 уровне отдельный слот класса может быть закрыт. Черты следующих уровней всё равно открыты."}
+          empty="На этом уровне у класса нет черты. Выберите другой уровень: список не пустой на тех ступенях, где книга даёт черту."
+          onPick={(row) => {
+            if ((row.level ?? 1) <= 1 && needClass) setChoice("classFeat", row.id);
+            else remember(row);
+          }}
+        />
+      </QuietFold>
+      <QuietFold title={slotTitle("Архетипы и посвящения", draft.choices.archetype, false)}>
+        <PickList
+          title="Архетипы и посвящения"
+          testId="archetype-picker"
+          rows={mark(archetypeRows)}
+          selected={draft.choices.archetype ?? ""}
+          level={archetypeLevel}
+          onLevel={setArchetypeLevel}
+          note="Посвящение обычно берётся со 2 уровня. Здесь его можно выбрать и записать на лист."
+          onPick={(row) => { setChoice("archetype", row.id); remember(row); }}
+        />
+      </QuietFold>
       <CustomFeats draft={draft} update={update} />
     </>
   );
@@ -1529,6 +1589,11 @@ function GearStep({ draft, update }: { draft: Draft; update: (partial: Partial<D
   const [shown, setShown] = useState(24);
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
   const legacyDnd = edition === "dnd-2014";
+  const shelf = useMemo(() => catalog(draft.system), [draft.system]);
+  const noteShelf = useMemo(() => notedGear(draft.system), [draft.system]);
+  const needle = query.trim().toLocaleLowerCase("ru");
+  const items = useMemo(() => ruSort(shelf.filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name), [shelf, needle]);
+  const notes = useMemo(() => ruSort(noteShelf.filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name), [noteShelf, needle]);
   if (draft.system && !filledEdition(edition) && !legacyDnd) {
     return (
       <>
@@ -1540,9 +1605,6 @@ function GearStep({ draft, update }: { draft: Draft; update: (partial: Partial<D
   }
   const preview = gearPreview(draft);
   const cls5 = (legacyDnd ? CLASSES_2014 : CL5).find((item) => item.id === draft.classId);
-  const needle = query.trim().toLocaleLowerCase("ru");
-  const items = ruSort(catalog(draft.system).filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name);
-  const notes = ruSort(notedGear(draft.system).filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name);
   function buy(id: string, delta: number) {
     const bought = draft.bought.map((row) => ({ ...row }));
     const row = bought.find((item) => item.id === id);
@@ -1652,7 +1714,7 @@ function SpellStep({ draft, update }: { draft: Draft; update: (partial: Partial<
   const [rank, setRank] = useState(-1);
   const tradition = creationSpellTradition(draft);
   const unfilled = draft.system ? !filledEdition(edition) && edition !== "dnd-2014" : false;
-  const selection = creationSpellSelection(draft);
+  const selection = useMemo(() => creationSpellSelection(draft), [draft]);
   const { options: spells, cantrips, leveled, prepared, invalid } = selection;
   const queryText = query.trim().toLocaleLowerCase("ru");
   const matches = ruSort(spells.filter(spell => (rank < 0 || spell.level === rank) && spell.name.toLocaleLowerCase("ru").includes(queryText)), spell => spell.name);

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ArtButton } from "./lightbox";
-import { learningNote, learningText } from "../data/learning";
+import { learningNote } from "../data/learning";
+import { choiceFace } from "./choice-face";
 
 const InfoContext = createContext<(title: string, text: string) => void>(() => {});
 
@@ -96,13 +97,36 @@ export function useCompact(): [boolean, () => void] {
   return [on, toggle];
 }
 
+export function QuietFold({
+  title,
+  note,
+  children,
+  startOpen = false,
+  testId,
+}: {
+  title: string;
+  note?: string;
+  children: ReactNode;
+  startOpen?: boolean;
+  testId?: string;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  return (
+    <details className="quiet-fold" open={open} data-testid={testId} onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary>{title}</summary>
+      {open && note ? <p className="tiny">{note}</p> : null}
+      {open ? children : null}
+    </details>
+  );
+}
+
 export function Choice({
   id,
   name,
   hint,
-  english,
   info,
   short,
+  line,
   art,
   on,
   onPick,
@@ -111,6 +135,9 @@ export function Choice({
   reason,
   chips,
   facts,
+  details,
+  onDetails,
+  children,
 }: {
   id: string;
   name: string;
@@ -118,6 +145,8 @@ export function Choice({
   english?: string;
   info: string;
   short?: string;
+  /** Готовая короткая строка. Если её нет, она собирается из пояснения. */
+  line?: string;
   art?: string;
   on: boolean;
   onPick: () => void;
@@ -126,28 +155,47 @@ export function Choice({
   reason?: string;
   chips?: string[];
   facts?: string;
+  details?: boolean;
+  onDetails?: (open: boolean) => void;
+  children?: ReactNode;
 }) {
   const lesson = learningNote(id);
+  const face = line || choiceFace({ reason, hint, short, info });
+  const showDetails = Boolean(details || children || facts || (chips && chips.length > 0) || info || (short && short !== face) || (hint && hint !== face) || lesson);
   return (
     <div className="choice-entry">
-    <div className={`option ${on ? "on" : ""} ${disabled ? "locked" : ""}`}>
-      {art ? <ArtButton src={art} label={name} description={short || hint || reason} onPick={disabled ? undefined : onPick} /> : null}
-      <button type="button" className="option-main" data-testid={testId ?? `opt-${id}`} aria-pressed={on} disabled={disabled} onClick={onPick}>
-        <b>{name}</b>
-        {english ? <small className="en-name">{english}</small> : null}
-        {chips && chips.length > 0 ? (
-          <span className="chips">
-            {chips.map((chip) => <span key={chip} className="chip">{chip}</span>)}
-          </span>
-        ) : null}
-        {facts && <small>{facts}</small>}
-        {reason ? <small>{reason}</small> : hint ? <small>{hint}</small> : null}
-      </button>
-      <Info title={name} text={learningText(id, short ? `${short}\n\n${info}` : info)} />
-    </div>
-    {on && lesson && <div className="choice-description stack" data-testid={`explanation-${id}`}>
-      <p>{lesson.meaning}</p><p><b>Когда полезно.</b> {lesson.useful}</p><p><b>Пример.</b> {lesson.example}</p><p><b>Ограничение.</b> {lesson.caution}</p>
-    </div>}
+      <div className={`option ${on ? "on" : ""} ${disabled ? "locked" : ""}`}>
+        {art ? <ArtButton src={art} label={name} description={face || short || hint || reason} onPick={disabled ? undefined : onPick} /> : null}
+        <button type="button" className="option-main" data-testid={testId ?? `opt-${id}`} aria-pressed={on} disabled={disabled} onClick={onPick}>
+          <b>{name}</b>
+          {face ? <small>{face}</small> : null}
+        </button>
+      </div>
+      {showDetails && (
+        <details className="choice-more" onToggle={(event) => onDetails?.(event.currentTarget.open)}>
+          <summary>Подробнее</summary>
+          <div className="choice-more-body">
+            {chips && chips.length > 0 ? (
+              <span className="chips">
+                {chips.map((chip) => <span key={chip} className="chip">{chip}</span>)}
+              </span>
+            ) : null}
+            {hint && hint !== face ? <p>{hint}</p> : null}
+            {facts ? <p>{facts}</p> : null}
+            {short && short !== face ? <p>{short}</p> : null}
+            {info ? <p>{info}</p> : null}
+            {lesson && (
+              <div className="stack" data-testid={`explanation-${id}`}>
+                <p>{lesson.meaning}</p>
+                <p><b>Когда полезно.</b> {lesson.useful}</p>
+                <p><b>Пример.</b> {lesson.example}</p>
+                <p><b>Ограничение.</b> {lesson.caution}</p>
+              </div>
+            )}
+            {children}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

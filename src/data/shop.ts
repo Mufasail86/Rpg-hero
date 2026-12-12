@@ -39,12 +39,17 @@ function rowsFor(system: "pf2e" | "dnd5e"): GearRow[] {
   return [...(lists as GearRow[]), ...(wide as GearRow[])];
 }
 
-export function extraGear(system: "pf2e" | "dnd5e", taken: Set<string>): { priced: CatalogItem[]; noted: { id: string; name: string; info: string }[] } {
+const gearCache = new Map<"pf2e" | "dnd5e", { priced: CatalogItem[]; noted: { id: string; name: string; info: string }[] }>();
+
+function parseGear(system: "pf2e" | "dnd5e"): { priced: CatalogItem[]; noted: { id: string; name: string; info: string }[] } {
+  const cached = gearCache.get(system);
+  if (cached) return cached;
   const priced: CatalogItem[] = [];
   const noted: { id: string; name: string; info: string }[] = [];
+  const seen = new Set<string>();
   for (const row of rowsFor(system)) {
-    if (!GEAR.has(row.category) || taken.has(row.id)) continue;
-    taken.add(row.id);
+    if (!GEAR.has(row.category) || seen.has(row.id)) continue;
+    seen.add(row.id);
     const cost = costCp(row.text ?? "");
     if (cost == null) {
       noted.push({ id: row.id, name: row.name, info: row.short || row.text });
@@ -64,5 +69,16 @@ export function extraGear(system: "pf2e" | "dnd5e", taken: Set<string>): { price
       ...(weapon && { weapon }),
     });
   }
+  const parsed = { priced, noted };
+  gearCache.set(system, parsed);
+  return parsed;
+}
+
+export function extraGear(system: "pf2e" | "dnd5e", taken: Set<string>): { priced: CatalogItem[]; noted: { id: string; name: string; info: string }[] } {
+  const parsed = parseGear(system);
+  const priced = parsed.priced.filter((item) => !taken.has(item.id));
+  const noted = parsed.noted.filter((item) => !taken.has(item.id));
+  for (const item of priced) taken.add(item.id);
+  for (const item of noted) taken.add(item.id);
   return { priced, noted };
 }
