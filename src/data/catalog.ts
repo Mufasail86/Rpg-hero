@@ -1,5 +1,5 @@
 import { CLASSES as CL5, CONDITIONS as COND5, EPIC_BOONS, GENERAL_FEATS, ITEMS as ITEMS5, MASTERY, ORIGIN_FEATS, SKILLS as SK5, SPECIES, SPELLS as SP5, STYLE_FEATS, BACKGROUNDS as BG5, BACKGROUNDS_2014 as BG2014 } from "./dnd5e";
-import { defaultSources, type LicenseId, type ReviewStatus, type RulesEdition, type Spoiler, packById } from "./editions";
+import { defaultSources, fold, type LicenseId, type ReviewStatus, type RulesEdition, type Spoiler, packById } from "./editions";
 import { LORE, LORE_TOPIC_NAME, loreTopic } from "./lore";
 import pfCorePack from "./generated/pf-core.json";
 import pfLegacyPack from "./generated/pf-legacy.json";
@@ -352,6 +352,8 @@ function loreEntries(): RuleEntry[] {
 }
 
 let cached: RuleEntry[] | null = null;
+let tokenIndex: Map<string, RuleEntry> | null = null;
+let haystack: Map<string, string> | null = null;
 
 export function allEntries(): RuleEntry[] {
   if (cached) return cached;
@@ -371,11 +373,24 @@ export function allEntries(): RuleEntry[] {
     }
   }
   cached = list;
+  tokenIndex = byToken;
   return list;
 }
 
 export function entryByToken(token: string): RuleEntry | undefined {
-  return allEntries().find((entry) => entry.token === token);
+  if (!tokenIndex) allEntries();
+  return tokenIndex?.get(token);
+}
+
+/** Сложенный текст для поиска. Собирается один раз, а не на каждую букву запроса. */
+export function entryHaystack(entry: RuleEntry): string {
+  if (!haystack) {
+    haystack = new Map();
+    for (const row of allEntries()) {
+      haystack.set(row.token, fold(`${row.name} ${row.originalName} ${row.altNames.join(" ")} ${row.categoryTitle} ${row.short} ${row.text}`));
+    }
+  }
+  return haystack.get(entry.token) ?? "";
 }
 
 export function rulesCatalog(): RuleEntry[] {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { CARD_BY_ID, cardText } from "../data/cards";
+import { CARD_BY_ID } from "../data/cards";
 import { byRu } from "../sort";
+import { choiceFace } from "./choice-face";
 import { Choice } from "./common";
 import { RuleCardView } from "./rule-card";
 
@@ -55,7 +56,7 @@ export function PickList({
       <input
         className="search"
         type="search"
-        placeholder="Найти по русскому или английскому имени"
+        placeholder="Найти по названию"
         value={query}
         aria-label={title}
         onChange={(event) => { setQuery(event.target.value); setShown(24); }}
@@ -73,25 +74,34 @@ export function PickList({
       )}
       <p className="tiny">Показано {page.length} из {filtered.length}</p>
       {filtered.length === 0 && <p className="tiny">{empty ?? "В этом срезе черт нет. Смените уровень или запрос."}</p>}
-      {page.map((row) => {
-        const card = CARD_BY_ID.get(row.id);
-        return (
-          <div key={row.id} className="stack">
-            <Choice
-              id={row.id}
-              name={row.name}
-              hint={row.hint}
-              info={card ? cardText(card) : row.info}
-              on={selected === row.id}
-              onPick={() => onPick(row)}
-            />
-            {card && <RuleCardView card={card} />}
-          </div>
-        );
-      })}
+      {page.map((row) => (
+        <PickChoice key={row.id} row={row} selected={selected === row.id} onPick={() => onPick(row)} />
+      ))}
       {shown < filtered.length && (
         <button type="button" className="btn" onClick={() => setShown((value) => value + 24)}>Показать ещё</button>
       )}
     </section>
+  );
+}
+
+function PickChoice({ row, selected, onPick }: { row: PickRow; selected: boolean; onPick: () => void }) {
+  const [open, setOpen] = useState(false);
+  const summary = CARD_BY_ID.get(row.id)?.summary ?? "";
+  const line = choiceFace({ hint: row.hint, info: summary || row.info });
+  const card = open ? CARD_BY_ID.get(row.id) : undefined;
+  return (
+    <Choice
+      id={row.id}
+      name={row.name}
+      line={line}
+      info=""
+      details={CARD_BY_ID.has(row.id) || Boolean(row.info)}
+      onDetails={setOpen}
+      on={selected}
+      onPick={onPick}
+    >
+      {open && card ? <RuleCardView card={card} /> : null}
+      {open && !card && row.info ? <p>{row.info}</p> : null}
+    </Choice>
   );
 }
