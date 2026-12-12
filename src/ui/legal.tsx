@@ -1,47 +1,55 @@
+import { lazy, Suspense, useState, type ReactNode } from "react";
+import { PAIZO_TRADEMARK, SRD_2014_NOTICE, SRD_2024_NOTICE } from "../data/license-notices";
+
+const PaizoSourceList = lazy(() => import("./legal-sources").then((mod) => ({ default: mod.PaizoSourceList })));
+const OglLicenseText = lazy(() => import("./legal-ogl").then((mod) => ({ default: mod.OglLicenseText })));
+
+function Fold({ summary, children }: { summary: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="legal-fold"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>{summary}</summary>
+      {open ? <Suspense fallback={<p className="tiny">Открываем текст…</p>}>{children}</Suspense> : null}
+    </details>
+  );
+}
+
 export function LegalText() {
   return (
     <div className="stack">
       <section className="card">
+        <h2>Откуда правила</h2>
+        <p className="prose">
+          В приложении свой короткий русский пересказ открытых правил: числа, проверки и шаги. Абзацы книг, чужие переводы, карты и рисунки издателей сюда не копировались. Английские абзацы ниже оставлены, потому что так требует лицензия.
+        </p>
+      </section>
+      <section className="card">
         <h2>D&D</h2>
         <p className="prose">
-          В приложении — короткий русский пересказ механик из открытого справочника. Числа, которые помечены сверенными, сняты со справочника 5.2.1 и, отдельно, со справочника 5.1. Бестиарий каждой редакции лежит на своём экране и в лист не подмешивается.
+          Правила 2024 года взяты из открытого справочника 5.2.1. Правила 2014 года лежат отдельно и взяты из выпуска открытого справочника 5.1 по лицензии Creative Commons Attribution 4.0. Для справочника 5.1 эта сборка не использует Open Game License. Закрытые главы книги игрока и миры в правила не входят: на экране преданий только свой короткий пересказ и ссылка.
         </p>
-        <p className="prose">
-          Текст ниже — обязательная пометка лицензии. Её формулировка задана лицензией и остаётся на английском.
-        </p>
-        <p className="prose">
-          This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
-        </p>
-        <p className="prose">
-          Названия игры остаются товарными знаками правообладателя. Миры лежат на экране преданий своими короткими пересказами и ссылками. Закрытые главы книги игрока и чужие переводы сюда не копируются.
-        </p>
-        <p className="prose">
-          This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
-        </p>
+        <details className="legal-fold">
+          <summary>Текст пометки CC-BY-4.0</summary>
+          <p className="tiny">Формулировка задана лицензией и остаётся на английском.</p>
+          <p className="prose">{SRD_2024_NOTICE}</p>
+          <p className="prose">{SRD_2014_NOTICE}</p>
+        </details>
       </section>
       <section className="card">
         <h2>Pathfinder</h2>
         <p className="prose">
-          Правила ремастера, которые уже лежат в приложении, взяты из открытых книг ORC и пересказаны по-русски своими словами. Имена стран и божеств стоят только на экране преданий, по политике сообщества, и в формулы листа не входят. Бестиарий ядра чудовищ — отдельный экран.
+          Ремастер взят из публикаций Paizo по лицензии ORC. Правила до ремастера лежат отдельно, по лицензии OGL 1.0a, и в конструктор ремастера не подмешиваются. Имена стран и божеств стоят только на экране преданий, по политике сообщества, и в формулы листа не входят.
         </p>
-        <p className="prose">
-          Текст ниже — обязательная пометка лицензии. Её формулировка задана лицензией и остаётся на английском.
-        </p>
-        <p className="prose">
-          This product is licensed under the Open RPG Creative (ORC) License, located at the Library of Congress under number TX 9-307-067, and available online at https://paizo.com/orclicense and https://azoralaw.com/orclicense. This product is based on the following product: Pathfinder Player Core, © 2023, Paizo Inc. Authors: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter.
-        </p>
-        <p className="prose">
-          Pathfinder, Paizo, and the Paizo golem logo are trademarks of Paizo Inc. Reserved Material is not included.
-        </p>
-        <p className="prose">
-          Русская подпись: бестиарий ремастера снят с Pathfinder Monster Core. В поле публикации пакета авторы не названы, поэтому отдельная строка авторов не добавлена.
-        </p>
-        <p className="prose">
-          This product includes material from Pathfinder Monster Core and is licensed under the Open RPG Creative (ORC) License, available at https://paizo.com/orclicense. Reserved Material is not included.
-        </p>
-        <p className="prose">
-          Описания на русском короткие и свои. Они объясняют проверку, бонус и шаг правила, а не копируют абзацы книги.
-        </p>
+        <p className="prose">{PAIZO_TRADEMARK}</p>
+        <Fold summary="Список книг Paizo и строки прав">
+          <PaizoSourceList />
+        </Fold>
+        <Fold summary="Полный текст лицензии OGL 1.0a">
+          <OglLicenseText />
+        </Fold>
       </section>
       <section className="card">
         <h2>Своя запись</h2>
