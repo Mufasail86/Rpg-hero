@@ -8,7 +8,7 @@ import { initiativeOf, saveMod, skillRows, spellNumbers } from "../rules";
 import { resolveCheck, characterHasFeat } from "../skills/guide";
 import { fmt, mod, type Character, type CombatState, type DndCombat } from "../types";
 import { portraitSrc } from "../ui/art";
-import { trainingStats, criticalFormula, damageFormula, weaponGrip, type TrainingDifficulty, type TrainingStats, type TrainingWeapon } from "./training";
+import { trainingStats, criticalFormula, damageFormula, trainingFoeHp, weaponGrip, type TrainingDifficulty, type TrainingStats, type TrainingWeapon } from "./training";
 import { battleMap, coneCells, findPath, gridDistance, lineOfSight, pathCost, sameCell, walkable, type Cell } from "./tactical-map";
 import { sightAt, DEFAULT_ENVIRONMENT, type Environment } from "./tactical-vision";
 
@@ -145,6 +145,7 @@ function heroData(hero: Character): TacticalActor {
 export function startTactical(hero: Character, setup: TacticalSetup, roller: BattleRoller): TacticalState {
   requireRule(hero.rules?.edition !== "dnd-2014" && hero.rules?.edition !== "pf-legacy", "Этот учебный стол использует D&D 2024 и Pathfinder Remaster. Выберите учебного героя подходящей редакции.");
   const player = heroData(hero); player.dnd = emptyDndCombat(hero.system === "dnd5e" ? sheetDnd(hero)?.resources : []); const power = setup.difficulty === "hard" ? 2 : setup.difficulty === "easy" ? -2 : 0;
+  const foeHp = trainingFoeHp(player.maxHp, player.damage, setup.difficulty, hero.system);
   if (setup.grip === 2) {
     const stats = trainingStats(hero);
     requireRule(hero.system === "pf2e" && stats.weapons[0]?.twoHandDie && !stats.shield, "Для двуручного хвата нужно подходящее оружие и свободная рука.");
@@ -158,7 +159,7 @@ export function startTactical(hero: Character, setup: TacticalSetup, roller: Bat
   const shield = hero.items.find(item => item.kind === "shield" && item.equipped)?.shield;
   player.shieldHp = shield?.hp ?? 20; player.shieldMax = player.shieldHp;
   if (trainingStats(hero).weapons[0]?.ranged) player.opportunity = false;
-  const npc = (id: string, name: string, pos: Cell, team: TacticalActor["team"], caster = false): TacticalActor => ({ ...structuredClone(player), id, name, pos, team, portrait: team === "party" ? "art/elf-portrait.jpg" : caster ? "art/goblin-portrait.jpg" : "art/orc-portrait.jpg", hp: Math.max(8, Math.round(player.maxHp * (setup.difficulty === "hard" ? 1 : 0.7))), maxHp: Math.max(8, Math.round(player.maxHp * (setup.difficulty === "hard" ? 1 : 0.7))), ac: Math.max(10, player.attack + 9 + power), attack: player.ac - 11 + power, damage: `1d6+${Math.floor(hero.level / 3)}`, speed: 25, initiative: 2 + power, saves: Object.fromEntries(Object.keys(SAVES).map(key => [key, Math.max(1, player.attack - 3 + power)])), slots: {}, caster, opportunity: team === "enemy" && !caster && setup.scenario !== "dummy" });
+  const npc = (id: string, name: string, pos: Cell, team: TacticalActor["team"], caster = false): TacticalActor => ({ ...structuredClone(player), id, name, pos, team, portrait: team === "party" ? "art/elf-portrait.jpg" : caster ? "art/goblin-portrait.jpg" : "art/orc-portrait.jpg", hp: foeHp, maxHp: foeHp, ac: Math.max(10, player.attack + 9 + power), attack: player.ac - 11 + power, damage: `1d6+${Math.floor(hero.level / 3)}`, speed: 25, initiative: 2 + power, saves: Object.fromEntries(Object.keys(SAVES).map(key => [key, Math.max(1, player.attack - 3 + power)])), slots: {}, caster, opportunity: team === "enemy" && !caster && setup.scenario !== "dummy" });
   const ally = npc("ally", "Союзник Лис", { x: 2, y: 3 }, "party");
   if (setup.ally !== "fighter") ally.hp = Math.max(1, Math.floor(ally.maxHp / 2));
   ally.opportunity = false;
