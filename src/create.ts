@@ -40,6 +40,20 @@ import {
   skillById as skill5,
 } from "./data/dnd5e";
 import {
+  DRAGON_ANCESTORS,
+  FAVORED_ENEMIES,
+  FAVORED_TERRAINS,
+  FIGHTING_STYLES_2014,
+  SUBCLASS_LEVEL_2014,
+  class2014,
+  grants2014,
+  lineage2014,
+  racialBonuses,
+  species2014,
+  spell2014ById,
+  spells2014,
+} from "./data/dnd2014";
+import {
   ANCESTRIES,
   CLASSES as CL2,
   CONDITIONS as COND2,
@@ -110,7 +124,7 @@ function classCasts(d: Draft): boolean {
   if (!d.system || !d.classId) return false;
   if (d.classId === "custom") return d.customClass.caster !== "none";
   if (d.system === "pf2e") return Boolean(CL2.find((x) => x.id === d.classId)?.spell);
-  return Boolean(CL5.find((x) => x.id === d.classId)?.caster);
+  return Boolean(dndClass(d)?.caster);
 }
 
 export function validateStep(d: Draft, step: StepId): string | null {
@@ -143,8 +157,19 @@ function activeEdition(d: Draft) {
   return d.system ? resolveEdition(d.system, d.edition) : "dnd-2024";
 }
 
+function legacyDnd(d: Draft): boolean {
+  return activeEdition(d) === "dnd-2014";
+}
+
+function dndClass(d: Draft) {
+  return legacyDnd(d) ? class2014(d.classId) : CL5.find((row) => row.id === d.classId);
+}
+
 function editionOpen(d: Draft): boolean {
-  return d.system ? filledEdition(activeEdition(d)) : true;
+  if (!d.system) return true;
+  const edition = activeEdition(d);
+  if (edition === "dnd-2014") return true;
+  return filledEdition(edition);
 }
 
 function knownAncestry(d: Draft): boolean {
@@ -153,6 +178,16 @@ function knownAncestry(d: Draft): boolean {
 }
 
 function validateAncestry(d: Draft): string | null {
+  if (d.system === "dnd5e" && legacyDnd(d)) {
+    if (!d.ancestryId) return "Выберите народ или свою запись.";
+    if (d.ancestryId === "custom") {
+      if (!d.customAncestry.name.trim()) return "Назовите свой народ.";
+      if (!Number(d.customAncestry.speed)) return "Укажите скорость числом.";
+      return null;
+    }
+    if (!species2014(d.ancestryId)) return "В правилах 2014 года этого народа нет. Выберите народ справочника 5.1 или свою запись.";
+    return null;
+  }
   if (!editionOpen(d) && d.ancestryId !== "custom" && !knownAncestry(d)) {
     return "В этой редакции этого народа нет. Выберите человека из открытого списка, свою запись или другую редакцию.";
   }
@@ -177,6 +212,7 @@ function validateHeritage(d: Draft): string | null {
     if (d.versatileHeritageId === "umbral") return "«Сумеречный» — наследие гнома, не универсальное.";
     if (!versatileIds().includes(d.versatileHeritageId)) return "Такого универсального наследия в пакете нет.";
   }
+  if (d.system === "dnd5e" && legacyDnd(d)) return validateHeritage2014(d);
   if (d.system === "dnd5e") {
     const species = SPECIES.find((s) => s.id === d.ancestryId);
     if (!species) return "Неизвестный народ.";
@@ -193,6 +229,32 @@ function validateHeritage(d: Draft): string | null {
   return null;
 }
 
+function validateHeritage2014(d: Draft): string | null {
+  const species = species2014(d.ancestryId);
+  if (!species) return "Неизвестный народ.";
+  if (species.lineage?.length && !lineage2014(species.id, c(d, "lineage"))) return "Выберите наследие.";
+  if (species.bonusPicks) {
+    const picks = [c(d, "asi1"), c(d, "asi2")].filter(Boolean) as Ability[];
+    const blocked = new Set(species.bonusPicks.blocked);
+    if (picks.length !== species.bonusPicks.count || new Set(picks).size !== picks.length || picks.some((ability) => blocked.has(ability))) {
+      return "Выберите две разные характеристики для +1. Харизма уже повышена народом.";
+    }
+  }
+  if (species.skillPicks && new Set(m(d, "heritageSkills")).size !== species.skillPicks) return "Выберите два разных навыка полуэльфа.";
+  if (species.wizardCantrip && !spells2014("wizard", 0).some((spell) => spell.id === c(d, "elfCantrip") && spell.level === 0)) return "Выберите заговор волшебника.";
+  return null;
+}
+
+function validateFeats2014(d: Draft): string | null {
+  const cls = class2014(d.classId);
+  if (cls?.fightingStyle && !FIGHTING_STYLES_2014.some((feat) => feat.id === c(d, "style"))) return "Выберите боевой стиль.";
+  const proficient = new Set([...fixedSkills(d), ...m(d, "skills")]);
+  if (cls?.expertise && (new Set(m(d, "expertise")).size !== cls.expertise || m(d, "expertise").length !== cls.expertise || m(d, "expertise").some((id) => !proficient.has(id)))) {
+    return "Выберите два разных навыка экспертизы среди тех, которыми владеете.";
+  }
+  return null;
+}
+
 function validateBackground(d: Draft): string | null {
   const edition = activeEdition(d);
   const legacyBackground = edition === "dnd-2014" && Boolean(bg2014(d));
@@ -200,7 +262,7 @@ function validateBackground(d: Draft): string | null {
   if (!d.backgroundId) return "Выберите происхождение или свою запись.";
   if (d.backgroundId === "custom") {
     if (!d.customBackground.name.trim()) return "Назовите своё происхождение.";
-    if (d.system === "dnd5e" && c(d, "noBoost") !== "yes") {
+    if (d.system === "dnd5e" && !legacyDnd(d) && c(d, "noBoost") !== "yes") {
       const abs = [c(d, "cba"), c(d, "cbb"), c(d, "cbc")];
       if (new Set(abs).size < 3 || abs.some((x) => !x)) return "Выберите три разные характеристики происхождения.";
     }
@@ -233,9 +295,12 @@ function validateClass(d: Draft): string | null {
     return null;
   }
   if (d.system === "dnd5e") {
-    const cls = CL5.find((x) => x.id === d.classId);
+    const cls = dndClass(d);
     if (!cls) return "Неизвестный класс.";
-    if ((cls.id === "cleric" || cls.id === "druid") && !c(d, "order")) return "Выберите орден или порядок.";
+    if (!legacyDnd(d) && (cls.id === "cleric" || cls.id === "druid") && !c(d, "order")) return "Выберите орден или порядок.";
+    if (legacyDnd(d) && cls.id === "ranger" && !FAVORED_ENEMIES.some((row) => row.id === c(d, "favoredEnemy"))) return "Выберите избранного врага.";
+    if (legacyDnd(d) && cls.id === "ranger" && !FAVORED_TERRAINS.some((row) => row.id === c(d, "favoredTerrain"))) return "Выберите избранную местность.";
+    if (legacyDnd(d) && cls.id === "sorcerer" && !DRAGON_ANCESTORS.some((row) => row.id === c(d, "dragonAncestor"))) return "Выберите предка дракона.";
     return null;
   }
   const cls = CL2.find((x) => x.id === d.classId);
@@ -266,6 +331,7 @@ function validateSkills(d: Draft): string | null {
 
 function validateFeats(d: Draft): string | null {
   if (!editionOpen(d)) return null;
+  if (d.system === "dnd5e" && legacyDnd(d)) return validateFeats2014(d);
   if (d.system === "dnd5e") {
     const cls = CL5.find((x) => x.id === d.classId);
     if (cls?.fightingStyle && !STYLE_FEATS.some(feat => feat.id === c(d, "style"))) return "Выберите боевой стиль.";
@@ -375,6 +441,13 @@ function scores5(d: Draft, method: string): { ok: true; scores: Record<Ability, 
     if (!sameMultiset(ABILITIES.map((id) => d.scores[id]), d.pool)) return { ok: false, error: "Назначьте каждый бросок ровно одной характеристике." };
   } else return { ok: false, error: "Неизвестный способ." };
   const scores = { ...d.scores };
+  if (legacyDnd(d)) {
+    const picks = [c(d, "asi1"), c(d, "asi2")].filter(Boolean) as Ability[];
+    const bonus = racialBonuses(d.ancestryId, c(d, "lineage"), picks);
+    for (const [ability, amount] of Object.entries(bonus)) scores[ability as Ability] += amount ?? 0;
+    if (ABILITIES.some((id) => scores[id] > 20)) return { ok: false, error: "Характеристика не может стать выше 20." };
+    return { ok: true, scores };
+  }
   const abs = backgroundAbilityList(d);
   if (abs.length === 3 && c(d, "noBoost") !== "yes") {
     const mode = c(d, "boostMode");
@@ -526,7 +599,7 @@ export function creationMeters(d: Draft): ChoiceMeter[] {
     const cls = CL2.find((item) => item.id === d.classId);
     if (cls?.featLevel1 && (cls.feats.length > 0 || levelOneClassFeats(cls.id).length > 0)) meters.push({ id: "class-feat", label: "Черта класса", have: c(d, "classFeat") ? 1 : 0, need: 1 });
   }
-  if (d.system === "dnd5e" && d.ancestryId === "human") {
+  if (d.system === "dnd5e" && d.ancestryId === "human" && !legacyDnd(d)) {
     meters.push({ id: "origin-feat", label: "Черта происхождения", have: c(d, "humanFeat") ? 1 : 0, need: 1 });
   }
   const budget = spellBudget(d);
@@ -546,14 +619,14 @@ export function skillFeatAtCreation(classId: string): boolean {
 
 export function skillNeed(d: Draft, scores: Record<Ability, number>): number {
   if (d.classId === "custom") return d.system === "pf2e" ? Math.max(0, 2 + mod(scores.int)) : 2;
-  if (d.system === "dnd5e") return CL5.find((x) => x.id === d.classId)?.skillCount ?? 2;
+  if (d.system === "dnd5e") return dndClass(d)?.skillCount ?? 2;
   const cls = CL2.find((x) => x.id === d.classId);
   return Math.max(0, (cls?.extraSkills ?? 2) + mod(scores.int));
 }
 
 export function creationClassSkills(d: Draft): string[] {
   if (d.system === "pf2e") return SK2.map(skill => skill.id);
-  const allowed = CL5.find(row => row.id === d.classId)?.skillChoices;
+  const allowed = dndClass(d)?.skillChoices;
   return !allowed || allowed === "any" ? SK5.map(skill => skill.id) : allowed;
 }
 
@@ -573,6 +646,11 @@ export function fixedSkills(d: Draft): string[] {
   if (d.system === "dnd5e") {
     const bg = activeBackground5(d);
     if (bg) list.push(...bg.skills);
+    if (legacyDnd(d)) {
+      const people = species2014(d.ancestryId);
+      if (people?.fixedSkills) list.push(...people.fixedSkills);
+      list.push(...m(d, "heritageSkills"));
+    }
     if (d.ancestryId === "elf" && c(d, "elfSkill")) list.push(c(d, "elfSkill"));
     if (d.ancestryId === "human" && c(d, "humanSkill")) list.push(c(d, "humanSkill"));
     if (d.backgroundId === "custom" && c(d, "customSkill")) list.push(c(d, "customSkill"));
@@ -636,8 +714,8 @@ function spellLimits(d: Draft, scores: Record<Ability, number>) {
       kind,
     };
   }
-  const cls = CL5.find((x) => x.id === d.classId);
-  const extra = d.classId === "cleric" && c(d, "order") === "thaumaturge" || d.classId === "druid" && c(d, "order") === "magician" ? 1 : 0;
+  const cls = dndClass(d);
+  const extra = !legacyDnd(d) && (d.classId === "cleric" && c(d, "order") === "thaumaturge" || d.classId === "druid" && c(d, "order") === "magician") ? 1 : 0;
   const ability = cls?.caster ? mod(scores[cls.caster.ability]) : 0;
   const edition = activeEdition(d) === "dnd-2014" ? "dnd-2014" : "dnd-2024";
   const budget = dndSpellBudget(d.classId, 1, edition, ability);
@@ -668,6 +746,10 @@ function customSpellInst(d: Draft): SpellInst[] {
 
 export function creationSpellOptions(d: Draft): SpellInst[] {
   if (!d.system || !classCasts(d)) return [];
+  if (d.system === "dnd5e" && legacyDnd(d)) {
+    const grants = new Set(dndGrantedSpellIds(d, false));
+    return spells2014(d.classId, 1).filter((spell) => !grants.has(spell.id));
+  }
   const tradition = creationSpellTradition(d);
   const custom = d.classId === "custom";
   const grants = new Set(d.system !== "dnd5e" ? [] : d.classId === "ranger" ? ["hunters-mark"] : d.classId === "warlock" && c(d, "invocation") === "pact-of-the-tome" ? m(d, "tomeSpells") : []);
@@ -722,13 +804,13 @@ export function gearPreview(d: Draft) {
 
 function purseOf(d: Draft): { ok: true; copper: number; items: { id: string; qty: number; equipped?: boolean }[] } | { ok: false; error: string } {
   if (d.system === "dnd5e") {
-    const cls = CL5.find((x) => x.id === d.classId);
+    const cls = dndClass(d);
     const packs = cls?.packages ?? [];
     const pack = d.gearMode === "gold" ? packs.find((p) => p.items.length === 0) ?? packs[packs.length - 1] : packs.find((p) => p.id === d.gearMode);
     if (d.classId !== "custom" && !pack && d.gearMode !== "gold") return { ok: false, error: "Выберите набор класса." };
     let copper = (pack?.gp ?? (d.gearMode === "gold" ? 50 : 0)) * 100;
     const bg = activeBackground5(d);
-    if (d.choices.bgGear === "gold") copper += 50 * 100;
+    if (d.choices.bgGear === "gold" && !legacyDnd(d)) copper += 50 * 100;
     else if (bg) copper += bg.gp * 100;
     const items: { id: string; qty: number; equipped?: boolean }[] = (pack?.items ?? []).map((row) => ({
       id: row.id,
@@ -789,7 +871,7 @@ export function reviewSummary(d: Draft): ReviewSummary {
     ? (d.customAncestry.name.trim() || "Свой народ")
     : d.system === "pf2e"
       ? (ANCESTRIES.find((item) => item.id === d.ancestryId)?.name ?? "")
-      : (SPECIES.find((item) => item.id === d.ancestryId)?.name ?? "");
+      : ((legacyDnd(d) ? species2014(d.ancestryId)?.name : undefined) ?? SPECIES.find((item) => item.id === d.ancestryId)?.name ?? "");
   const background = d.backgroundId === "custom"
     ? (d.customBackground.name.trim() || "Своё происхождение")
     : d.system === "pf2e"
@@ -799,7 +881,7 @@ export function reviewSummary(d: Draft): ReviewSummary {
     ? (d.customClass.name.trim() || "Свой класс")
     : d.system === "pf2e"
       ? (CL2.find((item) => item.id === d.classId)?.name ?? "")
-      : (CL5.find((item) => item.id === d.classId)?.name ?? "");
+      : (dndClass(d)?.name ?? "");
   return { heading, ancestry, background, className };
 }
 
@@ -823,6 +905,10 @@ export function createCharacter(d: Draft): { ok: true; character: Character } | 
   if (!scored.ok) return scored;
   const character = d.system === "dnd5e" ? build5(d, scored.scores) : build2(d, scored.scores);
   character.level = targetLevel(d);
+  if (d.system) {
+    const edition = activeEdition(d);
+    character.rules = { edition, sources: defaultSources(edition), houseRules: "" };
+  }
   if (character.system === "dnd5e" && character.level > 1) {
     const average = Math.floor(character.hitDie / 2) + 1;
     character.hpRolls = Array.from({ length: character.level }, (_, index) => character.hpRolls[index] ?? average);
@@ -833,10 +919,6 @@ export function createCharacter(d: Draft): { ok: true; character: Character } | 
   if (withSlots.system === "dnd5e" && withSlots.dnd) withSlots = snapshotDnd(withSlots);
   withSlots.hpCurrent = hpMax(withSlots);
   withSlots.hpTemp = 0;
-  if (d.system) {
-    const edition = activeEdition(d);
-    withSlots.rules = { edition, sources: defaultSources(edition), houseRules: "" };
-  }
   if (d.versatileHeritageId) withSlots.versatileHeritageId = d.versatileHeritageId;
   if (d.development) withSlots.development = { ...d.development };
   return { ok: true, character: withSlots };
@@ -848,20 +930,20 @@ function seedDnd(d: Draft, scores: Record<Ability, number>, speed: number): DndP
   const push = (id: string, source: string, pick: string) => {
     if (pick) choices.push({ id, level: 1, source, pick });
   };
-  const cls = CL5.find(row => row.id === d.classId);
-  const speciesSkill = d.ancestryId === "human" ? c(d, "humanSkill") : d.ancestryId === "elf" ? c(d, "elfSkill") : "";
+  const cls = dndClass(d);
+  const speciesSkill = edition === "dnd-2014" ? "" : d.ancestryId === "human" ? c(d, "humanSkill") : d.ancestryId === "elf" ? c(d, "elfSkill") : "";
   if (speciesSkill) push("skill-species", "skill", speciesSkill);
   m(d, "skills").forEach((pick, index) => push(`skill-class-${index}`, "skill", pick));
   m(d, "expertise").forEach((pick, index) => push(`expertise-${index}`, "expertise", pick));
   if (cls?.fightingStyle) push("style-1", "style", c(d, "style"));
-  m(d, "mastery").forEach((pick, index) => push(`mastery-${index}`, "mastery", pick));
+  if (edition !== "dnd-2014") m(d, "mastery").forEach((pick, index) => push(`mastery-${index}`, "mastery", pick));
   const feat = activeBackground5(d)?.feat;
   if (feat && edition !== "dnd-2014") push("origin-feat", "feat", `feat:${feat}`);
   return {
     speciesId: d.ancestryId,
     backgroundId: d.backgroundId,
     classId: d.classId,
-    subclassId: "",
+    subclassId: edition === "dnd-2014" && SUBCLASS_LEVEL_2014[d.classId] === 1 ? ({ cleric: "life", sorcerer: "draconic", warlock: "fiend" }[d.classId] ?? "") : "",
     edition,
     base: { ...scores },
     speed,
@@ -872,25 +954,42 @@ function seedDnd(d: Draft, scores: Record<Ability, number>, speed: number): DndP
 }
 
 function build5(d: Draft, scores: Record<Ability, number>): Character {
-  const species = SPECIES.find((s) => s.id === d.ancestryId);
-  const cls = CL5.find((x) => x.id === d.classId);
+  const legacy = legacyDnd(d);
+  const people = legacy ? species2014(d.ancestryId) : undefined;
+  const oldLine = legacy ? lineage2014(d.ancestryId, c(d, "lineage")) : undefined;
+  const species = legacy ? undefined : SPECIES.find((s) => s.id === d.ancestryId);
+  const cls = dndClass(d);
   const bg = activeBackground5(d);
   const custom = d.ancestryId === "custom";
-  const speed = species?.id === "elf" && c(d, "lineage") === "wood" ? 35 : custom ? Number(d.customAncestry.speed) || 30 : species?.speed ?? 30;
-  const size = species?.sizeChoice ? c(d, "size") || "Средний" : custom ? d.customAncestry.size || "Средний" : species?.size ?? "Средний";
+  const speed = legacy
+    ? (oldLine?.speed ?? people?.speed ?? (custom ? Number(d.customAncestry.speed) || 30 : 30))
+    : species?.id === "elf" && c(d, "lineage") === "wood" ? 35 : custom ? Number(d.customAncestry.speed) || 30 : species?.speed ?? 30;
+  const size = legacy
+    ? (custom ? d.customAncestry.size || "Средний" : people?.size ?? "Средний")
+    : species?.sizeChoice ? c(d, "size") || "Средний" : custom ? d.customAncestry.size || "Средний" : species?.size ?? "Средний";
   const feats: FeatInst[] = [];
   const features = [...(cls?.features ?? [])];
   const invocation = d.classId === "warlock" && activeEdition(d) === "dnd-2024" ? WARLOCK_INVOCATIONS.find(row => row.id === c(d, "invocation")) : undefined;
   if (invocation) features.push({ name: invocation.name, info: invocation.info });
-  if (c(d, "order") === "protector") features.push({ name: "Защитник", info: "Владение воинским оружием и тяжёлыми доспехами." });
-  if (c(d, "order") === "thaumaturge") features.push({ name: "Чудотворец", info: "Ещё один заговор жреца. К проверкам Магии и Религии прибавляется модификатор Мудрости (минимум +1) сверх Интеллекта. Само владение навыком порядок не даёт." });
-  if (c(d, "order") === "magician") features.push({ name: "Дополнительный заговор", info: "Порядок мага даёт ещё один заговор друида." });
-  if (c(d, "order") === "warden") features.push({ name: "Страж", info: "Владение воинским оружием и средними доспехами." });
-  if (bg) {
+  if (!legacy && c(d, "order") === "protector") features.push({ name: "Защитник", info: "Владение воинским оружием и тяжёлыми доспехами." });
+  if (!legacy && c(d, "order") === "thaumaturge") features.push({ name: "Чудотворец", info: "Ещё один заговор жреца. К проверкам Магии и Религии прибавляется модификатор Мудрости (минимум +1) сверх Интеллекта. Само владение навыком порядок не даёт." });
+  if (!legacy && c(d, "order") === "magician") features.push({ name: "Дополнительный заговор", info: "Порядок мага даёт ещё один заговор друида." });
+  if (!legacy && c(d, "order") === "warden") features.push({ name: "Страж", info: "Владение воинским оружием и средними доспехами." });
+  if (legacy && d.classId === "ranger") {
+    const enemy = FAVORED_ENEMIES.find((row) => row.id === c(d, "favoredEnemy"));
+    const terrain = FAVORED_TERRAINS.find((row) => row.id === c(d, "favoredTerrain"));
+    if (enemy) features.push({ name: `Избранный враг: ${enemy.name}`, info: enemy.info });
+    if (terrain) features.push({ name: `Избранная местность: ${terrain.name}`, info: terrain.info });
+  }
+  if (legacy && d.classId === "sorcerer") {
+    const dragon = DRAGON_ANCESTORS.find((row) => row.id === c(d, "dragonAncestor"));
+    if (dragon) features.push({ name: `Предок: ${dragon.name}`, info: dragon.info });
+  }
+  if (!legacy && bg) {
     const feat = ORIGIN_FEATS.find((f) => f.id === bg.feat);
     if (feat) feats.push({ id: feat.id, name: feat.name, info: feat.info });
   }
-  if (d.ancestryId === "human") {
+  if (!legacy && d.ancestryId === "human") {
     const feat = ORIGIN_FEATS.find((f) => f.id === c(d, "humanFeat"));
     if (feat) feats.push({ id: `human-${feat.id}`, name: feat.name, info: feat.info });
   }
@@ -917,10 +1016,17 @@ function build5(d: Draft, scores: Record<Ability, number>): Character {
   };
   if (c(d, "order") === "protector" || c(d, "order") === "warden") weaponRules.martial = true;
   const armor = new Set(cls?.armor ?? []);
-  if (c(d, "order") === "protector") armor.add("heavy");
-  if (c(d, "order") === "warden") armor.add("medium");
+  if (!legacy && c(d, "order") === "protector") armor.add("heavy");
+  if (!legacy && c(d, "order") === "warden") armor.add("medium");
+  if (legacy) for (const id of oldLine?.armor ?? []) armor.add(id);
   const purse = purseOf(d);
   const items = purse.ok ? materialize(purse.items, ITEMS5, true) : [];
+  if (legacy) {
+    for (const item of items) {
+      if (item.weapon) item.weapon = { ...item.weapon, mastery: undefined };
+      if (item.notes) item.notes = item.notes.replace(/\s*Мастерство:[^.]*\./g, "").trim();
+    }
+  }
   for (const customItem of d.customItems) {
     if (!customItem.name.trim()) continue;
     items.push({
@@ -934,7 +1040,7 @@ function build5(d: Draft, scores: Record<Ability, number>): Character {
     });
   }
   const spells = collectSpells(d, "dnd5e");
-  const lineage = species?.lineage?.find((l) => l.id === c(d, "lineage"));
+  const lineage = legacy ? oldLine : species?.lineage?.find((l) => l.id === c(d, "lineage"));
   const resources = resources5(d, scores);
   const hitDie = cls?.hitDie ?? (Number(d.customClass.hit) || 8);
   const character: Character = {
@@ -947,25 +1053,25 @@ function build5(d: Draft, scores: Record<Ability, number>): Character {
     xp: 0,
     hpCurrent: 1,
     hpTemp: 0,
-    hpBonus: 0,
+    hpBonus: legacy && d.classId === "sorcerer" ? targetLevel(d) : 0,
     hpRolls: [hitDie],
-    hero: d.ancestryId === "human" ? 1 : 0,
+    hero: !legacy && d.ancestryId === "human" ? 1 : 0,
     abilities: scores,
     ancestryId: d.ancestryId,
-    ancestryName: custom ? d.customAncestry.name.trim() : species?.name ?? "Народ",
-    ancestryInfo: custom ? d.customAncestry.info || "Своя запись народа." : `${species?.info ?? ""}${lineage ? ` Выбрано: ${lineage.name}. ${lineage.info}` : ""}`,
+    ancestryName: custom ? d.customAncestry.name.trim() : people?.name ?? species?.name ?? "Народ",
+    ancestryInfo: custom ? d.customAncestry.info || "Своя запись народа." : `${people?.info ?? species?.info ?? ""}${lineage ? ` Выбрано: ${lineage.name}. ${lineage.info}` : ""}`,
     size,
     speed,
-    senses: species?.senses ?? "Обычное зрение",
+    senses: people?.senses ?? species?.senses ?? "Обычное зрение",
     ancestryHp: 0,
-    tough: Boolean(species?.tough),
+    tough: Boolean(species?.tough) || oldLine?.hpPerLevel === 1,
     backgroundId: d.backgroundId,
     backgroundName: d.backgroundId === "custom" ? d.customBackground.name.trim() : bg?.name ?? "Происхождение",
     backgroundInfo: d.backgroundId === "custom" ? d.customBackground.info || "Своя запись." : bg?.info ?? "",
     classId: d.classId,
     className: d.classId === "custom" ? d.customClass.name.trim() : cls?.name ?? "Класс",
     classInfo: d.classId === "custom" ? d.customClass.info || "Свой класс." : cls?.info ?? "",
-    subclassName: "",
+    subclassName: legacy && SUBCLASS_LEVEL_2014[d.classId] === 1 ? cls?.subclass.name ?? "" : "",
     hitDie,
     classHp: 0,
     saves,
@@ -984,7 +1090,7 @@ function build5(d: Draft, scores: Record<Ability, number>): Character {
     hitDice: { sides: hitDie, max: 1, current: 1 },
     conditions: [],
     conditionValues: {},
-    languages: species?.languages ?? "Общий",
+    languages: people?.languages ?? species?.languages ?? "Общий",
     notes: "",
     shieldRaised: false,
     weaponRules,
@@ -1004,7 +1110,7 @@ function build5(d: Draft, scores: Record<Ability, number>): Character {
     updatedAt: Date.now(),
   };
   character.dnd = seedDnd(d, scores, speed);
-  if (m(d, "mastery").length) {
+  if (!legacy && m(d, "mastery").length) {
     character.features.push({
       name: "Оружие мастерства",
       info: `Вы владеете свойством мастерства у: ${m(d, "mastery")
@@ -1231,14 +1337,17 @@ function targetLevel(d: Draft): number {
 
 function resources5(d: Draft, scores: Record<Ability, number>): Character["resources"] {
   const list: Character["resources"] = [];
-  if (d.classId === "barbarian") list.push({ id: "rage", name: "Ярость", current: 2, max: 2, info: "Бонусным действием, если нет тяжёлого доспеха. Короткий отдых возвращает одно использование, долгий — все." });
-  if (d.classId === "fighter") list.push({ id: "wind", name: "Второе дыхание", current: 2, max: 2, info: "Бонусным действием восстановите 1d10 + уровень хитов. Короткий отдых возвращает 1 использование." });
+  if (d.classId === "barbarian") list.push({ id: "rage", name: "Ярость", current: 2, max: 2, info: legacyDnd(d) ? "Бонусным действием, если нет тяжёлого доспеха. На 1 уровне два использования, их возвращает только долгий отдых." : "Бонусным действием, если нет тяжёлого доспеха. Короткий отдых возвращает одно использование, долгий — все." });
+  if (d.classId === "fighter") {
+    const wind = legacyDnd(d) ? 1 : 2;
+    list.push({ id: "wind", name: "Второе дыхание", current: wind, max: wind, info: legacyDnd(d) ? "Бонусным действием восстановите 1к10 + уровень хитов. Одно использование. Короткий или долгий отдых его возвращает." : "Бонусным действием восстановите 1d10 + уровень хитов. Короткий отдых возвращает 1 использование." });
+  }
   if (d.classId === "paladin") list.push({ id: "lay", name: "Наложение рук", current: 5, max: 5, info: "Запас равен 5 × уровень. Действием касания лечите или снимаете яд либо болезнь за 5 единиц запаса." });
   if (d.classId === "bard") {
     const max = Math.max(1, mod(scores.cha));
     list.push({ id: "bardic", name: "Вдохновение барда", current: max, max, info: "Бонусным действием отдайте союзнику к6. Он добавит её к броску к20. Возвращается после долгого отдыха." });
   }
-  if ((bg5(d)?.feat ?? "").startsWith("magic") || c(d, "humanFeat").startsWith("magic")) {
+  if (!legacyDnd(d) && ((bg5(d)?.feat ?? "").startsWith("magic") || c(d, "humanFeat").startsWith("magic"))) {
     list.push({ id: "initiate", name: "Посвящение в магию", current: 1, max: 1, info: "Раз за долгий отдых можно сотворить заклинание 1-го круга из черты без ячейки. Заговоры черты повторяются свободно." });
   }
   return list;
@@ -1256,7 +1365,7 @@ function spellcasting5(d: Draft, scores: Record<Ability, number>): Character["sp
       knownLimit: 6,
     };
   }
-  const cls = CL5.find((x) => x.id === d.classId);
+  const cls = dndClass(d);
   if (!cls?.caster) return null;
   const limits = spellLimits(d, scores);
   return {
@@ -1294,7 +1403,12 @@ function collectSpells(d: Draft, system: "dnd5e" | "pf2e"): SpellInst[] {
   const spells = creationSpellOptions(d).filter(spell => taken.has(spell.id));
   if (system === "dnd5e") {
     const grants = dndGrantedSpellIds(d);
-    spells.push(...SP5.filter(spell => grants.includes(spell.id) && !spells.some(row => row.id === spell.id)).map(toSpell5));
+    if (legacyDnd(d)) {
+      for (const id of grants) {
+        const spell = spell2014ById(id);
+        if (spell && !spells.some((row) => row.id === spell.id)) spells.push(spell);
+      }
+    } else spells.push(...SP5.filter(spell => grants.includes(spell.id) && !spells.some(row => row.id === spell.id)).map(toSpell5));
   } else if (d.classId === "bard") {
     const anthem = SP2.find(spell => spell.id === "courageous-anthem");
     if (anthem) spells.push(pfSpellInst(anthem));
@@ -1310,7 +1424,9 @@ function magicPrefixes(d: Draft): string[] {
 }
 
 export function dndGrantedSpellIds(d: Draft, includeTome = true): string[] {
-  if (d.system !== "dnd5e" || activeEdition(d) !== "dnd-2024") return [];
+  if (d.system !== "dnd5e") return [];
+  if (legacyDnd(d)) return grants2014(d.classId, d.ancestryId, c(d, "lineage"), c(d, "elfCantrip"));
+  if (activeEdition(d) !== "dnd-2024") return [];
   const lineage = c(d, "lineage");
   const auto: string[] = [];
   if (d.ancestryId === "elf" && lineage === "drow") auto.push("dancing-lights");
@@ -1332,7 +1448,8 @@ export function dndGrantedSpellIds(d: Draft, includeTome = true): string[] {
 }
 
 function bonusIds(d: Draft): string[] {
-  return d.system === "dnd5e" ? dndGrantedSpellIds(d).filter(id => SP5.some(spell => spell.id === id && spell.level === 1)) : [];
+  if (d.system !== "dnd5e") return [];
+  return dndGrantedSpellIds(d).filter((id) => legacyDnd(d) ? spell2014ById(id)?.level === 1 : SP5.some((spell) => spell.id === id && spell.level === 1));
 }
 
 function preparedIds(d: Draft): string[] {

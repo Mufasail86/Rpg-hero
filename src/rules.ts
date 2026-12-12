@@ -94,6 +94,10 @@ export function armorClass(c: Character): { value: number; text: string } {
         const value = 10 + dex + abilityMod(c, "wis");
         return { value, text: `10 + Лов ${fmt(dex)} + Мдр ${fmt(abilityMod(c, "wis"))}. Щит и доспех эту формулу ломают.` };
       }
+      if (c.rules?.edition === "dnd-2014" && c.classId === "sorcerer" && /дракон/i.test(c.subclassName)) {
+        const value = 13 + dex + shield;
+        return { value, text: `13 + Лов ${fmt(dex)}${shield ? " + щит 2" : ""}. Драконья кровь, без доспеха.` };
+      }
       return { value: 10 + dex + shield, text: `10 + Лов ${fmt(dex)}${shield ? " + щит 2" : ""}` };
     }
     const cap = armor.armor?.dexCap;

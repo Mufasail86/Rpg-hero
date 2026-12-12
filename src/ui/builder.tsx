@@ -8,6 +8,7 @@ import { PickList } from "./feat-picker";
 import { EDITION_NAME, PACKS, editionsFor, filledEdition, resolveEdition, type RulesEdition } from "../data/editions";
 import { ART, artSrc, portraitSrc } from "./art";
 import { BACKGROUNDS as BG5, BACKGROUNDS_2014 as BG2014, CLASSES as CL5, GENERAL_FEATS, MASTERY, SKILLS as SK5, SPECIES, SPELLS as SP5, STANDARD_ARRAY, WARLOCK_INVOCATIONS } from "../data/dnd5e";
+import { CLASSES_2014, DRAGON_ANCESTORS, FAVORED_ENEMIES, FAVORED_TERRAINS, FIGHTING_STYLES_2014, SPECIES_2014, SUBCLASS_LEVEL_2014, species2014, spells2014 } from "../data/dnd2014";
 import { ANCESTRIES, BACKGROUNDS as BG2, CLASSES as CL2, SKILLS as SK2, TRADITION_NAME } from "../data/pf2e";
 import {
   blankScoresFor,
@@ -291,7 +292,7 @@ function SystemStep({
         testId="system-dnd5e"
         name="Подземелья и драконы (D&D)"
         hint="открытый справочник, две редакции отдельно"
-        info="Кость к20, модификатор характеристики, бонус мастерства и преимущество или помеха. Справочник 5.2, правила 2024 года, и справочник 5.1, правила 2014 года, лежат отдельно. Конструктор считает лист по правилам 2024 года и не подставляет список 2014 года."
+        info="Кость к20, модификатор характеристики, бонус мастерства и преимущество или помеха. Справочник 5.2, правила 2024 года, и справочник 5.1, правила 2014 года, лежат отдельно. Конструктор считает лист по выбранной редакции и не смешивает классы, черты происхождения и мастерство оружия."
         on={system === "dnd5e"}
         onPick={() => onPick("dnd5e")}
       />
@@ -314,7 +315,8 @@ function SystemStep({
               </button>
             ))}
           </div>
-          {edition && !filledEdition(edition) && <p className="tiny">{edition === "pf-legacy" ? "Отдельного списка до ремастера в расчёте нет. На шаге народа человека и остальные открытые народы выбрать можно." : "Отдельного списка 2014 года в расчёте нет. На шаге народа человека и остальные народы открытого справочника выбрать можно."}</p>}
+          {edition === "pf-legacy" && <p className="tiny">Отдельного списка до ремастера в расчёте нет. На шаге народа человека и остальные открытые народы выбрать можно.</p>}
+          {edition === "dnd-2014" && <p className="tiny">Правила 2014 года: прибавки даёт народ, происхождение даёт навыки, а не черту. Мастерства оружия нет.</p>}
           {edition && <BookLine edition={edition} />}
         </>
       )}
@@ -384,11 +386,13 @@ function AncestryStep({
   const [query, setQuery] = useState("");
   if (draft.system === "dnd5e") {
     const edition = resolveEdition("dnd5e", draft.edition);
-    const people = ruSort(SPECIES, (item) => item.name);
+    const legacy = edition === "dnd-2014";
+    const people = ruSort(legacy ? SPECIES_2014 : SPECIES, (item) => item.name);
     const { recommended, all } = peopleSplit(ancestryAdvice("dnd5e"), people, query);
     return (
       <>
-        {!filledEdition(edition) && <UnfilledNote edition={edition} ancestry />}
+        {!legacy && !filledEdition(edition) && <UnfilledNote edition={edition} ancestry />}
+        {legacy && <p className="lead">Народы справочника 5.1. Прибавку к характеристикам даёт народ, не происхождение.</p>}
         <AncestrySearch query={query} onQuery={setQuery} />
         <p className="kicker">Советуем новичку</p>
         <div className="portrait-grid">
@@ -403,7 +407,7 @@ function AncestryStep({
           <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} facts={ancestryFacts(item)} info={item.info} short={item.short} art={portraitSrc(item.id) ?? undefined} on={draft.ancestryId === item.id} onPick={() => update({ ancestryId: item.id, choices: { ...draft.choices, lineage: "", lineageAbility: "", elfSkill: "", size: "" } })} />
         ))}
         </div>
-        <Choice id="custom" name="Своя запись" hint="Народ, которого нет в открытом справочнике" info="Вы сами пишете название, скорость и размер. Прибавки к характеристикам всё равно даёт происхождение, как в правилах 2024 года." on={draft.ancestryId === "custom"} onPick={() => update({ ancestryId: "custom" })} />
+        <Choice id="custom" name="Своя запись" hint="Народ, которого нет в открытом справочнике" info={legacy ? "Вы сами пишете название, скорость и размер. Прибавки этой редакции происхождение не даёт: запишите их в описании." : "Вы сами пишете название, скорость и размер. Прибавки к характеристикам всё равно даёт происхождение, как в правилах 2024 года."} on={draft.ancestryId === "custom"} onPick={() => update({ ancestryId: "custom" })} />
       </>
     );
   }
@@ -456,6 +460,58 @@ function advisedLine(draft: Draft, id: string): string | undefined {
   return reason ? `★ Почему советуем: ${reason}` : undefined;
 }
 
+function Heritage2014({
+  draft,
+  setChoice,
+  toggleMulti,
+}: {
+  draft: Draft;
+  setChoice: (key: string, value: string) => void;
+  toggleMulti: (key: string, id: string, max: number) => void;
+}) {
+  const species = species2014(draft.ancestryId);
+  if (!species) return <p>Этот народ в списке 2014 года не найден.</p>;
+  const plain = !species.lineage && !species.bonusPicks && !species.skillPicks && !species.wizardCantrip;
+  const cantrips = species.wizardCantrip ? spells2014("wizard", 0).filter((spell) => spell.level === 0) : [];
+  return (
+    <div data-testid="heritage-list">
+      {plain && <p>У этого народа отдельного наследия нет. Прибавки уже записаны в народе. Можно идти дальше.</p>}
+      {species.lineage && (
+        <>
+          <p className="kicker">Наследие</p>
+          {species.lineage.map((item) => (
+            <Choice key={item.id} id={item.id} name={item.name} hint={item.hint} info={item.info} short={item.short} on={draft.choices.lineage === item.id} onPick={() => setChoice("lineage", item.id)} />
+          ))}
+        </>
+      )}
+      {species.bonusPicks && (
+        <>
+          <p className="kicker">Две характеристики +1</p>
+          <p className="tiny">Харизма уже получила +2. Эти +1 идут в две другие характеристики.</p>
+          <AbilityRow label="Первая" value={draft.choices.asi1 ?? ""} blocked={species.bonusPicks.blocked} onPick={(ability) => setChoice("asi1", ability)} />
+          <AbilityRow label="Вторая" value={draft.choices.asi2 ?? ""} blocked={[...species.bonusPicks.blocked, (draft.choices.asi1 ?? "") as Ability]} onPick={(ability) => setChoice("asi2", ability)} />
+        </>
+      )}
+      {species.skillPicks && (
+        <>
+          <p className="kicker">Два навыка полуэльфа</p>
+          {SK5.map((skill) => (
+            <Choice key={skill.id} id={`half-${skill.id}`} name={skill.name} hint={ABILITY_SHORT[skill.ability]} info={skill.info} short={skill.short} on={(draft.multi.heritageSkills ?? []).includes(skill.id)} onPick={() => toggleMulti("heritageSkills", skill.id, 2)} />
+          ))}
+        </>
+      )}
+      {species.wizardCantrip && (
+        <>
+          <p className="kicker">Заговор волшебника</p>
+          {cantrips.map((spell) => (
+            <Choice key={spell.id} id={spell.id} name={spell.name} info={spell.info} on={draft.choices.elfCantrip === spell.id} onPick={() => setChoice("elfCantrip", spell.id)} />
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
 function HeritageStep({
   draft,
   update,
@@ -469,6 +525,7 @@ function HeritageStep({
 }) {
   if (!draft.ancestryId) return <p>Сначала выберите народ. Этот шаг закрыт, пока народ не выбран.</p>;
   if (draft.ancestryId === "custom") return <p>У своей записи отдельного наследия нет. Можно идти дальше.</p>;
+  if (draft.system === "dnd5e" && resolveEdition("dnd5e", draft.edition) === "dnd-2014") return <Heritage2014 draft={draft} setChoice={setChoice} toggleMulti={toggleMulti} />;
   if (draft.system === "dnd5e") {
     const species = SPECIES.find((item) => item.id === draft.ancestryId);
     if (!species) return <p>Этот народ в списке не найден.</p>;
@@ -583,7 +640,7 @@ function BackgroundStep({ draft, update, setChoice }: { draft: Draft; update: (p
   }
   return (
     <>
-      {legacyDnd && <p className="lead">В справочнике 5.1 одно происхождение. Классы 2014 года в расчёт не входят и с правилами 2024 года не смешиваются.</p>}
+      {legacyDnd && <p className="lead">В справочнике 5.1 одно происхождение: послушник. Оно даёт навыки и снаряжение. Прибавок к характеристикам и черты происхождения нет.</p>}
       {unfilled && <UnfilledNote edition={edition} />}
       {edition === "dnd-2024" && <p className="tiny">Готовые происхождения из открытых правил: {BG5.length}. Остальные можно записать вручную по правилам вашей игры.</p>}
       <p className="kicker">Советуем новичку</p>
@@ -658,7 +715,8 @@ function BackgroundStep({ draft, update, setChoice }: { draft: Draft; update: (p
 
 function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partial: Partial<Draft>) => void; setChoice: (key: string, value: string) => void }) {
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
-  if (draft.system && !filledEdition(edition)) {
+  const legacyDnd = edition === "dnd-2014";
+  if (draft.system && !filledEdition(edition) && !legacyDnd) {
     return (
       <>
         <UnfilledNote edition={edition} />
@@ -667,21 +725,23 @@ function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partia
     );
   }
   if (draft.system === "dnd5e") {
-    const orders = ORDER5[draft.classId as keyof typeof ORDER5];
-    const sorted = ruSort(CL5, (item) => item.name);
+    const orders = legacyDnd ? undefined : ORDER5[draft.classId as keyof typeof ORDER5];
+    const sorted = ruSort(legacyDnd ? CLASSES_2014 : CL5, (item) => item.name);
     const { top, rest } = orderedIds("dnd5e", sorted.map((item) => item.id));
     const byId = new Map(sorted.map((item) => [item.id, item]));
     function card(id: string, recommended: boolean) {
       const item = byId.get(id);
       if (!item) return null;
       const face = classChips("dnd5e", item.id);
+      const at = legacyDnd ? SUBCLASS_LEVEL_2014[item.id] ?? 3 : 3;
       return (
-        <Choice key={id} id={item.id} name={item.name} chips={face.chips} reason={face.reason} info={`${item.info} Подкласс открывается на 3-м уровне. В открытых правилах: ${item.subclass.name}. ${item.subclass.info}`} short={item.short} on={draft.classId === item.id} onPick={() => { if (draft.classId !== item.id) update({ classId: item.id, gearMode: "", knownSpells: [], preparedSpells: [], choices: { ...draft.choices, order: "", style: "", invocation: "" }, multi: { ...draft.multi, skills: [], mastery: [], expertise: [], tomeSpells: [] } }); }} testId={recommended ? `advise-${item.id}` : undefined} />
+        <Choice key={id} id={item.id} name={item.name} chips={face.chips} reason={face.reason} facts={legacyDnd ? `Подкласс «${item.subclass.name}» на ${at}-м уровне` : undefined} info={`${item.info} Подкласс «${item.subclass.name}» открывается на ${at}-м уровне. ${item.subclass.info}`} short={item.short} on={draft.classId === item.id} onPick={() => { if (draft.classId !== item.id) update({ classId: item.id, gearMode: "", knownSpells: [], preparedSpells: [], choices: { ...draft.choices, order: "", style: "", invocation: "", favoredEnemy: "", favoredTerrain: "", dragonAncestor: "" }, multi: { ...draft.multi, skills: [], mastery: [], expertise: [], tomeSpells: [] } }); }} testId={recommended ? `advise-${item.id}` : undefined} />
       );
     }
     return (
       <>
         <div data-testid="class-list">
+          {legacyDnd && <p className="lead">Классы справочника 5.1. Здесь нет мастерства оружия и нет черт происхождения.</p>}
           <p className="kicker">Советуем новичку</p>
           {top.map((id) => card(id, true))}
           <p className="kicker">Все классы</p>
@@ -693,6 +753,26 @@ function ClassStep({ draft, update, setChoice }: { draft: Draft; update: (partia
             <p className="kicker">Порядок</p>
             {orders.map((item) => (
               <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.choices.order === item.id} onPick={() => setChoice("order", item.id)} />
+            ))}
+          </>
+        )}
+        {legacyDnd && draft.classId === "ranger" && (
+          <>
+            <p className="kicker">Избранный враг</p>
+            {FAVORED_ENEMIES.map((item) => (
+              <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.choices.favoredEnemy === item.id} onPick={() => setChoice("favoredEnemy", item.id)} />
+            ))}
+            <p className="kicker">Избранная местность</p>
+            {FAVORED_TERRAINS.map((item) => (
+              <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.choices.favoredTerrain === item.id} onPick={() => setChoice("favoredTerrain", item.id)} />
+            ))}
+          </>
+        )}
+        {legacyDnd && draft.classId === "sorcerer" && (
+          <>
+            <p className="kicker">Предок дракона</p>
+            {DRAGON_ANCESTORS.map((item) => (
+              <Choice key={item.id} id={item.id} name={item.name} info={item.info} short={item.short} on={draft.choices.dragonAncestor === item.id} onPick={() => setChoice("dragonAncestor", item.id)} />
             ))}
           </>
         )}
@@ -824,7 +904,7 @@ function AbilityStep({
     <>
       <div className="row-between">
         <p className="kicker">Способ</p>
-        <Info title="Характеристики" text={draft.system === "dnd5e" ? "Покупка тратит 27 очков, значения 8–15. Стандартный набор — 15, 14, 13, 12, 10, 8. Бросок — 4d6, меньшая кость отбрасывается. Потом происхождение даёт +2 и +1 или +1 трём своим характеристикам." : "Официальный путь — повышения: старт 10, повышение даёт +2, а если значение уже 18 или выше — только +1. Есть народ, происхождение, ключ класса и четыре свободных. Набор 18, 14, 14, 12, 10, 10 — договорённость стола, не правило книги. Бросок 4d6 тоже помечайте как правило стола."} />
+        <Info title="Характеристики" text={draft.system === "dnd5e" ? (resolveEdition("dnd5e", draft.edition) === "dnd-2014" ? "Покупка тратит 27 очков, значения 8–15. Стандартный набор — 15, 14, 13, 12, 10, 8. Бросок — 4к6, меньшая кость отбрасывается. Прибавку даёт народ, её уже видно в итоге. Происхождение числа не повышает." : "Покупка тратит 27 очков, значения 8–15. Стандартный набор — 15, 14, 13, 12, 10, 8. Бросок — 4d6, меньшая кость отбрасывается. Потом происхождение даёт +2 и +1 или +1 трём своим характеристикам.") : "Официальный путь — повышения: старт 10, повышение даёт +2, а если значение уже 18 или выше — только +1. Есть народ, происхождение, ключ класса и четыре свободных. Набор 18, 14, 14, 12, 10, 10 — договорённость стола, не правило книги. Бросок 4d6 тоже помечайте как правило стола."} />
       </div>
       {draft.system === "dnd5e" ? (
         <div className="seg">
@@ -1028,7 +1108,7 @@ function BackgroundBoosts({ draft, setChoice }: { draft: Draft; setChoice: (key:
 
 function SkillStep({ draft, update, toggleMulti }: { draft: Draft; update: (partial: Partial<Draft>) => void; toggleMulti: (key: string, id: string, max: number) => void }) {
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
-  if (draft.system && !filledEdition(edition)) return <UnfilledNote edition={edition} />;
+  if (draft.system && !filledEdition(edition) && edition !== "dnd-2014") return <UnfilledNote edition={edition} />;
   const scored = scoresOf(draft);
   const need = scored.ok ? skillNeed(draft, scored.scores) : 0;
   const fixed = new Set(fixedSkills(draft));
@@ -1139,7 +1219,37 @@ function FeatStep({
   const [featLevel, setFeatLevel] = useState(1);
   const [archetypeLevel, setArchetypeLevel] = useState(2);
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
-  if (draft.system && !filledEdition(edition)) return <UnfilledNote edition={edition} />;
+  if (draft.system && !filledEdition(edition) && edition !== "dnd-2014") return <UnfilledNote edition={edition} />;
+  if (draft.system === "dnd5e" && edition === "dnd-2014") {
+    const cls = CLASSES_2014.find((item) => item.id === draft.classId);
+    const proficient = [...new Set([...fixedSkills(draft), ...(draft.multi.skills ?? [])])];
+    return (
+      <>
+        <p className="lead">В правилах 2014 года нет черт происхождения и нет мастерства оружия. Здесь только то, что класс даёт на 1 уровне.</p>
+        {cls?.fightingStyle && (
+          <>
+            <p className="kicker">Боевой стиль</p>
+            {FIGHTING_STYLES_2014.map((feat) => (
+              <Choice key={feat.id} id={feat.id} name={feat.name} info={feat.info} short={feat.short} on={draft.choices.style === feat.id} onPick={() => setChoice("style", feat.id)} />
+            ))}
+          </>
+        )}
+        {cls?.expertise && (
+          <>
+            <p className="kicker">Экспертиза, два навыка которыми уже владеете</p>
+            {proficient.map((id) => {
+              const skill = SK5.find((item) => item.id === id);
+              return (
+                <Choice key={id} id={`exp-${id}`} name={skill?.name ?? "неизвестный навык"} info={skill?.info ?? "Навык, которым вы владеете."} short={skill?.short} on={(draft.multi.expertise ?? []).includes(id)} onPick={() => toggleMulti("expertise", id, 2)} />
+              );
+            })}
+          </>
+        )}
+        {!cls?.fightingStyle && !cls?.expertise && <p>На 1 уровне этот класс не выбирает черту, стиль или мастерство. Можно идти дальше.</p>}
+        <CustomFeats draft={draft} update={update} />
+      </>
+    );
+  }
   if (draft.system === "dnd5e") {
     const cls = CL5.find((item) => item.id === draft.classId);
     const bg = BG5.find((item) => item.id === draft.backgroundId);
@@ -1418,7 +1528,8 @@ function GearStep({ draft, update }: { draft: Draft; update: (partial: Partial<D
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(24);
   const edition = draft.system ? resolveEdition(draft.system, draft.edition) : "dnd-2024";
-  if (draft.system && !filledEdition(edition)) {
+  const legacyDnd = edition === "dnd-2014";
+  if (draft.system && !filledEdition(edition) && !legacyDnd) {
     return (
       <>
         <UnfilledNote edition={edition} />
@@ -1428,7 +1539,7 @@ function GearStep({ draft, update }: { draft: Draft; update: (partial: Partial<D
     );
   }
   const preview = gearPreview(draft);
-  const cls5 = CL5.find((item) => item.id === draft.classId);
+  const cls5 = (legacyDnd ? CLASSES_2014 : CL5).find((item) => item.id === draft.classId);
   const needle = query.trim().toLocaleLowerCase("ru");
   const items = ruSort(catalog(draft.system).filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name);
   const notes = ruSort(notedGear(draft.system).filter((item) => item.name.toLocaleLowerCase("ru").includes(needle)), (item) => item.name);
@@ -1447,10 +1558,10 @@ function GearStep({ draft, update }: { draft: Draft; update: (partial: Partial<D
             <Choice key={pack.id} id={pack.id} name={pack.name} hint={`${pack.gp} зм впридачу`} info={pack.items.length ? `Набор класса. Монеты после покупок показывает строка ниже.` : "Вместо вещей класса берёте монеты и докупаете сами."} on={draft.gearMode === pack.id} onPick={() => update({ gearMode: pack.id })} />
           ))}
           <Choice id="gold" name="Только монеты класса" info="Если у класса есть пустой набор, он и так в списке. Эта кнопка оставляет покупки без фиксированного пакета." on={draft.gearMode === "gold"} onPick={() => update({ gearMode: "gold" })} />
-          <div className="seg">
+          {!legacyDnd && <div className="seg">
             <button type="button" className={`pill ${draft.choices.bgGear !== "gold" ? "on" : ""}`} onClick={() => update({ choices: { ...draft.choices, bgGear: "" } })}>Пакет происхождения</button>
             <button type="button" className={`pill ${draft.choices.bgGear === "gold" ? "on" : ""}`} onClick={() => update({ choices: { ...draft.choices, bgGear: "gold" } })}>50 зм вместо пакета</button>
-          </div>
+          </div>}
         </>
       )}
       {draft.system === "pf2e" && (
@@ -1540,7 +1651,7 @@ function SpellStep({ draft, update }: { draft: Draft; update: (partial: Partial<
   const [shown, setShown] = useState(24);
   const [rank, setRank] = useState(-1);
   const tradition = creationSpellTradition(draft);
-  const unfilled = draft.system ? !filledEdition(edition) : false;
+  const unfilled = draft.system ? !filledEdition(edition) && edition !== "dnd-2014" : false;
   const selection = creationSpellSelection(draft);
   const { options: spells, cantrips, leveled, prepared, invalid } = selection;
   const queryText = query.trim().toLocaleLowerCase("ru");
@@ -1671,7 +1782,8 @@ function ReviewStep({ draft, update, error }: { draft: Draft; update: (partial: 
         <p data-testid="review-class">{summary.className}</p>
         {scored.ok && <p data-testid="review-ability-totals">{ABILITIES.map((ability) => {
           const base = draft.scores[ability], value = scored.scores[ability];
-          return draft.system === "dnd5e" && value > base ? `${ABILITY_SHORT[ability]} ${base} + ${value - base} от происхождения = ${value}` : `${ABILITY_SHORT[ability]} ${value}`;
+          const from = draft.system === "dnd5e" && resolveEdition("dnd5e", draft.edition) === "dnd-2014" ? "народа" : "происхождения";
+          return draft.system === "dnd5e" && value > base ? `${ABILITY_SHORT[ability]} ${base} + ${value - base} от ${from} = ${value}` : `${ABILITY_SHORT[ability]} ${value}`;
         }).join(" · ")}</p>}
       </div>
       {error && <p className="warn">{error}</p>}
