@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CLASSES as CL5, GENERAL_FEATS, SKILLS as SK5 } from "../data/dnd5e";
 import { rulesCatalog } from "../data/catalog";
 import { RANK_NAME } from "../data/pf2e";
+import { isDevotionSpell } from "../data/champion-devotion";
 import { conditionList } from "../create";
 import { dndCoinPounds, exchange, formatCoins, parsePurse, pay, pfCoinBulk, totalCopper } from "../play/wallet";
 import { deathSave, emptyDeath, endTurn, pfRestHeal, previewDamage, previewHeal, recoveryCheck, type Body, type HarmPreview } from "../play/vitality";
@@ -949,7 +950,9 @@ function Spells({ character, commit }: { character: Character; commit: (next: Ch
       )}
       {character.spellcasting && (
         <p className="tiny">
-          {character.spellcasting.kind === "prepared" ? "Подготовленный" : character.spellcasting.kind === "book" ? "Книга" : character.spellcasting.kind === "pact" ? "Пакт" : "Спонтанный"} заклинатель, {ABILITY_NAME[character.spellcasting.ability]}. {spellCountText(character.spellcasting)}
+          {character.classId === "champion"
+            ? `Заклинания преданности, ${ABILITY_NAME[character.spellcasting.ability]}. Ячеек нет: каждое такое заклинание тратит очко фокуса.`
+            : `${character.spellcasting.kind === "prepared" ? "Подготовленный" : character.spellcasting.kind === "book" ? "Книга" : character.spellcasting.kind === "pact" ? "Пакт" : "Спонтанный"} заклинатель, ${ABILITY_NAME[character.spellcasting.ability]}. ${spellCountText(character.spellcasting)}`}
         </p>
       )}
       {character.slots.map((slot, index) => (
@@ -974,20 +977,23 @@ function Spells({ character, commit }: { character: Character; commit: (next: Ch
             <button type="button" onClick={() => commit({ ...character, focus: { ...character.focus!, current: Math.max(0, character.focus!.current - 1) } })}>−</button>
             <button type="button" onClick={() => commit({ ...character, focus: { ...character.focus!, current: Math.min(character.focus!.max, character.focus!.current + 1) } })}>+</button>
           </div>
-          <Info title="Очки фокуса" text="Фокус-заклинание тратит очко, а не ячейку. Десять минут на подготовке или на природе возвращают одно." />
+          <Info title="Очки фокуса" text={character.classId === "champion"
+            ? "Заклинание преданности тратит очко фокуса, не ячейку. Дневная подготовка заполняет запас. Десять минут молитвы или служения делу возвращают одно очко. Сложность считает Харизма и владение заклинаниями."
+            : "Фокус-заклинание тратит очко, а не ячейку. Десять минут на подготовке или на природе возвращают одно."} />
         </div>
       )}
       <button type="button" className="btn" onClick={() => commit(refreshSlots(character))}>Пересчитать ячейки по уровню</button>
       {character.spells.map((spell) => {
         const prepared = character.preparedIds.includes(spell.id) || character.bonusSpellIds.includes(spell.id);
+        const devotion = isDevotionSpell(spell.id);
         return (
           <div key={spell.id} className="spell-row">
             <div>
               <b>{spell.name}</b>
-              <span className="tiny">{spell.level === 0 ? "заговор" : `${spell.level} круг`} · {spell.school} {prepared ? "· подготовлено" : ""}</span>
+              <span className="tiny">{spell.level === 0 ? "заговор" : devotion ? "фокус" : `${spell.level} круг`} · {spell.school} {prepared && !devotion ? "· подготовлено" : ""}</span>
             </div>
             <Info title={spell.name} text={`${spell.time}, ${spell.range}, ${spell.duration}. ${spell.info}`} />
-            {spell.level > 0 && character.spellcasting && (character.spellcasting.kind === "prepared" || character.spellcasting.kind === "book") && (
+            {spell.level > 0 && !devotion && character.spellcasting && (character.spellcasting.kind === "prepared" || character.spellcasting.kind === "book") && (
               <button type="button" className={`pill ${prepared ? "on" : ""}`} onClick={() => {
                 const ids = character.preparedIds.includes(spell.id) ? character.preparedIds.filter((id) => id !== spell.id) : [...character.preparedIds, spell.id];
                 commit({ ...character, preparedIds: ids });

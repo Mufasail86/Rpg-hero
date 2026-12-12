@@ -5,7 +5,7 @@ import { FEAT_BY_ID, featInfo } from "./pf-index";
 import { reviewedPfText } from "./pf-reviewed-text";
 
 describe("сверенные карточки Pathfinder Remaster", () => {
-  it.each(["it-takes-a-village", "sudden-terror", "oni-weapon-familiarity", "orc-sight", "angel-form"])(
+  it.each(["it-takes-a-village", "sudden-terror", "oni-weapon-familiarity", "orc-sight", "angel-form", "lay-on-hands", "touch-of-the-void", "shields-of-the-spirit"])(
     "%s одинаково читается в карточке и справочнике",
     id => {
       const text = reviewedPfText(id)!;

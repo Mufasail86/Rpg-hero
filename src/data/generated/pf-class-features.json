@@ -75,7 +75,7 @@
   "classId": "wizard",
   "level": 5,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "wizard",
@@ -261,7 +261,7 @@
   "classId": "gunslinger",
   "level": 13,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "gunslinger",
@@ -285,7 +285,7 @@
   "classId": "gunslinger",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "gunslinger",
@@ -351,13 +351,13 @@
   "classId": "barbarian",
   "level": 13,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "barbarian",
   "level": 9,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "barbarian",
@@ -507,7 +507,7 @@
   "classId": "cleric",
   "level": 11,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "cleric",
@@ -777,7 +777,7 @@
   "classId": "necromancer",
   "level": 5,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "oracle",
@@ -939,7 +939,7 @@
   "classId": "guardian",
   "level": 7,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "guardian",
@@ -1167,7 +1167,7 @@
   "classId": "witch",
   "level": 9,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "witch",
@@ -1317,13 +1317,13 @@
   "classId": "druid",
   "level": 13,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "druid",
   "level": 5,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "druid",
@@ -1563,13 +1563,13 @@
   "classId": "runesmith",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "runesmith",
   "level": 13,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "runesmith",
@@ -1593,7 +1593,7 @@
   "classId": "runesmith",
   "level": 7,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "runesmith",
@@ -1641,7 +1641,7 @@
   "classId": "exemplar",
   "level": 19,
   "originalName": "Burnished Armor Mastery",
-  "name": "Начищенный доспех: мастер"
+  "name": "Мастер начищенного доспеха"
  },
  {
   "classId": "exemplar",
@@ -1707,7 +1707,7 @@
   "classId": "exemplar",
   "level": 13,
   "originalName": "Burnished Armor Expertise",
-  "name": "Начищенный доспех: эксперт"
+  "name": "Эксперт начищенного доспеха"
  },
  {
   "classId": "exemplar",
@@ -1923,13 +1923,13 @@
   "classId": "inventor",
   "level": 7,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "inventor",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "inventor",
@@ -1941,7 +1941,7 @@
   "classId": "inventor",
   "level": 11,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "inventor",
@@ -1953,7 +1953,7 @@
   "classId": "inventor",
   "level": 17,
   "originalName": "Inventive Mastery",
-  "name": "Изобретательность: мастер"
+  "name": "Совершенство изобретателя"
  },
  {
   "classId": "inventor",
@@ -1977,7 +1977,7 @@
   "classId": "inventor",
   "level": 9,
   "originalName": "Inventive Expertise",
-  "name": "Изобретательность: эксперт"
+  "name": "Мастерство изобретателя"
  },
  {
   "classId": "inventor",
@@ -2073,7 +2073,7 @@
   "classId": "summoner",
   "level": 13,
   "originalName": "Eidolon Unarmed Mastery",
-  "name": "Безоружный бой эйдолона: мастер"
+  "name": "Мастер безоружного боя эйдолона"
  },
  {
   "classId": "summoner",
@@ -2133,7 +2133,7 @@
   "classId": "summoner",
   "level": 5,
   "originalName": "Eidolon Unarmed Expertise",
-  "name": "Безоружный бой эйдолона: эксперт"
+  "name": "Эксперт безоружного боя эйдолона"
  },
  {
   "classId": "summoner",
@@ -2193,7 +2193,7 @@
   "classId": "champion",
   "level": 9,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "champion",
@@ -2217,7 +2217,7 @@
   "classId": "champion",
   "level": 1,
   "originalName": "Cause",
-  "name": "Повод"
+  "name": "Дело"
  },
  {
   "classId": "champion",
@@ -2331,7 +2331,7 @@
   "classId": "ranger",
   "level": 11,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "ranger",
@@ -2355,7 +2355,7 @@
   "classId": "ranger",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "ranger",
@@ -2469,7 +2469,7 @@
   "classId": "bard",
   "level": 3,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "bard",
@@ -2559,7 +2559,7 @@
   "classId": "alchemist",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "alchemist",
@@ -2577,7 +2577,7 @@
   "classId": "alchemist",
   "level": 13,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "alchemist",
@@ -2661,7 +2661,7 @@
   "classId": "thaumaturge",
   "level": 11,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "thaumaturge",
@@ -2715,7 +2715,7 @@
   "classId": "thaumaturge",
   "level": 9,
   "originalName": "Thaumaturgic Expertise",
-  "name": "Тавматургия: эксперт"
+  "name": "Эксперт тауматурга"
  },
  {
   "classId": "thaumaturge",
@@ -2757,7 +2757,7 @@
   "classId": "thaumaturge",
   "level": 17,
   "originalName": "Thaumaturgic Mastery",
-  "name": "Тавматургия: мастер"
+  "name": "Мастер тауматурга"
  },
  {
   "classId": "thaumaturge",
@@ -2769,13 +2769,13 @@
   "classId": "thaumaturge",
   "level": 19,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "thaumaturge",
   "level": 3,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "thaumaturge",
@@ -2895,7 +2895,7 @@
   "classId": "sorcerer",
   "level": 9,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  },
  {
   "classId": "sorcerer",
@@ -2997,7 +2997,7 @@
   "classId": "animist",
   "level": 11,
   "originalName": "Expert Protections",
-  "name": "Защита: эксперт"
+  "name": "Экспертные защиты"
  },
  {
   "classId": "animist",
@@ -3135,13 +3135,13 @@
   "classId": "magus",
   "level": 17,
   "originalName": "Medium Armor Mastery",
-  "name": "Мастерство доспеха медиума"
+  "name": "Мастер среднего доспеха"
  },
  {
   "classId": "magus",
   "level": 1,
   "originalName": "Magus Spellcasting",
-  "name": "Колдовство магуса"
+  "name": "Заклинания магуса"
  },
  {
   "classId": "magus",
@@ -3177,7 +3177,7 @@
   "classId": "magus",
   "level": 11,
   "originalName": "Medium Armor Expertise",
-  "name": "Мастерство доспеха медиума"
+  "name": "Эксперт среднего доспеха"
  },
  {
   "classId": "magus",
@@ -3195,6 +3195,6 @@
   "classId": "magus",
   "level": 5,
   "originalName": "Reflex Expertise",
-  "name": "Реакция: эксперт"
+  "name": "Мастерство рефлексов"
  }
 ]

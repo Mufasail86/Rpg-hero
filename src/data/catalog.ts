@@ -15,6 +15,7 @@ import { bestiaryPackCounts } from "./bestiary";
 import { LINKS, REVIEW } from "./review";
 import { polishName, polishProse } from "./voice";
 import { VERSATILE } from "./versatile";
+import { CHAMPION_CAUSES, DEVOTION_SPELLS } from "./champion-devotion";
 import { CARD_BY_ID, cardText } from "./cards";
 import { reviewedPfText } from "./pf-reviewed-text";
 
@@ -247,6 +248,19 @@ function rulesEntries(): RuleEntry[] {
         if (item.id === "bard" && option.id === "trickster") {
           list.push(stampFey(entry, "Trickster"));
           continue;
+        }
+        const championOriginal = item.id === "champion"
+          ? [...CHAMPION_CAUSES, ...DEVOTION_SPELLS].find((row) => row.id === option.id)?.originalName
+          : undefined;
+        if (championOriginal) {
+          const pack = packById("pf-orc-more");
+          entry.originalName = championOriginal;
+          entry.status = "verified-reference";
+          entry.checkedOn = "2026-10-16";
+          entry.sourceVersion = "Player Core 2";
+          entry.sourceId = "pf-orc-more";
+          entry.license = pack?.license ?? entry.license;
+          entry.link = pack?.link ?? entry.link;
         }
         const known = pathOption(choice.id, option.id);
         if (known) {

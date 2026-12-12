@@ -31,7 +31,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены адский рыцарь орден",
+  "prereqNote": "обучены ордену адского рыцаря",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -77,7 +77,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке воинский оружие",
+  "prereqNote": "обучены воинским оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -177,7 +177,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке воинский оружие",
+  "prereqNote": "обучены воинским оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -197,7 +197,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в общество и воровство",
+  "prereqNote": "обучены в навыках «Общество» и «Воровство»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -330,7 +330,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "боевой кредо",
+  "prereqNote": "боевое кредо",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -540,7 +540,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "воин легенда",
+  "prereqNote": "легенда во владении оружием воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -797,7 +797,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в дипломатия как колодец как любой аркана, природа оккультизм или религия",
+  "prereqNote": "обучены в навыке «Дипломатия», а также хотя бы в одном из навыков «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -817,7 +817,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -924,7 +924,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке лёгкий броня и простой оружие",
+  "prereqNote": "обучены лёгкой бронёй и простым оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -964,7 +964,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке воинский оружие; обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены воинским оружием; обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1052,7 +1052,7 @@
    "magical"
   ],
   "gates": [],
-  "prereqNote": "эксперт с наименьший один тип огнестрельное оружие; обучены в навыке аркана или ремесло",
+  "prereqNote": "эксперт хотя бы в одном виде огнестрельного оружия; обучены в навыке «Аркана» или «Ремесло»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1138,7 +1138,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке тяжёлый броня",
+  "prereqNote": "обучены тяжёлой бронёй",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1178,7 +1178,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке обман и скрытность",
+  "prereqNote": "обучены в навыке «Обман» и «Скрытность»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1225,7 +1225,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке природа или общество",
+  "prereqNote": "обучены в навыке «Природа» или «Общество»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1338,7 +1338,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке скрытность и выживание",
+  "prereqNote": "обучены в навыке «Скрытность» и «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1405,7 +1405,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "божество ачейкек",
+  "prereqNote": "божество Ачейкек",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1654,7 +1654,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке воинский оружие и любой дипломатия или запугивание",
+  "prereqNote": "обучены воинским оружием и в навыке «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1831,7 +1831,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "способность сотворяете заклинания от заклинание ячейки; способность сотворяете призыв нежить",
+  "prereqNote": "вы творите заклинания из ячеек и умеете призывать нежить",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -1905,7 +1905,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "конь звериный спутник",
+  "prereqNote": "звериный спутник — конь",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2018,7 +2018,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке все воинский оружие",
+  "prereqNote": "обучены всем воинским оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2038,7 +2038,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке дипломатия и общество",
+  "prereqNote": "обучены в навыке «Дипломатия» и «Общество»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2058,7 +2058,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке аркана или природа",
+  "prereqNote": "обучены в навыке «Аркана» или «Природа»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2196,7 +2196,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке скрытность и выживание",
+  "prereqNote": "обучены в навыке «Скрытность» и «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2279,7 +2279,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "обучены в наименьший один тип один-вручённый огнестрельное оружие",
+  "prereqNote": "обучены хотя бы одним видом одноручного огнестрельного оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2305,7 +2305,7 @@
     "mod": 2
    }
   ],
-  "prereqNote": "обучены в навыке обман или дипломатия",
+  "prereqNote": "обучены в навыке «Обман» или «Дипломатия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2462,7 +2462,7 @@
     "mod": 2
    }
   ],
-  "prereqNote": "обучены в навыке обман и дипломатия",
+  "prereqNote": "обучены в навыке «Обман» и «Дипломатия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2482,7 +2482,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "способность сотворяете заклинания от заклинание ячейки",
+  "prereqNote": "вы творите заклинания из ячеек",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2533,7 +2533,7 @@
    "magical"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке наименьший один оружие от лук или арбалет оружие группа",
+  "prereqNote": "эксперт хотя бы в одной группе оружия: луки или арбалеты",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2580,7 +2580,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2600,7 +2600,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "вы проклятый или есть ранее проклятый",
+  "prereqNote": "вы прокляты или были прокляты раньше",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2646,7 +2646,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке без брони защита",
+  "prereqNote": "эксперт в защите без доспеха",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2712,7 +2712,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке скрытность и выживание",
+  "prereqNote": "обучены в навыке «Скрытность» и «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2783,7 +2783,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке природа и религия",
+  "prereqNote": "обучены в навыке «Природа» и «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2803,7 +2803,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке дипломатия и религия",
+  "prereqNote": "обучены в навыке «Дипломатия» и «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2823,7 +2823,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке атлетика и религия",
+  "prereqNote": "обучены в навыке «Атлетика» и «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2843,7 +2843,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "эксперт в аркана, природа, оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2895,7 +2895,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "вы поклонение милани",
+  "prereqNote": "вы поклоняетесь Милани",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -2963,7 +2963,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3229,7 +3229,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "вы ильверани эльф",
+  "prereqNote": "вы эльф-аюварин",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3502,7 +3502,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "управляющий ведьма",
+  "prereqNote": "управляющая ведьма",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3542,7 +3542,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "вы есть фамильяр",
+  "prereqNote": "у вас есть фамильяр",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3589,7 +3589,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "путь чаровыстрел",
+  "prereqNote": "путь чаровыстрела",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3702,7 +3702,7 @@
    "dedication"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке средний броня и воинский оружие",
+  "prereqNote": "обучены средней бронёй и воинским оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3749,7 +3749,7 @@
    "multiclass"
   ],
   "gates": [],
-  "prereqNote": "сила +2 или Ловкость +2",
+  "prereqNote": "Сила +2 или Ловкость +2",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3775,7 +3775,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "вы есть в экстрасенс дуэль",
+  "prereqNote": "вы в дуэли экстрасенса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -3796,7 +3796,7 @@
    "multiclass"
   ],
   "gates": [],
-  "prereqNote": "интеллект +2 или Харизма +2",
+  "prereqNote": "Интеллект +2 или Харизма +2",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4038,7 +4038,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "мастер в ремесло, быстрый починка",
+  "prereqNote": "мастер в Ремесле и черта «Быстрая починка»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4058,7 +4058,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке навык с припоминание знание действие; уверенность в навык",
+  "prereqNote": "эксперт в навыке со свойством «припомнить знание» и черта «Уверенность» в этом навыке",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4328,7 +4328,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "узунджати повествование; мастер в навыке припоминание знание навык",
+  "prereqNote": "повествование узунджати и мастерский навык со свойством «припомнить знание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4445,7 +4445,7 @@
     "id": "hellknight-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке адский рыцарь нагрудник",
+  "prereqNote": "обучены нагрудником адского рыцаря",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4469,7 +4469,7 @@
     "id": "hellknight-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке адский рыцарь половина латы или адский рыцарь латы",
+  "prereqNote": "эксперт в полулатах или латах адского рыцаря",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -4493,7 +4493,7 @@
     "id": "hellknight-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке адский рыцарь латы",
+  "prereqNote": "обучены латами адского рыцаря",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5233,7 +5233,7 @@
    "automaton"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5252,7 +5252,7 @@
    "automaton"
   ],
   "gates": [],
-  "prereqNote": "автоматон-воин",
+  "prereqNote": "наследие «Автоматон-воин»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5310,7 +5310,7 @@
    "automaton"
   ],
   "gates": [],
-  "prereqNote": "автоматон-охотник",
+  "prereqNote": "наследие «Автоматон-охотник»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5387,7 +5387,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5841,7 +5841,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "святое или нечестивое",
+  "prereqNote": "вы святы или нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5903,7 +5903,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "святое",
+  "prereqNote": "вы святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5922,7 +5922,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -5941,7 +5941,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "святое",
+  "prereqNote": "вы святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -7506,7 +7506,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -7549,7 +7549,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "постоянный творение",
+  "prereqNote": "постоянное творение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -7827,7 +7827,7 @@
     "id": "battle-medicine"
    }
   ],
-  "prereqNote": "можете не есть покровитель божество",
+  "prereqNote": "у вас нет божества-покровителя",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -7889,7 +7889,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "посвящение: призрачная",
+  "prereqNote": "посвящение призрака",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -8490,7 +8490,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -8703,7 +8703,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "освобождение повод",
+  "prereqNote": "дело освобождения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -9326,7 +9326,7 @@
     "id": "mercy"
    }
   ],
-  "prereqNote": "способность сотворяете заклинания от заклинание ячейки",
+  "prereqNote": "вы творите заклинания из ячеек",
   "frequency": "1 раз в 10 минут",
   "trigger": "",
   "requirements": "",
@@ -9465,7 +9465,7 @@
     "id": "faithful-steed"
    }
   ],
-  "prereqNote": "нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -9984,7 +9984,7 @@
    "exemplar"
   ],
   "gates": [],
-  "prereqNote": "стих несломленный или бесподобный под небеса",
+  "prereqNote": "стих «Несломленный» или «Бесподобный под небесами»",
   "frequency": "1 раз в час",
   "trigger": "",
   "requirements": "",
@@ -10077,7 +10077,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке война знание",
+  "prereqNote": "эксперт в «Знании войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -10933,7 +10933,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "посвящение акробата или гладиатора; мастер в навыке театр знание",
+  "prereqNote": "посвящение акробата или гладиатора и мастер в «Знании театра»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -10999,7 +10999,7 @@
    "lizardfolk"
   ],
   "gates": [],
-  "prereqNote": "вы есть плавание скорость",
+  "prereqNote": "у вас есть скорость плавания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11143,7 +11143,7 @@
    "kitsune"
   ],
   "gates": [],
-  "prereqNote": "изменчивый лица",
+  "prereqNote": "изменчивые лица",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11277,7 +11277,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "божественный эволюция или оккультный эволюция",
+  "prereqNote": "божественная или оккультная эволюция",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11320,7 +11320,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "божественный эволюция или первозданный эволюция",
+  "prereqNote": "божественная или первозданная эволюция",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11339,7 +11339,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "кровная линия заклинание",
+  "prereqNote": "заклинание кровной линии",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11386,7 +11386,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "арканный эволюция или оккультный эволюция",
+  "prereqNote": "арканная или оккультная эволюция",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11477,7 +11477,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "начальный откровение заклинание",
+  "prereqNote": "начальное заклинание откровения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11620,7 +11620,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "арканный эволюция или первозданный эволюция",
+  "prereqNote": "арканная или первозданная эволюция",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -11833,7 +11833,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь бродяга",
+  "prereqNote": "путь бродяги",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите огнестрельное оружие или арбалет в один рука, и ваш другой рука любой держите ближний бой оружие или пустой",
@@ -11873,7 +11873,7 @@
    "guardian"
   ],
   "gates": [],
-  "prereqNote": "перехват атака",
+  "prereqNote": "перехват атаки",
   "frequency": "",
   "trigger": "вы используете перехват атака против ближний бой удар и вплотную существо сделали удар",
   "requirements": "",
@@ -12391,7 +12391,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "буря орден; буря всплеск орден заклинание",
+  "prereqNote": "орден бури и заклинание всплеска этого ордена",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -12461,7 +12461,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "буря орден",
+  "prereqNote": "орден бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -12610,7 +12610,7 @@
    "mental"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке любой дипломатия или запугивание",
+  "prereqNote": "мастер в навыке «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -12939,7 +12939,7 @@
    "guardian"
   ],
   "gates": [],
-  "prereqNote": "перехват атака или щит блок",
+  "prereqNote": "перехват атаки или блок щитом",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -13006,7 +13006,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -13183,7 +13183,7 @@
     "id": "undersea-privateer-dedication"
    }
   ],
-  "prereqNote": "вы есть плавание скорость",
+  "prereqNote": "у вас есть скорость плавания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -13464,7 +13464,7 @@
     "id": "recognize-spell"
    }
   ],
-  "prereqNote": "мастер в аркана, природа, оккультизм или религия",
+  "prereqNote": "мастер в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -14406,7 +14406,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "великаний инстинкт",
+  "prereqNote": "инстинкт великана",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -14428,7 +14428,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "великаний инстинкт",
+  "prereqNote": "инстинкт великана",
   "frequency": "",
   "trigger": "",
   "requirements": "вы средний или меньше",
@@ -14672,7 +14672,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "безмятежный колдовство адепт",
+  "prereqNote": "адепт безмятежного колдовства",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15064,7 +15064,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "буря орден",
+  "prereqNote": "орден бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15147,7 +15147,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "святое",
+  "prereqNote": "вы святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15190,7 +15190,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15253,7 +15253,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15642,7 +15642,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь авангард",
+  "prereqNote": "путь авангарда",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15704,7 +15704,7 @@
     "id": "demolitionist-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке инженерия знание",
+  "prereqNote": "мастер в «Знании инженерии»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15763,7 +15763,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "оружие новшество",
+  "prereqNote": "новшество оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -15958,7 +15958,7 @@
    "awakened-animal"
   ],
   "gates": [],
-  "prereqNote": "летите звериный наследие",
+  "prereqNote": "наследие летающего зверя",
   "frequency": "1 раз в раунд",
   "trigger": "",
   "requirements": "",
@@ -16451,7 +16451,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "дух инстинкт",
+  "prereqNote": "инстинкт духа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -16470,7 +16470,7 @@
    "dragonblood"
   ],
   "gates": [],
-  "prereqNote": "дыхание драконий",
+  "prereqNote": "дыхание дракона",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -16797,7 +16797,7 @@
    "water"
   ],
   "gates": [],
-  "prereqNote": "жизнь или буря тайна",
+  "prereqNote": "тайна жизни или бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17216,7 +17216,7 @@
    "dragonet"
   ],
   "gates": [],
-  "prereqNote": "вы есть универсальный наследие",
+  "prereqNote": "у вас универсальное наследие",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17279,7 +17279,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17345,7 +17345,7 @@
     "id": "drake-rider-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке воинский оружие",
+  "prereqNote": "эксперт в воинском оружии",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17455,7 +17455,7 @@
    "ranger"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке обман",
+  "prereqNote": "обучены в навыке «Обман»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17605,7 +17605,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17624,7 +17624,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "буря орден",
+  "prereqNote": "орден бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17643,7 +17643,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "благословенный вооружение",
+  "prereqNote": "благословенное вооружение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -17745,7 +17745,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "мастер в природа, оккультизм или религия",
+  "prereqNote": "мастер в навыке «Природа», «Оккультизм» или «Религия»",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -17887,7 +17887,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "лечение источник",
+  "prereqNote": "источник лечения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -18701,7 +18701,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "благословение преданного",
+  "prereqNote": "черта «Благословение преданного»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -18877,7 +18877,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "воплощение равновесие или жрец",
+  "prereqNote": "воплощение равновесия или жрец",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -19121,7 +19121,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "удар заклинанием; скручивающий дерево гибрид изучение",
+  "prereqNote": "удар заклинанием и гибридное исследование «Скручивающее дерево»",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите посох",
@@ -19264,7 +19264,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -19569,7 +19569,7 @@
    "ranger"
   ],
   "gates": [],
-  "prereqNote": "беспрепятственное странствие",
+  "prereqNote": "черта «Беспрепятственное странствие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -19655,7 +19655,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -19822,7 +19822,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -19892,7 +19892,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "лечение источник",
+  "prereqNote": "источник лечения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -20347,7 +20347,7 @@
    "nagaji"
   ],
   "gates": [],
-  "prereqNote": "гипнотический приманка",
+  "prereqNote": "гипнотическая приманка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -20368,7 +20368,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -20580,7 +20580,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке дипломатия или общество",
+  "prereqNote": "обучены в навыке «Дипломатия» или «Общество»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -20618,7 +20618,7 @@
    "dhampir"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -20828,7 +20828,7 @@
     "rank": "legendary"
    }
   ],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -21347,7 +21347,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь снайпер",
+  "prereqNote": "путь снайпера",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите заряженный огнестрельное оружие или арбалет",
@@ -21726,7 +21726,7 @@
     "id": "fascinated-by-society"
    }
   ],
-  "prereqNote": "эксперт в навыке общество или выживание",
+  "prereqNote": "эксперт в навыке «Общество» или «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -21861,7 +21861,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -21907,7 +21907,7 @@
    "secret"
   ],
   "gates": [],
-  "prereqNote": "обучены в ремесло, травоведение знание или медицина",
+  "prereqNote": "обучены в «Ремесле», «Знании трав» или «Медицине»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -21991,7 +21991,7 @@
     "id": "acrobat-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке акробатика",
+  "prereqNote": "мастер в навыке «Акробатика»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -22349,7 +22349,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -22408,7 +22408,7 @@
    "concentrate"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -22503,7 +22503,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "буря орден",
+  "prereqNote": "орден бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -23193,7 +23193,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт новшество",
+  "prereqNote": "новшество конструкта",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -23265,7 +23265,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт новшество",
+  "prereqNote": "новшество конструкта",
   "frequency": "",
   "trigger": "",
   "requirements": "ваш конструкт новшество вплотную вы",
@@ -23651,7 +23651,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "мастер обман",
+  "prereqNote": "мастер в навыке «Обман»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -23713,7 +23713,7 @@
    "elf"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке религия или демон знание",
+  "prereqNote": "эксперт в навыке «Религия» или в «Знании демонов»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -24004,7 +24004,7 @@
    "runesmith"
   ],
   "gates": [],
-  "prereqNote": "один или больше диакритика руны",
+  "prereqNote": "хотя бы одна руна с диакритикой",
   "frequency": "1 раз в 10 минут",
   "trigger": "",
   "requirements": "",
@@ -24223,7 +24223,7 @@
     "id": "wild-mimic-dedication"
    }
   ],
-  "prereqNote": "звериный эмпатия или способность речь с тип звериный",
+  "prereqNote": "звериная эмпатия или умение говорить с каким-либо видом зверей",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -24356,7 +24356,7 @@
    "mythic"
   ],
   "gates": [],
-  "prereqNote": "способность сотворяете заклинания от заклинание ячейки",
+  "prereqNote": "вы творите заклинания из ячеек",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -24604,7 +24604,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -25049,7 +25049,7 @@
    "automaton"
   ],
   "gates": [],
-  "prereqNote": "автоматон-снайпер",
+  "prereqNote": "наследие «Автоматон-снайпер»",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -25211,7 +25211,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости; смертный слабость",
+  "prereqNote": "черта «Использование уязвимости» и слабость смертных",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -25660,7 +25660,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке атлетика или война знание",
+  "prereqNote": "обучены в навыке «Атлетика» или «Знание войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -26818,7 +26818,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "дух инстинкт",
+  "prereqNote": "инстинкт духа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -27090,7 +27090,7 @@
    "fortune"
   ],
   "gates": [],
-  "prereqNote": "дух инстинкт",
+  "prereqNote": "инстинкт духа",
   "frequency": "1 раз в день",
   "trigger": "вы проваливаете, но не критически проваливаете, восприятие проверка или навык проверка",
   "requirements": "",
@@ -27153,7 +27153,7 @@
   "actions": "2",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден погребальный костёр",
+  "prereqNote": "орден погребального костра",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -27378,7 +27378,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "дух инстинкт",
+  "prereqNote": "инстинкт духа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -27444,7 +27444,7 @@
    "unholy"
   ],
   "gates": [],
-  "prereqNote": "вы нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -28022,7 +28022,7 @@
     "id": "hellbreaker-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке дьявол знание или адский рыцарь знание",
+  "prereqNote": "эксперт в «Знании дьяволов» или «Знании адских рыцарей»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -28068,7 +28068,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден врата",
+  "prereqNote": "орден врат",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -28480,7 +28480,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "вы не нечестивое",
+  "prereqNote": "вы не нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -28607,7 +28607,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "беззаконие повод",
+  "prereqNote": "дело беззакония",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -28692,7 +28692,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "звериный спутник с коготь, кулак, клешня или коготь безоружный атака",
+  "prereqNote": "у звериного спутника есть безоружная атака когтем, кулаком или клешнёй",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -28780,7 +28780,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "касание пустота",
+  "prereqNote": "заклинание «Касание пустоты»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -29334,7 +29334,7 @@
    "unstable"
   ],
   "gates": [],
-  "prereqNote": "броня, конструкт или оружие новшество",
+  "prereqNote": "новшество брони, конструкта или оружия",
   "frequency": "",
   "trigger": "начинается ваш ход",
   "requirements": "",
@@ -30170,7 +30170,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -30278,7 +30278,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт новшество",
+  "prereqNote": "новшество конструкта",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -30392,7 +30392,7 @@
    "runesmith"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -30643,7 +30643,7 @@
    "gnome"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -30751,7 +30751,7 @@
    "alchemist"
   ],
   "gates": [],
-  "prereqNote": "бомбардир исследование поле",
+  "prereqNote": "поле исследования бомбардира",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -30770,7 +30770,7 @@
    "dragonblood"
   ],
   "gates": [],
-  "prereqNote": "дыхание драконий",
+  "prereqNote": "дыхание дракона",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -30829,7 +30829,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -31313,7 +31313,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "звериный спутник большой или большое",
+  "prereqNote": "звериный спутник большого или большего размера",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -31710,7 +31710,7 @@
     "id": "werecreature-dedication"
    }
   ],
-  "prereqNote": "зверородный",
+  "prereqNote": "наследие «Зверородный»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -31769,7 +31769,7 @@
    "mythic"
   ],
   "gates": [],
-  "prereqNote": "зрелый звериный спутник или продвинутая конструкт спутник",
+  "prereqNote": "зрелый звериный спутник или продвинутый спутник-конструкт",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -31961,7 +31961,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "звёздный пролёт гибрид изучение",
+  "prereqNote": "гибридное исследование «Звёздный пролёт»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -32050,7 +32050,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -32816,7 +32816,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "досягаемость заклинание или расширять заклинание",
+  "prereqNote": "черта «Дальность заклинания» или «Расширение заклинания»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -32836,7 +32836,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -33661,7 +33661,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "невероятная спутник",
+  "prereqNote": "невероятный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -34263,7 +34263,7 @@
    "poppet"
   ],
   "gates": [],
-  "prereqNote": "наследие «Куколка-цукумогами»; вы есть металл или керамический тело",
+  "prereqNote": "наследие «Куколка-цукумогами»; тело из металла или керамики",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -34517,7 +34517,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке война знание",
+  "prereqNote": "мастер в «Знании войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -34840,7 +34840,7 @@
    "barbarian"
   ],
   "gates": [],
-  "prereqNote": "острый запах или запах",
+  "prereqNote": "острый нюх или чутьё по запаху",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -35450,7 +35450,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "космос или пламя тайна",
+  "prereqNote": "тайна космоса или пламени",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -35489,7 +35489,7 @@
    "revelation"
   ],
   "gates": [],
-  "prereqNote": "легенда в навыке восприятие",
+  "prereqNote": "легенда в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -35604,7 +35604,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -35728,7 +35728,7 @@
     "id": "living-vessel-dedication"
    }
   ],
-  "prereqNote": "ваш сущность демон",
+  "prereqNote": "ваша сущность — демон",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -35885,7 +35885,7 @@
    "bugbear"
   ],
   "gates": [],
-  "prereqNote": "вы есть бесовский покровитель божество; вы не святое",
+  "prereqNote": "божество-покровитель — бес, и вы не святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -37135,7 +37135,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "вы используете арканный каскад",
   "requirements": "",
@@ -37341,7 +37341,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "звериный спутник с крылья",
+  "prereqNote": "у звериного спутника есть крылья",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -37571,7 +37571,7 @@
     "id": "cobra-stance"
    }
   ],
-  "prereqNote": "эксперт в навыке безоружный атакует",
+  "prereqNote": "эксперт в безоружных атаках",
   "frequency": "1 раз в минуту",
   "trigger": "",
   "requirements": "вы в кобра стойка",
@@ -37708,7 +37708,7 @@
    "reflection"
   ],
   "gates": [],
-  "prereqNote": "способность сотворяете наименьший один превращение заклинание",
+  "prereqNote": "вы умеете творить хотя бы одно заклинание превращения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -38064,7 +38064,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -38131,7 +38131,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт новшество",
+  "prereqNote": "новшество конструкта",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -38199,7 +38199,7 @@
     "id": "overwatch-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -38897,7 +38897,7 @@
     "id": "captain-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке дипломатия или запугивание",
+  "prereqNote": "эксперт в навыке «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -39408,7 +39408,7 @@
     "rank": "expert"
    }
   ],
-  "prereqNote": "маска фамильяр",
+  "prereqNote": "фамильяр-маска",
   "frequency": "",
   "trigger": "",
   "requirements": "на вас ваш маска фамильяр в его маска облик, и есть умелый (религия) фамильяр способность",
@@ -39501,7 +39501,7 @@
    "necromancer"
   ],
   "gates": [],
-  "prereqNote": "кровь мрачный очарование",
+  "prereqNote": "мрачное очарование крови",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -39742,7 +39742,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "кровная линия заклинание",
+  "prereqNote": "заклинание кровной линии",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -39811,7 +39811,7 @@
    "dhampir"
   ],
   "gates": [],
-  "prereqNote": "клыки безоружный атака",
+  "prereqNote": "безоружная атака клыками",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -39888,7 +39888,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -40601,7 +40601,7 @@
     "id": "drake-rider-dedication"
    }
   ],
-  "prereqNote": "драконий спутник с ездовое животное особый способность",
+  "prereqNote": "драконий спутник со свойством ездового животного",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -40805,7 +40805,7 @@
     "id": "werecreature-dedication"
    }
   ],
-  "prereqNote": "ваш звериный форма есть полёт скорость",
+  "prereqNote": "в звериной форме у вас есть скорость полёта",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -40964,7 +40964,7 @@
    "prediction"
   ],
   "gates": [],
-  "prereqNote": "кости или знание тайна",
+  "prereqNote": "тайна костей или знания",
   "frequency": "1 раз в 10 минут",
   "trigger": "",
   "requirements": "",
@@ -40984,7 +40984,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке акробатика и воровство",
+  "prereqNote": "эксперт в навыке «Акробатика» и «Воровство»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41003,7 +41003,7 @@
    "kobold"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке акробатика и обман",
+  "prereqNote": "эксперт в навыке «Акробатика» и «Обман»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41292,7 +41292,7 @@
    "runesmith"
   ],
   "gates": [],
-  "prereqNote": "легенда в аркана, природа, оккультизм или религия",
+  "prereqNote": "легенда в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41667,7 +41667,7 @@
     "id": "far-shot"
    }
   ],
-  "prereqNote": "мастерский охотник; легенда в навыке восприятие",
+  "prereqNote": "мастерский охотник и легенда в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41800,7 +41800,7 @@
     "id": "captain-dedication"
    }
   ],
-  "prereqNote": "легенда в навыке дипломатия или запугивание",
+  "prereqNote": "легенда в навыке «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41870,7 +41870,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "легенда в навыке знание",
+  "prereqNote": "легенда в навыке знания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -41944,7 +41944,7 @@
    "mythic"
   ],
   "gates": [],
-  "prereqNote": "вы есть звериный спутник или питомец",
+  "prereqNote": "у вас есть звериный спутник или питомец",
   "frequency": "",
   "trigger": "ваш звериный спутник или питомец вот-вот проваливаете спасбросок бросок",
   "requirements": "",
@@ -42206,7 +42206,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -42355,7 +42355,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "лечение источник",
+  "prereqNote": "источник лечения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -42483,7 +42483,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -42502,7 +42502,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -42738,7 +42738,7 @@
     "id": "cavalier-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке акробатика или атлетика",
+  "prereqNote": "эксперт в навыке «Акробатика» или «Атлетика»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -42860,7 +42860,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "справедливость повод",
+  "prereqNote": "дело справедливости",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -43391,7 +43391,7 @@
     "id": "werecreature-dedication"
    }
   ],
-  "prereqNote": "ваш звериный форма не малый",
+  "prereqNote": "звериная форма не малого размера",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -43748,7 +43748,7 @@
     "id": "thaumaturge-dedication"
    }
   ],
-  "prereqNote": "обучены в наименьший один аркана, природа, оккультизм или религия и эксперт в навыке наименьший один другой",
+  "prereqNote": "обучены хотя бы в одном из навыков «Аркана», «Природа», «Оккультизм» или «Религия» и эксперт хотя бы в одном другом навыке",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -43839,7 +43839,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в аркана, природа, оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -44371,7 +44371,7 @@
    "unstable"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "",
   "requirements": "вы есть противник схвачены",
@@ -44583,7 +44583,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "эксперт зверь канонир колдовство или эксперт волшебник колдовство",
+  "prereqNote": "экспертное колдовство звероканонира или волшебника",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -44734,7 +44734,7 @@
    "monk"
   ],
   "gates": [],
-  "prereqNote": "открытие стойка (воин); ответный стойка (монах)",
+  "prereqNote": "стойка открытия (воин) или ответная стойка (монах)",
   "frequency": "",
   "trigger": "начинается ваш ход",
   "requirements": "",
@@ -44758,7 +44758,7 @@
     "id": "overwatch-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -44782,7 +44782,7 @@
     "id": "ranger-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -44806,7 +44806,7 @@
     "id": "investigator-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -45487,7 +45487,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "броня, конструкт или оружие новшество",
+  "prereqNote": "новшество брони, конструкта или оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -45704,7 +45704,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "маэстро муза",
+  "prereqNote": "муза маэстро",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -45962,7 +45962,7 @@
     "id": "guerrilla-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке скрытность и выживание",
+  "prereqNote": "мастер в навыке «Скрытность» и «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -46137,7 +46137,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "удар заклинанием; звёздный пролёт гибрид изучение",
+  "prereqNote": "удар заклинанием и гибридное исследование «Звёздный пролёт»",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите дальний бой или брошенный оружие, или есть дальний бой безоружный атака",
@@ -46730,7 +46730,7 @@
   "actions": "free",
   "traits": [],
   "gates": [],
-  "prereqNote": "обучены в герой-бог знание или легенда зверь знание",
+  "prereqNote": "обучены в «Знании героев-богов» или легендарны в «Знании зверей»",
   "frequency": "1 раз в 10 минут",
   "trigger": "",
   "requirements": "",
@@ -46778,7 +46778,7 @@
     "id": "quick-recognition"
    }
   ],
-  "prereqNote": "способность сотворяете заклинания от заклинание ячейки",
+  "prereqNote": "вы творите заклинания из ячеек",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -46840,7 +46840,7 @@
    "mythic"
   ],
   "gates": [],
-  "prereqNote": "вы есть фокус водоём",
+  "prereqNote": "у вас есть запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -46922,7 +46922,7 @@
    "mythic"
   ],
   "gates": [],
-  "prereqNote": "способность сотворяете заклинания от ячейки; наименьший один призыв заклинание в ваш книга заклинаний или репертуар",
+  "prereqNote": "вы творите заклинания из ячеек, и в книге или репертуаре есть хотя бы одно заклинание призыва",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -47029,7 +47029,7 @@
    "kitsune"
   ],
   "gates": [],
-  "prereqNote": "изменчивый лица",
+  "prereqNote": "изменчивые лица",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -47170,7 +47170,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "начальный доработка",
+  "prereqNote": "начальная доработка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -47339,7 +47339,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "жнец упокоение",
+  "prereqNote": "упокоение жнеца",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -47377,7 +47377,7 @@
    "duskwalker"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -48185,7 +48185,7 @@
    "awakened-animal"
   ],
   "gates": [],
-  "prereqNote": "вы не есть плавание скорость",
+  "prereqNote": "у вас нет скорости плавания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -48328,7 +48328,7 @@
     "id": "marine-marauder-dedication"
    }
   ],
-  "prereqNote": "вы есть плавание скорость",
+  "prereqNote": "у вас есть скорость плавания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -48457,7 +48457,7 @@
    "fighter"
   ],
   "gates": [],
-  "prereqNote": "агрессивный блок или зверский толчок",
+  "prereqNote": "черта «Агрессивный блок» или «Зверский толчок»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49187,7 +49187,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "предки или боевой тайна",
+  "prereqNote": "тайна предков или боя",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49333,7 +49333,7 @@
     "id": "werecreature-dedication"
    }
   ],
-  "prereqNote": "ваш звериный форма есть земля скорость только",
+  "prereqNote": "в звериной форме у вас только наземная скорость",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49393,7 +49393,7 @@
    "commander"
   ],
   "gates": [],
-  "prereqNote": "ведущий выстрел или комплект- удар",
+  "prereqNote": "черта «Ведущий выстрел» или «Комплектный удар»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49455,7 +49455,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "посвящение плута или сыщика; обучены в навыке наименьший один навык и эксперт в наименьший один навык",
+  "prereqNote": "посвящение плута или сыщика; обучены хотя бы одному навыку и эксперт хотя бы в одном навыке",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49848,7 +49848,7 @@
     "id": "artillerist-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке ремесло",
+  "prereqNote": "обучены в навыке «Ремесло»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -49950,7 +49950,7 @@
    "dragonblood"
   ],
   "gates": [],
-  "prereqNote": "дыхание драконий; челюсти безоружный атака",
+  "prereqNote": "дыхание дракона и безоружная атака челюстями",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -50137,7 +50137,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости",
+  "prereqNote": "черта «Использование уязвимости»",
   "frequency": "",
   "trigger": "цель ваш подвиг уязвимость в пределах 120 футов и использует телепортация эффект",
   "requirements": "",
@@ -50717,7 +50717,7 @@
    "manipulate"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "",
   "requirements": "на вас ваш броня новшество",
@@ -50931,7 +50931,7 @@
    "visual"
   ],
   "gates": [],
-  "prereqNote": "оружие новшество",
+  "prereqNote": "новшество оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -50988,7 +50988,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "святое",
+  "prereqNote": "вы святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -51192,7 +51192,7 @@
    "general"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -51678,7 +51678,7 @@
     "id": "esoteric-polymath"
    }
   ],
-  "prereqNote": "обучены в аркана, природа или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -51707,7 +51707,7 @@
     "rank": "trained"
    }
   ],
-  "prereqNote": "эксперт в навыке воля",
+  "prereqNote": "эксперт в навыке «Воля»",
   "frequency": "1 раз в минуту",
   "trigger": "",
   "requirements": "",
@@ -51857,7 +51857,7 @@
    "unholy"
   ],
   "gates": [],
-  "prereqNote": "вы не святое",
+  "prereqNote": "вы не святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -52168,7 +52168,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -52732,7 +52732,7 @@
    "rogue"
   ],
   "gates": [],
-  "prereqNote": "предсказательный покупка",
+  "prereqNote": "предсказательная покупка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -52751,7 +52751,7 @@
    "investigator"
   ],
   "gates": [],
-  "prereqNote": "предсказательный покупка",
+  "prereqNote": "предсказательная покупка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -53421,7 +53421,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт спутник",
+  "prereqNote": "спутник-конструкт",
   "frequency": "1 раз в минуту",
   "trigger": "",
   "requirements": "",
@@ -53756,7 +53756,7 @@
    "nephilim"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -53814,7 +53814,7 @@
    "unholy"
   ],
   "gates": [],
-  "prereqNote": "вы не святое",
+  "prereqNote": "вы не святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -53858,7 +53858,7 @@
    "unholy"
   ],
   "gates": [],
-  "prereqNote": "вы не святое",
+  "prereqNote": "вы не святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -53880,7 +53880,7 @@
    "ranger"
   ],
   "gates": [],
-  "prereqNote": "конь звериный спутник",
+  "prereqNote": "звериный спутник — конь",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -54075,7 +54075,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение или запах",
+  "prereqNote": "сумеречное зрение или чутьё по запаху",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -54223,7 +54223,7 @@
     "id": "mortal-herald-dedication"
    }
   ],
-  "prereqNote": "полёт скорость наименьший 20 футов",
+  "prereqNote": "скорость полёта не меньше 20 футов",
   "frequency": "",
   "trigger": "",
   "requirements": "вы наименьший 20 футов сверху земля",
@@ -54243,7 +54243,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -54357,7 +54357,7 @@
    "guardian"
   ],
   "gates": [],
-  "prereqNote": "перехват атака",
+  "prereqNote": "перехват атаки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -55492,7 +55492,7 @@
     "id": "rallying-anthem"
    }
   ],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -55636,7 +55636,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -55657,7 +55657,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "конструкт новшество",
+  "prereqNote": "новшество конструкта",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -56123,7 +56123,7 @@
     "id": "werecreature-dedication"
    }
   ],
-  "prereqNote": "ваш звериный форма есть плавание скорость",
+  "prereqNote": "в звериной форме у вас есть скорость плавания",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -56211,7 +56211,7 @@
    "wizard"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -56654,7 +56654,7 @@
     "id": "golden-legionnaire-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке война знание",
+  "prereqNote": "эксперт в «Знании войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -57348,7 +57348,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "время тайна",
+  "prereqNote": "тайна времени",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -57522,7 +57522,7 @@
    "magical"
   ],
   "gates": [],
-  "prereqNote": "вы есть окаменевший враг",
+  "prereqNote": "вы окаменили врага",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -57593,7 +57593,7 @@
    "changeling"
   ],
   "gates": [],
-  "prereqNote": "коготь безоружный атака",
+  "prereqNote": "безоружная атака когтем",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -58455,7 +58455,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "оружие новшество",
+  "prereqNote": "новшество оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -58609,7 +58609,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке скрытность",
+  "prereqNote": "обучены в навыке «Скрытность»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -58832,7 +58832,7 @@
    "centaur"
   ],
   "gates": [],
-  "prereqNote": "распускающийся оратор кентавр наследие или способность сотворяете божественный или первозданный заклинание",
+  "prereqNote": "наследие кентавра-оратора или умение творить божественное либо первозданное заклинание",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -58851,7 +58851,7 @@
    "centaur"
   ],
   "gates": [],
-  "prereqNote": "распускающийся оратор кентавр наследие или оратор в подготовка",
+  "prereqNote": "наследие кентавра-оратора или ораторская подготовка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -59122,7 +59122,7 @@
    "dromaar"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -59247,7 +59247,7 @@
     "id": "gunslinger-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -59507,7 +59507,7 @@
    "necromancer"
   ],
   "gates": [],
-  "prereqNote": "вы не нечестивое",
+  "prereqNote": "вы не нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -59702,7 +59702,7 @@
    "dragonblood"
   ],
   "gates": [],
-  "prereqNote": "дыхание драконий",
+  "prereqNote": "дыхание дракона",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -59962,7 +59962,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "узунджати повествование; способность сотворяете щит",
+  "prereqNote": "повествование узунджати и умение творить «Щит»",
   "frequency": "1 раз в раунд",
   "trigger": "враг попадает вы с удар",
   "requirements": "",
@@ -60191,7 +60191,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -60244,7 +60244,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -60284,7 +60284,7 @@
    "concentrate"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -60402,7 +60402,7 @@
     "id": "untamed-form"
    }
   ],
-  "prereqNote": "драконий форма, стихийный форма, растение форма или парящий форма",
+  "prereqNote": "облик дракона, стихии, растения или парящий облик",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -60812,7 +60812,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "смеющийся теневая гибрид изучение; удар заклинанием",
+  "prereqNote": "гибридное исследование «Смеющаяся тень» и удар заклинанием",
   "frequency": "",
   "trigger": "",
   "requirements": "вы есть рука свободный и удар заклинанием заряжен",
@@ -61349,7 +61349,7 @@
    "lizardfolk"
   ],
   "gates": [],
-  "prereqNote": "ирукси вооружение (клыки)",
+  "prereqNote": "вооружение ирукси (клыки)",
   "frequency": "1 раз в час",
   "trigger": "",
   "requirements": "",
@@ -61532,7 +61532,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "вы вот-вот получите урон",
   "requirements": "",
@@ -63033,7 +63033,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "опытный форсаж; оружие новшество",
+  "prereqNote": "опытный форсаж и новшество оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -63215,7 +63215,7 @@
    "modification"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -63492,7 +63492,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "невероятная спутник",
+  "prereqNote": "невероятный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -63710,7 +63710,7 @@
    "gnome"
   ],
   "gates": [],
-  "prereqNote": "наименьший один первозданный врождённый заклинание",
+  "prereqNote": "хотя бы одно врождённое первозданное заклинание",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -64392,7 +64392,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "рассеивание магия в ваш заклинание репертуар",
+  "prereqNote": "в репертуаре есть заклинание рассеивания магии",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -64497,7 +64497,7 @@
     "id": "heroic-scion-dedication"
    }
   ],
-  "prereqNote": "фамильяр или ловкий или дикий звериный спутник",
+  "prereqNote": "фамильяр или ловкий либо дикий звериный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -64712,7 +64712,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -64994,7 +64994,7 @@
    "runesmith"
   ],
   "gates": [],
-  "prereqNote": "эксперт в аркана, природа, оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -65742,7 +65742,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "зов спутник",
+  "prereqNote": "зов спутника",
   "frequency": "1 раз в ход",
   "trigger": "",
   "requirements": "",
@@ -66042,7 +66042,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "звериный спутник с челюсти или клыки безоружный атака",
+  "prereqNote": "у звериного спутника есть безоружная атака челюстями или клыками",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -66083,7 +66083,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке природа или выживание",
+  "prereqNote": "обучены в навыке «Природа» или «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -67231,7 +67231,7 @@
    "guardian"
   ],
   "gates": [],
-  "prereqNote": "перехват атака",
+  "prereqNote": "перехват атаки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -67250,7 +67250,7 @@
    "awakened-animal"
   ],
   "gates": [],
-  "prereqNote": "вы есть универсальный наследие",
+  "prereqNote": "у вас универсальное наследие",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -67876,7 +67876,7 @@
    "elf"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке восприятие",
+  "prereqNote": "обучены в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -67919,7 +67919,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "броня, конструкт или оружие новшество",
+  "prereqNote": "новшество брони, конструкта или оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -68412,7 +68412,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "мастер владение в оружие",
+  "prereqNote": "мастер во владении оружием",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -69443,7 +69443,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден погребальный костёр",
+  "prereqNote": "орден погребального костра",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -70016,7 +70016,7 @@
     "id": "overwatch-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "1 раз в минуту",
   "trigger": "",
   "requirements": "",
@@ -70729,7 +70729,7 @@
     "id": "cultivator-dedication"
    }
   ],
-  "prereqNote": "вы не святое",
+  "prereqNote": "вы не святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -70751,7 +70751,7 @@
    "teleportation"
   ],
   "gates": [],
-  "prereqNote": "благословенный стремительность",
+  "prereqNote": "благословенная стремительность",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -70771,7 +70771,7 @@
    "manipulate"
   ],
   "gates": [],
-  "prereqNote": "вы есть рука свободный и не уже держите призрачный кинжал",
+  "prereqNote": "рука свободна, и вы ещё не держите призрачный кинжал",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -71073,7 +71073,7 @@
     "rank": "legendary"
    }
   ],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -72110,7 +72110,7 @@
    "yaoguai"
   ],
   "gates": [],
-  "prereqNote": "вы есть универсальный наследие",
+  "prereqNote": "у вас универсальное наследие",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -72223,7 +72223,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "любой оракул тайна",
+  "prereqNote": "любая тайна оракула",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -72615,7 +72615,7 @@
    "inventor"
   ],
   "gates": [],
-  "prereqNote": "конструкт спутник",
+  "prereqNote": "спутник-конструкт",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -72634,7 +72634,7 @@
    "sorcerer"
   ],
   "gates": [],
-  "prereqNote": "кровная линия заклинание",
+  "prereqNote": "заклинание кровной линии",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -72883,7 +72883,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "начальный откровение заклинание",
+  "prereqNote": "начальное заклинание откровения",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -73453,7 +73453,7 @@
    "alchemist"
   ],
   "gates": [],
-  "prereqNote": "эффективный алхимия",
+  "prereqNote": "действенная алхимия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -73608,7 +73608,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости",
+  "prereqNote": "черта «Использование уязвимости»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -73646,7 +73646,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости",
+  "prereqNote": "черта «Использование уязвимости»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -73735,7 +73735,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -74102,7 +74102,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "пространственный натиск фокус заклинание; смеющийся теневая гибрид изучение",
+  "prereqNote": "фокус-заклинание «Пространственный натиск» и гибридное исследование «Смеющаяся тень»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -75232,7 +75232,7 @@
     "id": "prepare-elemental-medicine"
    }
   ],
-  "prereqNote": "эксперт в ремесло, травоведение знание или медицина",
+  "prereqNote": "эксперт в «Ремесле», «Знании трав» или «Медицине»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -75857,7 +75857,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "звериный спутник с хвост безоружный атака",
+  "prereqNote": "у звериного спутника есть безоружная атака хвостом",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -76016,7 +76016,7 @@
    "vitality"
   ],
   "gates": [],
-  "prereqNote": "звезда сфера",
+  "prereqNote": "сфера звезды",
   "frequency": "1 раз в день",
   "trigger": "вы или союзник в пределах 30 футов",
   "requirements": "",
@@ -76794,7 +76794,7 @@
    "wayang"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "вы в область тьма",
@@ -76881,7 +76881,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "лист орден или неукрощённый облик",
+  "prereqNote": "орден листа или неукрощённый облик",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -77883,7 +77883,7 @@
     "id": "thaumaturge-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке воля",
+  "prereqNote": "эксперт в навыке «Воля»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -78053,7 +78053,7 @@
    "rogue"
   ],
   "gates": [],
-  "prereqNote": "рикошет стойка",
+  "prereqNote": "стойка рикошета",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -78195,7 +78195,7 @@
     "rank": "expert"
    }
   ],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -78824,7 +78824,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -78867,7 +78867,7 @@
    "runesmith"
   ],
   "gates": [],
-  "prereqNote": "мастер в аркана, природа, оккультизм или религия",
+  "prereqNote": "мастер в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -79059,7 +79059,7 @@
     "rank": "expert"
    }
   ],
-  "prereqNote": "придворный благодати или ушлый",
+  "prereqNote": "придворные манеры или ушлый",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -79249,7 +79249,7 @@
     "id": "bellflower-tiller-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке скрытность или выживание",
+  "prereqNote": "эксперт в навыке «Скрытность» или «Выживание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -79452,7 +79452,7 @@
    "lizardfolk"
   ],
   "gates": [],
-  "prereqNote": "ирукси вооружение (хвост)",
+  "prereqNote": "вооружение ирукси (хвост)",
   "frequency": "",
   "trigger": "вы становление схвачены",
   "requirements": "вы есть полностью выросший хвост",
@@ -79490,7 +79490,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь бродяга",
+  "prereqNote": "путь бродяги",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -79649,7 +79649,7 @@
    "general"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -79749,7 +79749,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "заклинание парирование",
+  "prereqNote": "парирование заклинанием",
   "frequency": "",
   "trigger": "",
   "requirements": "вы есть один или больше руки свободный",
@@ -79849,7 +79849,7 @@
    "rage"
   ],
   "gates": [],
-  "prereqNote": "острый запах или запах",
+  "prereqNote": "острый нюх или чутьё по запаху",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -80121,7 +80121,7 @@
     "id": "orc-ferocity"
    }
   ],
-  "prereqNote": "звериный спутник, питомец или связанный звериный",
+  "prereqNote": "звериный спутник, питомец или связанный зверь",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -80816,7 +80816,7 @@
    "oracle"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке оккультизм или религия",
+  "prereqNote": "обучены в навыке «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -80906,7 +80906,7 @@
     "id": "sacral-lord"
    }
   ],
-  "prereqNote": "мастер в навыке оккультизм или религия",
+  "prereqNote": "мастер в навыке «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -81182,7 +81182,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке обман или дипломатия",
+  "prereqNote": "эксперт в навыке «Обман» или «Дипломатия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -81581,7 +81581,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -81901,7 +81901,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости",
+  "prereqNote": "черта «Использование уязвимости»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -82077,7 +82077,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "благословенный вооружение",
+  "prereqNote": "благословенное вооружение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -82418,7 +82418,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке акробатика или атлетика",
+  "prereqNote": "обучены в навыке «Акробатика» или «Атлетика»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -82548,7 +82548,7 @@
    "general"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -82961,7 +82961,7 @@
     "id": "vigilante-dedication"
    }
   ],
-  "prereqNote": "эксперт в аркана, природа, оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -83065,7 +83065,7 @@
     "id": "mortal-herald-dedication"
    }
   ],
-  "prereqNote": "полёт скорость наименьший 20 футов",
+  "prereqNote": "скорость полёта не меньше 20 футов",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -83337,7 +83337,7 @@
    "rogue"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -83356,7 +83356,7 @@
    "centaur"
   ],
   "gates": [],
-  "prereqNote": "распускающийся оратор кентавр наследие или оратор в подготовка",
+  "prereqNote": "наследие кентавра-оратора или ораторская подготовка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -83452,7 +83452,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "мастер в навыке оккультизм или религия",
+  "prereqNote": "мастер в навыке «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -83836,7 +83836,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "божество с простой или безоружный атака избранный оружие",
+  "prereqNote": "избранное оружие божества — простое или безоружная атака",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -84349,7 +84349,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь снайпер",
+  "prereqNote": "путь снайпера",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -84800,7 +84800,7 @@
     "id": "monk-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке наименьший один спасбросок бросок",
+  "prereqNote": "эксперт хотя бы в одном спасброске",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -85545,7 +85545,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке навык с припоминание знание действие",
+  "prereqNote": "обучены навыку со свойством «припомнить знание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -86187,7 +86187,7 @@
     "id": "spirit-companion"
    }
   ],
-  "prereqNote": "невероятная спутник",
+  "prereqNote": "невероятный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -86254,7 +86254,7 @@
    "druid"
   ],
   "gates": [],
-  "prereqNote": "невероятная спутник",
+  "prereqNote": "невероятный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -86273,7 +86273,7 @@
    "ranger"
   ],
   "gates": [],
-  "prereqNote": "невероятная спутник",
+  "prereqNote": "невероятный спутник",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -86495,7 +86495,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "посвящение бдительного рыцаря; свинец путь",
+  "prereqNote": "посвящение бдительного рыцаря и путь свиты",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -86544,7 +86544,7 @@
     "id": "guerrilla-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке любой дипломатия или запугивание",
+  "prereqNote": "обучены в навыке любой «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -87079,7 +87079,7 @@
    "necromancer"
   ],
   "gates": [],
-  "prereqNote": "дух мрачный очарование",
+  "prereqNote": "мрачное очарование духа",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88089,7 +88089,7 @@
    "sonic"
   ],
   "gates": [],
-  "prereqNote": "броня, конструкт или оружие новшество",
+  "prereqNote": "новшество брони, конструкта или оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88324,7 +88324,7 @@
     "id": "ulfen-guard-dedication"
    }
   ],
-  "prereqNote": "вы можете не уже используете ярость действие",
+  "prereqNote": "вы ещё не используете действие «Ярость»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88369,7 +88369,7 @@
     "id": "marshal-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке общество или война знание",
+  "prereqNote": "обучены в навыке «Общество» или «Знание войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88456,7 +88456,7 @@
    "visual"
   ],
   "gates": [],
-  "prereqNote": "орден бич",
+  "prereqNote": "орден бича",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88535,7 +88535,7 @@
    "mental"
   ],
   "gates": [],
-  "prereqNote": "путь стрелок",
+  "prereqNote": "путь стрелка",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88652,7 +88652,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "благословенный стремительность",
+  "prereqNote": "благословенная стремительность",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -88884,7 +88884,7 @@
     "id": "beastmaster-dedication"
    }
   ],
-  "prereqNote": "зов спутник",
+  "prereqNote": "зов спутника",
   "frequency": "",
   "trigger": "вы бросаете инициативу",
   "requirements": "",
@@ -89139,7 +89139,7 @@
     "id": "hedge-mage-dedication"
    }
   ],
-  "prereqNote": "мастер в любой аркана, природа, оккультизм или религия",
+  "prereqNote": "мастер хотя бы в одном из навыков «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -89161,7 +89161,7 @@
    "spellshape"
   ],
   "gates": [],
-  "prereqNote": "буря орден",
+  "prereqNote": "орден бури",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -89408,7 +89408,7 @@
     "id": "beast-lord-dedication"
    }
   ],
-  "prereqNote": "вы есть объединённый спутник с специализация",
+  "prereqNote": "у вас есть объединённый спутник со специализацией",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -89608,7 +89608,7 @@
    "cleric"
   ],
   "gates": [],
-  "prereqNote": "один или больше сфера заклинания",
+  "prereqNote": "хотя бы одно заклинание сферы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -89680,7 +89680,7 @@
     "id": "overwatch-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -89700,7 +89700,7 @@
    "water"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад",
+  "prereqNote": "черта «Арканный каскад»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -90119,7 +90119,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке война знание",
+  "prereqNote": "эксперт в «Знании войны»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -91027,7 +91027,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "мастер в ремесло, травоведение знание или медицина",
+  "prereqNote": "мастер в «Ремесле», «Знании трав» или «Медицине»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -91135,7 +91135,7 @@
    "halfling"
   ],
   "gates": [],
-  "prereqNote": "легенда скрытность",
+  "prereqNote": "легенда в навыке «Скрытность»",
   "frequency": "1 раз в час",
   "trigger": "",
   "requirements": "",
@@ -91781,7 +91781,7 @@
    "necromancer"
   ],
   "gates": [],
-  "prereqNote": "плоть мрачный очарование",
+  "prereqNote": "мрачное очарование плоти",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -92058,7 +92058,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "воин муза",
+  "prereqNote": "муза воина",
   "frequency": "",
   "trigger": "вы критически хиты противник с ближний бой оружие удар или ближний бой безоружный атака",
   "requirements": "",
@@ -92096,7 +92096,7 @@
    "lizardfolk"
   ],
   "gates": [],
-  "prereqNote": "ирукси вооружение (когти)",
+  "prereqNote": "вооружение ирукси (когти)",
   "frequency": "1 раз в час",
   "trigger": "",
   "requirements": "",
@@ -92288,7 +92288,7 @@
    "dragonblood"
   ],
   "gates": [],
-  "prereqNote": "арканный кровь дракона, божественный кровь дракона, оккультный кровь дракона или первозданный кровь дракона",
+  "prereqNote": "драконья кровь арканной, божественной, оккультной или первозданной традиции",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -92482,7 +92482,7 @@
     "id": "cultivator-dedication"
    }
   ],
-  "prereqNote": "вы не нечестивое",
+  "prereqNote": "вы не нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -92726,7 +92726,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -92903,7 +92903,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке дипломатия или запугивание",
+  "prereqNote": "обучены в навыке «Дипломатия» или «Запугивание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -92965,7 +92965,7 @@
    "general"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке восприятие",
+  "prereqNote": "эксперт в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -93328,7 +93328,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке наименьший один навык",
+  "prereqNote": "обучены хотя бы одному навыку",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -93347,7 +93347,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -93367,7 +93367,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "эксперт в аркана, природа, оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -93614,7 +93614,7 @@
    "minotaur"
   ],
   "gates": [],
-  "prereqNote": "эксперт в навыке запугивание и скрытность",
+  "prereqNote": "эксперт в навыке «Запугивание» и «Скрытность»",
   "frequency": "",
   "trigger": "",
   "requirements": "вы не заметны любой враги в пределах 60 футов",
@@ -93972,7 +93972,7 @@
    "fortune"
   ],
   "gates": [],
-  "prereqNote": "ведущий выстрел или комплект- удар",
+  "prereqNote": "черта «Ведущий выстрел» или «Комплектный удар»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -94377,7 +94377,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "обучены в аркана, природа, оккультизм или религия",
+  "prereqNote": "обучены в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -94882,7 +94882,7 @@
    "necromancer"
   ],
   "gates": [],
-  "prereqNote": "кость мрачный очарование",
+  "prereqNote": "мрачное очарование костей",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -95034,7 +95034,7 @@
    "unstable"
   ],
   "gates": [],
-  "prereqNote": "оружие новшество",
+  "prereqNote": "новшество оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -95519,7 +95519,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -95600,7 +95600,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -96429,7 +96429,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "фокус водоём",
+  "prereqNote": "запас очков фокуса",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -96869,7 +96869,7 @@
    "disease"
   ],
   "gates": [],
-  "prereqNote": "коготь безоружный атака",
+  "prereqNote": "безоружная атака когтем",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -97115,7 +97115,7 @@
    "magus"
   ],
   "gates": [],
-  "prereqNote": "арканный каскад; скручивающий дерево гибрид изучение",
+  "prereqNote": "черта «Арканный каскад» и гибридное исследование «Скручивающее дерево»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -97298,7 +97298,7 @@
    "summoner"
   ],
   "gates": [],
-  "prereqNote": "ваш эйдолон фантом",
+  "prereqNote": "ваш эйдолон — фантом",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -97364,7 +97364,7 @@
    "gunslinger"
   ],
   "gates": [],
-  "prereqNote": "путь авангард",
+  "prereqNote": "путь авангарда",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите два-вручённый огнестрельное оружие или два-вручённый арбалет",
@@ -97430,7 +97430,7 @@
     "id": "curse-maelstrom-dedication"
    }
   ],
-  "prereqNote": "обучены в навыке оккультизм или проклятие знание",
+  "prereqNote": "обучены в навыке «Оккультизм» или в «Знании проклятий»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -97480,7 +97480,7 @@
     "id": "familiar-sage-dedication"
    }
   ],
-  "prereqNote": "способность сотворяете ритуал",
+  "prereqNote": "вы умеете проводить ритуал",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -97826,7 +97826,7 @@
     "id": "living-vessel-dedication"
    }
   ],
-  "prereqNote": "ваш сущность фея",
+  "prereqNote": "ваша сущность — фея",
   "frequency": "1 раз в час",
   "trigger": "",
   "requirements": "",
@@ -97992,7 +97992,7 @@
     "id": "familiar-sage-dedication"
    }
   ],
-  "prereqNote": "эксперт в навыке оккультизм или религия",
+  "prereqNote": "эксперт в навыке «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -98101,7 +98101,7 @@
     "id": "thlipit-contestant-dedication"
    }
   ],
-  "prereqNote": "безоружный атака с ваш хвост",
+  "prereqNote": "безоружная атака хвостом",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -98203,7 +98203,7 @@
    "rogue"
   ],
   "gates": [],
-  "prereqNote": "красться атака",
+  "prereqNote": "скрытая атака",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -98312,7 +98312,7 @@
     "id": "thlipit-contestant-dedication"
    }
   ],
-  "prereqNote": "безоружный атака с ваш язык",
+  "prereqNote": "безоружная атака языком",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -98738,7 +98738,7 @@
    "vitality"
   ],
   "gates": [],
-  "prereqNote": "лист орден",
+  "prereqNote": "орден листа",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -98950,7 +98950,7 @@
     "id": "draconic-aspect"
    }
   ],
-  "prereqNote": "челюсти безоружный атака",
+  "prereqNote": "безоружная атака челюстями",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -99300,7 +99300,7 @@
    "unstable"
   ],
   "gates": [],
-  "prereqNote": "броня новшество",
+  "prereqNote": "новшество брони",
   "frequency": "",
   "trigger": "вы вот-вот получите урон",
   "requirements": "",
@@ -99429,7 +99429,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден врата",
+  "prereqNote": "орден врат",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -99470,7 +99470,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден гвоздь",
+  "prereqNote": "орден гвоздя",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -99491,7 +99491,7 @@
    "revelation"
   ],
   "gates": [],
-  "prereqNote": "орден бич",
+  "prereqNote": "орден бича",
   "frequency": "1 раз в день",
   "trigger": "",
   "requirements": "",
@@ -99525,7 +99525,7 @@
   "actions": "passive",
   "traits": [],
   "gates": [],
-  "prereqNote": "орден кольчуга",
+  "prereqNote": "орден кольчуги",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -99606,7 +99606,7 @@
    "ranger"
   ],
   "gates": [],
-  "prereqNote": "конь звериный спутник",
+  "prereqNote": "звериный спутник — конь",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -100011,7 +100011,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "легенда в аркана, природа, оккультизм или религия",
+  "prereqNote": "легенда в навыке «Аркана», «Природа», «Оккультизм» или «Религия»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -100255,7 +100255,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "святое",
+  "prereqNote": "вы святы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -100274,7 +100274,7 @@
    "champion"
   ],
   "gates": [],
-  "prereqNote": "нечестивое",
+  "prereqNote": "вы нечестивы",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -100541,7 +100541,7 @@
    "fighter"
   ],
   "gates": [],
-  "prereqNote": "агрессивный блок или зверский толчок",
+  "prereqNote": "черта «Агрессивный блок» или «Зверский толчок»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -100767,7 +100767,7 @@
     "id": "overwatch-dedication"
    }
   ],
-  "prereqNote": "мастер в навыке восприятие",
+  "prereqNote": "мастер в навыке «Восприятие»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -101025,7 +101025,7 @@
    "manipulate"
   ],
   "gates": [],
-  "prereqNote": "броня, конструкт или оружие новшество",
+  "prereqNote": "новшество брони, конструкта или оружия",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -101335,7 +101335,7 @@
     "id": "war-mage-dedication"
    }
   ],
-  "prereqNote": "вы можете сотворяете щит заговор",
+  "prereqNote": "вы умеете творить заговор «Щит»",
   "frequency": "",
   "trigger": "",
   "requirements": "вы держите щит",
@@ -101616,7 +101616,7 @@
    "thaumaturge"
   ],
   "gates": [],
-  "prereqNote": "использование уязвимости",
+  "prereqNote": "черта «Использование уязвимости»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -101635,7 +101635,7 @@
    "bard"
   ],
   "gates": [],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -101795,7 +101795,7 @@
     "rank": "master"
    }
   ],
-  "prereqNote": "эрудит муза",
+  "prereqNote": "муза эрудита",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -102055,7 +102055,7 @@
    "archetype"
   ],
   "gates": [],
-  "prereqNote": "базовая зверь канонир колдовство или базовая волшебник колдовство",
+  "prereqNote": "базовое колдовство звероканонира или волшебника",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -102986,7 +102986,7 @@
    "guardian"
   ],
   "gates": [],
-  "prereqNote": "перехват атака",
+  "prereqNote": "перехват атаки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -103205,7 +103205,7 @@
    "fortune"
   ],
   "gates": [],
-  "prereqNote": "загадка муза",
+  "prereqNote": "муза загадки",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -103482,7 +103482,7 @@
    "skill"
   ],
   "gates": [],
-  "prereqNote": "узунджати воспоминание; легенда в навыке припоминание знание навык",
+  "prereqNote": "воспоминание узунджати и легендарный навык со свойством «припомнить знание»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -103614,7 +103614,7 @@
    "wandering"
   ],
   "gates": [],
-  "prereqNote": "дух фамильяр",
+  "prereqNote": "фамильяр-дух",
   "frequency": "",
   "trigger": "атака нацелена на вас",
   "requirements": "ваш фамильяр вплотную вы или в ваш пространство",
@@ -103739,7 +103739,7 @@
    "nagaji"
   ],
   "gates": [],
-  "prereqNote": "нагадзи ядовитый плевок безоружный атака",
+  "prereqNote": "безоружная атака ядовитым плевком нагадзи",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -103889,7 +103889,7 @@
    "swashbuckler"
   ],
   "gates": [],
-  "prereqNote": "обучены в навыке акробатика или атлетика",
+  "prereqNote": "обучены в навыке «Акробатика» или «Атлетика»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -103929,7 +103929,7 @@
    "automaton"
   ],
   "gates": [],
-  "prereqNote": "автоматон-маг",
+  "prereqNote": "наследие «Автоматон-маг»",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -104388,7 +104388,7 @@
    "jotunborn"
   ],
   "gates": [],
-  "prereqNote": "низкий-лёгкий зрение",
+  "prereqNote": "сумеречное зрение",
   "frequency": "",
   "trigger": "",
   "requirements": "",
@@ -105600,14 +105600,14 @@
   "prereqNote": "",
   "range": "касание",
   "area": "",
-  "targets": "",
-  "defense": "",
+  "targets": "1 согласное живое существо или 1 нежить",
+  "defense": "против нежити: спасбросок Стойкости, базовый",
   "duration": "мгновенная",
-  "heightened": "",
+  "heightened": "На каждом круге выше лечение +6, урон нежити +1d6.",
   "frequency": "",
   "trigger": "",
   "requirements": "",
-  "summary": "",
+  "summary": "Одно действие и касание. Согласное живое существо восстанавливает 6 хитов. Если это не вы сами, оно ещё получает +2 статусных к классу брони на 1 раунд. Нежить вместо лечения получает 1d6 урона жизненной силой: базовый спасбросок Стойкости, а при провале ещё −2 статусных к классу брони на 1 раунд. На каждом круге выше лечение растёт на 6, урон нежити — на 1d6. Круг фокуса равен половине уровня, округляя вверх. Тратится очко фокуса, не ячейка.",
   "book": "Ядро игрока 2",
   "page": null
  },
@@ -108745,14 +108745,14 @@
   "prereqNote": "",
   "range": "касание",
   "area": "",
-  "targets": "",
-  "defense": "",
+  "targets": "1 согласная нежить или 1 живое существо",
+  "defense": "против живого: спасбросок Стойкости, базовый",
   "duration": "мгновенная",
-  "heightened": "",
+  "heightened": "На каждом круге выше лечение +6, урон живому +1d6.",
   "frequency": "",
   "trigger": "",
   "requirements": "",
-  "summary": "",
+  "summary": "Одно действие и касание. Согласная нежить восстанавливает 6 хитов. Если цель — вы сами, на 1 раунд вы получаете +2 статусных к броскам урона. Живое существо получает 1d6 урона пустотой: базовый спасбросок Стойкости, а при провале ещё −2 статусных к классу брони на 1 раунд. На каждом круге выше лечение растёт на 6, урон живому — на 1d6. Круг фокуса равен половине уровня, округляя вверх. Тратится очко фокуса, не ячейка.",
   "book": "Ядро игрока 2",
   "page": null
  },
@@ -116715,15 +116715,15 @@
   "gates": [],
   "prereqNote": "",
   "range": "",
-  "area": "",
-  "targets": "",
+  "area": "аура 15 футов",
+  "targets": "союзники в ауре",
   "defense": "",
-  "duration": "мгновенная",
-  "heightened": "Каждые 2 круга +1d4.",
+  "duration": "до начала вашего следующего хода",
+  "heightened": "Каждые два круга урон +1d4.",
   "frequency": "",
   "trigger": "",
-  "requirements": "",
-  "summary": "Урон 1d4.",
+  "requirements": "вы держите щит",
+  "summary": "Нужен щит в руках. Одно действие поднимает щит и ставит призрачные щиты в ауре поборника, 15 футов. Пока щит поднят и до начала вашего следующего хода союзник в ауре получает +1 статусный к классу брони. Каждый раз, когда враг атакует такого союзника, враг получает 1d4 урона духом, даже если промахнулся. Сами вы под эту защиту не попадаете. Каждые два круга урон растёт на 1d4. Тратится очко фокуса, не ячейка.",
   "book": "Ядро игрока 2",
   "page": null
  },
