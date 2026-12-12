@@ -1,12 +1,12 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import type { Character } from "../types";
 import { loadDraft } from "../storage";
 import { applySave, previewSave, serialize } from "../transfer";
 import { APP_BUILD } from "../build-id";
 import { systemTitle } from "../labels";
-import { ART, ART_CAPTION, PORTRAIT_PROVENANCE, artSrc, portraitSrc } from "./art";
+import { ART, ART_CAPTION, artSrc, portraitSrc } from "./art";
 import { go } from "./common";
-import { LegalText } from "./legal";
+const LegalText = lazy(() => import("./legal").then((mod) => ({ default: mod.LegalText })));
 import { tourSeen } from "../tour-key";
 import { Tour } from "./tour";
 
@@ -227,8 +227,14 @@ export function Home({
         <p className="tiny">Память браузера сама не переносится на другой телефон и не уходит на сервер. Чтобы открыть героя на втором устройстве, выгрузите файл и загрузите его там. Сборка {APP_BUILD}.</p>
         <details className="source-foot">
           <summary>Источники и права</summary>
-          <p className="tiny">{PORTRAIT_PROVENANCE} {ART_CAPTION}</p>
-          {about ? <LegalText /> : <button type="button" className="text-btn" onClick={() => setAbout(true)}>Текст лицензий</button>}
+          <p className="tiny">{ART_CAPTION}</p>
+          {about ? (
+            <Suspense fallback={<p className="tiny">Открываем текст лицензий…</p>}>
+              <LegalText />
+            </Suspense>
+          ) : (
+            <button type="button" className="text-btn" onClick={() => setAbout(true)}>Текст лицензий</button>
+          )}
         </details>
         </div>
         </div>
