@@ -4,7 +4,7 @@ import { rulesOf } from "../data/editions";
 import { ANCESTRIES, SKILLS as PF_SKILLS } from "../data/pf2e";
 import { VERSATILE } from "../data/versatile";
 import { sheetDnd } from "../dnd/build";
-import { appendRoll } from "../play/log";
+import { attackName, checkName, damageName, parseDamageFormula, rememberRoll, rollCheck, rollDamage, saveName, type SheetRollResult } from "../play/sheet-roll";
 import { conditionList } from "../create";
 import { armorClass, initiativeOf, saveMod, skillRows, speedOf, xpToNext } from "../rules";
 import {
@@ -21,6 +21,7 @@ import { CropDialog } from "./lightbox";
 import { go, useInfo } from "./common";
 import { sheetDerived } from "./remaster";
 import { TurnHints } from "./beginner";
+import { RollStrip } from "./sheet-roll";
 import { choiceCaption } from "../pf2e/build";
 import { rulesCatalog } from "../data/catalog";
 
@@ -37,26 +38,41 @@ export function CharacterBoard({ character, commit, hints = false }: { character
     open(title, text);
   }
 
-  function roll(label: string, modifier: number) {
-    const die = 1 + Math.floor(Math.random() * 20);
-    const total = die + modifier;
+  function keep(result: SheetRollResult) {
     commit({
       ...character,
-      rolls: appendRoll(character.rolls, {
+      rolls: rememberRoll(character.rolls, {
         id: uid(),
         at: Date.now(),
         system: character.system,
         edition: rulesOf(character).edition,
-        action: label,
-        dice: [die],
-        kept: die,
-        modifier,
-        total,
+        action: result.action,
+        dice: result.dice,
+        kept: result.kept,
+        modifier: result.modifier,
+        total: result.total,
         dc: null,
-        verdict: "",
+        verdict: result.verdict,
       }),
     });
-    tell(label, `Кость к20: ${die}. Модификатор ${fmt(modifier)}. Итог ${total}.`);
+  }
+
+  function roll(label: string, modifier: number, kind: "check" | "attack" = "check") {
+    const action = kind === "attack"
+      ? label === "Атака" || label === "Удар" ? "Атака" : label.startsWith("Атака") ? label : attackName(label)
+      : label;
+    keep(rollCheck({
+      action,
+      modifier,
+      system: character.system,
+      edition: rulesOf(character).edition,
+      kind,
+    }));
+  }
+
+  function rollHarm(label: string, formula: string) {
+    const result = rollDamage({ action: damageName(label), formula });
+    if (result) keep(result);
   }
 
   const ancestry = ANCESTRIES.find((item) => item.id === character.ancestryId);
@@ -81,6 +97,13 @@ export function CharacterBoard({ character, commit, hints = false }: { character
   const perception = derived
     ? { value: derived.perception.value, text: derived.perception.formula, rank: derived.perception.rank }
     : { value: dnd?.initiative.value ?? initiativeOf(character).value, text: dnd?.initiative.formula ?? initiativeOf(character).text, rank: character.perceptionRank || "untrained" };
+  const initiativeValue = derived?.initiative.value ?? perception.value;
+  const initiativeText = derived ? [derived.initiative.formula, ...derived.initiative.aside].filter(Boolean).join("\n") : perception.text;
+  const spellAttack = derived?.spell
+    ? derived.spell.value - 10
+    : dnd && character.spellcasting
+      ? dnd.pb + dnd.abilities[character.spellcasting.ability].mod
+      : null;
   const wornArmor = character.items.find((item) => item.kind === "armor" && item.equipped);
   const shield = character.items.find((item) => item.kind === "shield");
   const dying = character.conditionValues.dying ?? 0;
@@ -109,7 +132,7 @@ export function CharacterBoard({ character, commit, hints = false }: { character
   const attack = melee[0]?.attack ?? ranged[0]?.attack ?? 0;
   return (
     <section className={`character-board${hints ? " has-hint" : ""}`} data-testid="character-board">
-      {hints && <TurnHints pf={pf} attack={attack} onRoll={roll} onGrowth={() => go(`#/c/${character.id}/growth`)} />}
+      {hints && <TurnHints pf={pf} attack={attack} perception={perception.value} onRoll={roll} onGrowth={() => go(`#/c/${character.id}/growth`)} />}
       <header className="board-head">
         <label className="board-portrait" title="Портрет">
           {(character.photo || portraitSrc(character.ancestryId, character.classId)) ? (
@@ -166,6 +189,7 @@ export function CharacterBoard({ character, commit, hints = false }: { character
           ))}
         </div>
       </header>
+      <RollStrip rolls={character.rolls} />
 
       <div className="board-meta">
         <Field label={pf ? "Народ" : "Вид"} value={character.ancestryName} onOpen={() => tell(character.ancestryName, character.ancestryInfo || "Народ листа.")} />
@@ -181,8 +205,10 @@ export function CharacterBoard({ character, commit, hints = false }: { character
           const value = row?.mod ?? mod(score);
           return (
             <div key={ability} className="abil">
-              <span>{ABILITY_SHORT[ability]}</span>
-              <button type="button" className="num" data-testid={`num-${ability}`} onClick={() => tell(ABILITY_NAME[ability], row && "formula" in row ? row.formula : `${ABILITY_NAME[ability]} ${score}, модификатор ${fmt(value)}.`)}>
+              <button type="button" className="quiet-label" onClick={() => tell(ABILITY_NAME[ability], row && "formula" in row ? row.formula : `${ABILITY_NAME[ability]} ${score}, модификатор ${fmt(value)}.`)}>
+                {ABILITY_SHORT[ability]}
+              </button>
+              <button type="button" className="num" data-testid={`num-${ability}`} aria-label={checkName(ABILITY_NAME[ability])} onClick={() => roll(checkName(ABILITY_NAME[ability]), value)}>
                 {fmt(value)}
               </button>
               <small>{score}</small>
@@ -214,8 +240,8 @@ export function CharacterBoard({ character, commit, hints = false }: { character
             const value = save?.value ?? saveMod(character, key, ability);
             return (
               <div key={key} className="save-row">
-                <span>{name}</span>
-                <button type="button" className="num" data-testid={`num-${key}`} onClick={() => tell(name, save ? [save.formula, ...save.aside].join("\n") : "Испытание.")}>{fmt(value)}</button>
+                <button type="button" className="quiet-label" onClick={() => tell(name, save ? [save.formula, ...save.aside].join("\n") : "Испытание.")}>{name}</button>
+                <button type="button" className="num" data-testid={`num-${key}`} aria-label={saveName(name)} onClick={() => roll(saveName(name), value)}>{fmt(value)}</button>
                 <Pips rank={save?.rank ?? character.saves[key] ?? "untrained"} letters />
               </div>
             );
@@ -226,7 +252,7 @@ export function CharacterBoard({ character, commit, hints = false }: { character
               const save = dnd?.saves[ability];
               const value = save?.value ?? saveMod(character, ability, ability);
               return (
-                <button key={ability} type="button" className="num" data-testid={`num-save-${ability}`} onClick={() => tell(`Спасбросок ${ABILITY_NAME[ability]}`, save?.formula ?? "Спасбросок.")}>
+                <button key={ability} type="button" className="num" data-testid={`num-save-${ability}`} title={save?.formula ?? "Спасбросок."} aria-label={saveName(ABILITY_NAME[ability])} onClick={() => roll(saveName(ABILITY_NAME[ability]), value)}>
                   {ABILITY_SHORT[ability]} {fmt(value)}{save?.proficient ? " ●" : ""}
                 </button>
               );
@@ -270,13 +296,20 @@ export function CharacterBoard({ character, commit, hints = false }: { character
           )}
         </div>
         <div className="sense-row">
-          <button type="button" className="num" data-testid="num-perception" onClick={() => tell(pf ? "Восприятие" : "Инициатива", perception.text)}>{fmt(perception.value)}</button>
-          <span>{pf ? "Восприятие" : "Инициатива"}</span>
+          <button type="button" className="num" data-testid="num-perception" aria-label={pf ? "Восприятие" : "Инициатива"} onClick={() => roll(pf ? "Восприятие" : "Инициатива", perception.value)}>{fmt(perception.value)}</button>
+          <button type="button" className="quiet-label" onClick={() => tell(pf ? "Восприятие" : "Инициатива", perception.text)}>{pf ? "Восприятие" : "Инициатива"}</button>
           {pf && <Pips rank={perception.rank} letters />}
           <small>{character.senses || (pf ? "чувства не записаны" : "пассивная внимательность рядом")}</small>
           <button type="button" className="num" data-testid="num-speed" onClick={() => tell("Скорость", speed.text)}>{speed.value}</button>
           <span>футов</span>
         </div>
+        {pf && (
+          <div className="save-row">
+            <button type="button" className="quiet-label" onClick={() => tell("Инициатива", initiativeText)}>Инициатива</button>
+            <button type="button" className="num" data-testid="num-initiative" aria-label="Инициатива" onClick={() => roll("Инициатива", initiativeValue)}>{fmt(initiativeValue)}</button>
+            <span />
+          </div>
+        )}
         <label className="line-field">
           <span>Сопротивления</span>
           <input value={character.resistances ?? ""} placeholder="нет в полях" onChange={(event) => setNumber({ resistances: event.target.value })} />
@@ -294,9 +327,9 @@ export function CharacterBoard({ character, commit, hints = false }: { character
         <div className="skill-grid">
           {skills.map((skill) => (
             <div key={skill.id} className="skill-line" data-testid={`skill-${skill.id}`}>
-              <button type="button" className="skill-roll" onClick={() => roll(skill.name, skill.value)}>{skill.name}</button>
-              <small>{ABILITY_SHORT[skill.ability]}</small>
-              <button type="button" className="num" data-testid={`num-skill-${skill.id}`} onClick={() => tell(skill.name, skill.formula)}>{fmt(skill.value)}</button>
+              <button type="button" className="skill-roll" aria-label={`Проверка: ${skill.name}`} onClick={() => roll(`Проверка: ${skill.name}`, skill.value)}>{skill.name}</button>
+              <button type="button" className="skill-ability" aria-label={`Как считается: ${skill.name}`} onClick={() => tell(skill.name, skill.formula)}>{ABILITY_SHORT[skill.ability]}</button>
+              <button type="button" className="num" data-testid={`num-skill-${skill.id}`} aria-label={`Проверка: ${skill.name}`} onClick={() => roll(`Проверка: ${skill.name}`, skill.value)}>{fmt(skill.value)}</button>
               <Pips rank={skill.rank} letters={pf} />
             </div>
           ))}
@@ -308,13 +341,20 @@ export function CharacterBoard({ character, commit, hints = false }: { character
       </div>
 
       <div className="board-strikes">
-        <StrikeList title="Ближние удары" rows={melee} onTell={tell} />
-        <StrikeList title="Дальние удары" rows={ranged} onTell={tell} />
+        <StrikeList title="Ближние удары" rows={melee} onTell={tell} onAttack={(name, modifier) => roll(name, modifier, "attack")} onDamage={rollHarm} />
+        <StrikeList title="Дальние удары" rows={ranged} onTell={tell} onAttack={(name, modifier) => roll(name, modifier, "attack")} onDamage={rollHarm} />
         {derived?.classDc && (
           <div className="save-row">
             <span>Классовая СЛ</span>
             <button type="button" className="num" data-testid="num-class-dc" onClick={() => tell("Классовая СЛ", derived.classDc?.formula ?? "")}>{derived.classDc.value}</button>
             <Pips rank={derived.classDc.rank} letters />
+          </div>
+        )}
+        {spellAttack != null && (
+          <div className="save-row">
+            <span>Атака заклинанием</span>
+            <button type="button" className="num" data-testid="num-spell-attack" aria-label="Атака заклинанием" onClick={() => roll("Атака заклинанием", spellAttack, "attack")}>{fmt(spellAttack)}</button>
+            {derived?.spell ? <Pips rank={derived.spell.rank} letters /> : <span />}
           </div>
         )}
         {dnd && character.spellcasting && (
@@ -337,6 +377,7 @@ export function CharacterBoard({ character, commit, hints = false }: { character
           {pf
             ? "Необучен — только модификатор. Обучен — уровень +2. Эксперт +4. Мастер +6. Легенда +8."
             : `Бонус мастерства ${dnd?.pb ?? ""}. Кружок — владение, два кружка — экспертиза.`}
+          {" "}Число бросает кость. Название показывает, из чего оно сложилось.
         </p>
         <p className="actions-legend" aria-label="Цена действий">
           <span>◆ 1</span>
@@ -414,24 +455,45 @@ function Pips({ rank, letters }: { rank: string; letters: boolean }) {
   );
 }
 
-function StrikeList({ title, rows, onTell }: { title: string; rows: StrikeRow[]; onTell: (title: string, text: string) => void }) {
+function StrikeList({
+  title,
+  rows,
+  onTell,
+  onAttack,
+  onDamage,
+}: {
+  title: string;
+  rows: StrikeRow[];
+  onTell: (title: string, text: string) => void;
+  onAttack: (name: string, modifier: number) => void;
+  onDamage: (name: string, formula: string) => void;
+}) {
   return (
     <div className="strike-block">
       <b>{title}</b>
       {rows.length === 0 && <p className="tiny">Нет оружия в сумке.</p>}
-      {rows.map((row) => (
-        <button key={row.name} type="button" className="strike" onClick={() => onTell(row.name, `${row.formula}\nУрон ${row.damage}${row.traits ? `\nСвойства: ${row.traits}` : ""}`)}>
-          <span>{row.name}</span>
-          <b>{fmt(row.attack)}</b>
-          <small>{row.damage.replace(/(\d)d(?=\d)/g, "$1к")}</small>
-          <small>{row.traits}</small>
-        </button>
-      ))}
+      {rows.map((row) => {
+        const harm = row.damage.replace(/(\d)d(?=\d)/g, "$1к");
+        const canHarm = parseDamageFormula(row.damage) != null;
+        return (
+          <div key={row.uid || row.name} className="strike" data-testid={`strike-${row.uid || row.name}`}>
+            <button type="button" className="strike-name" onClick={() => onTell(row.name, `${row.formula}\nУрон ${harm}${row.traits ? `\nСвойства: ${row.traits}` : ""}`)}>{row.name}</button>
+            <button type="button" className="num" data-testid={`roll-attack-${row.uid || row.name}`} aria-label={attackName(row.name)} onClick={() => onAttack(row.name, row.attack)}>{fmt(row.attack)}</button>
+            {canHarm ? (
+              <button type="button" className="strike-damage" data-testid={`roll-damage-${row.uid || row.name}`} aria-label={damageName(row.name)} onClick={() => onDamage(row.name, row.damage)}>{harm}</button>
+            ) : (
+              <small className="strike-damage">{harm}</small>
+            )}
+            <small className="strike-traits">{row.traits}</small>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 interface StrikeRow {
+  uid: string;
   name: string;
   attack: number;
   damage: string;
@@ -443,6 +505,7 @@ interface StrikeRow {
 function strikeLines(character: Character, derived: ReturnType<typeof sheetDerived>, dnd: ReturnType<typeof sheetDnd>): StrikeRow[] {
   if (derived) {
     return derived.attacks.map((row) => ({
+      uid: row.uid,
       name: row.name,
       attack: row.attack.value,
       damage: row.damage,
@@ -453,6 +516,7 @@ function strikeLines(character: Character, derived: ReturnType<typeof sheetDeriv
   }
   if (dnd) {
     return dnd.attacks.map((row) => ({
+      uid: row.uid,
       name: row.name,
       attack: row.attack.value,
       damage: row.damage,
@@ -462,6 +526,7 @@ function strikeLines(character: Character, derived: ReturnType<typeof sheetDeriv
     }));
   }
   return character.items.filter((item) => item.kind === "weapon").map((item) => ({
+    uid: item.uid,
     name: item.name,
     attack: 0,
     damage: item.weapon?.damage ?? "",

@@ -139,12 +139,14 @@ export function useHints(): [boolean, () => void] {
 export function TurnHints({
   pf,
   attack,
+  perception = attack,
   onRoll,
   onGrowth,
 }: {
   pf: boolean;
   attack: number;
-  onRoll: (label: string, modifier: number) => void;
+  perception?: number;
+  onRoll: (label: string, modifier: number, kind?: "check" | "attack") => void;
   onGrowth: () => void;
 }) {
   const [open, setOpen] = useState(turnPanelStartsOpen);
@@ -165,10 +167,10 @@ export function TurnHints({
             <p>Есть действие, бонусное действие и перемещение <Term id="turn" />. Атака обычно занимает действие.</p>
           )}
           <div className="wrap">
-            <button type="button" className="pill" data-testid="hint-strike" onClick={() => onRoll(pf ? "Удар" : "Атака", attack)}>
+            <button type="button" className="pill" data-testid="hint-strike" onClick={() => onRoll(pf ? "Удар" : "Атака", attack, "attack")}>
               {pf ? "Удар" : "Атака"}, к20
             </button>
-            <button type="button" className="pill" onClick={() => onRoll(pf ? "Восприятие" : "Инициатива", attack)}>
+            <button type="button" className="pill" onClick={() => onRoll(pf ? "Восприятие" : "Инициатива", perception)}>
               {pf ? "Заметить" : "Кто ходит первым"}
             </button>
           </div>

@@ -522,6 +522,7 @@ body:has(.board-app),
   grid-auto-rows: auto;
   grid-template-areas:
     "head"
+    "roll"
     "meta"
     "abil"
     "defense"
@@ -531,6 +532,7 @@ body:has(.board-app),
     "hint";
 }
 .board-head { grid-area: head; }
+.character-board .sheet-roll { grid-area: roll; }
 .board-meta { grid-area: meta; }
 .board-abil { grid-area: abil; }
 .board-defense { grid-area: defense; }
@@ -758,19 +760,69 @@ body:has(.board-app),
   min-height: 44px;
   min-width: 0;
 }
-.skill-roll {
+.skill-roll, .skill-ability, .quiet-label, .strike-name, .strike-damage {
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: inherit;
   text-align: left;
   padding: 0;
+}
+.skill-roll, .strike-name {
   min-height: 44px;
   min-width: 0;
   overflow-wrap: anywhere;
   white-space: normal;
   font-size: 1rem;
 }
+.skill-ability, .quiet-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-height: 40px;
+  padding: 0;
+}
 .skill-line small { color: var(--muted); font-size: 0.85rem; }
+.sheet-roll {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--well);
+}
+.sheet-roll-now {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.sheet-roll-now b {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+.sheet-roll-note { font-weight: 650; }
+.sheet-roll-now.high .sheet-roll-note { color: var(--gold); }
+.sheet-roll-now.low .sheet-roll-note { color: var(--danger); }
+.sheet-roll-log {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.sheet-roll-log li {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.stat-roll {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-weight: 750;
+  font-size: 1.05rem;
+  min-height: 40px;
+  padding: 0;
+}
 .pips { display: inline-flex; gap: 1px; }
 .pips i {
   font-style: normal;
@@ -807,17 +859,20 @@ body:has(.board-app),
   gap: 0 6px;
   width: 100%;
   min-height: 44px;
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
+  padding: 4px 0;
   color: inherit;
-  text-align: left;
 }
-.strike span { grid-area: name; overflow-wrap: anywhere; }
-.strike b { grid-area: attack; }
-.strike small { color: var(--muted); font-size: 0.85rem; white-space: normal; }
-.strike small:first-of-type { grid-area: damage; }
-.strike small:last-child { grid-area: traits; }
+.strike-name { grid-area: name; }
+.strike .num { grid-area: attack; }
+.strike-damage {
+  grid-area: damage;
+  color: var(--muted);
+  font-size: 0.85rem;
+  min-height: 32px;
+  white-space: normal;
+}
+button.strike-damage { color: var(--gold); font-weight: 650; }
+.strike-traits { grid-area: traits; color: var(--muted); font-size: 0.85rem; white-space: normal; }
 .tiny-ranks { margin: 0; color: var(--muted); font-size: 0.85rem; white-space: normal; line-height: 1.45; }
 .board-foot {
   display: flex;
@@ -947,6 +1002,7 @@ body:has(.board-app),
     align-items: start;
     grid-template-areas:
       "head head"
+      "roll roll"
       "meta meta"
       "abil skills"
       "defense skills"
