@@ -38,7 +38,9 @@ import {
 import { CharacterBoard, FeatsPage } from "./board";
 import { go, Info } from "./common";
 import { ReminderPane } from "./quickbar";
-import { DicePanel, queueRoll } from "./dice";
+import { DicePanel } from "./dice";
+import { attackName, checkName, damageName, parseDamageFormula, rememberRoll, rollCheck, rollDamage, saveName, type SheetRollResult } from "../play/sheet-roll";
+import { RollStrip } from "./sheet-roll";
 import { AdvancePanel, CombatTracker, Etch, sheetDerived } from "./remaster";
 import { DndAdvance, DndCombatPanel } from "./dnd";
 import { KNOWN_SUBCLASSES, sheetDnd, subclassIdOf } from "../dnd/build";
@@ -101,6 +103,7 @@ export function Sheet({
       {panel && (
         <main className="screen stack">
           <SheetTabs id={character.id} panel={panel} />
+          {["abilities", "skills", "inventory", "spells"].includes(panel) && <RollStrip rolls={character.rolls} />}
           {panel === "abilities" && <Abilities character={character} commit={commit} />}
           {panel === "skills" && <Skills character={character} commit={commit} />}
           {panel === "hp" && <Health character={character} commit={commit} />}
@@ -159,25 +162,43 @@ function SheetTabs({ id, panel }: { id: string; panel: string | null }) {
   );
 }
 
-function Stat({ label, value, info }: { label: string; value: string; info: string }) {
+function Stat({ label, value, info, onRoll }: { label: string; value: string; info: string; onRoll?: () => void }) {
   return (
     <div className="stat">
-      <b>{value}</b>
+      {onRoll ? <button type="button" className="stat-roll" aria-label={label} onClick={onRoll}>{value}</button> : <b>{value}</b>}
       <span>{label}</span>
       <Info title={label} text={info} />
     </div>
   );
 }
 
-function rollTo(character: Character, label: string, modifier: number, die = 20) {
-  queueRoll({ label, mod: modifier, die, system: character.system });
-  const live = document.querySelector("[data-dice-live]");
-  if (live) {
-    window.dispatchEvent(new Event("rpg-roll"));
-    live.scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-  go(`#/c/${character.id}/dice`);
+function withRoll(character: Character, result: SheetRollResult): Character {
+  return {
+    ...character,
+    rolls: rememberRoll(character.rolls, {
+      id: uid(),
+      at: Date.now(),
+      system: character.system,
+      edition: rulesOf(character).edition,
+      action: result.action,
+      dice: result.dice,
+      kept: result.kept,
+      modifier: result.modifier,
+      total: result.total,
+      dc: null,
+      verdict: result.verdict,
+    }),
+  };
+}
+
+function rollStat(character: Character, commit: (next: Character) => void, action: string, modifier: number, kind: "check" | "attack" = "check") {
+  commit(withRoll(character, rollCheck({
+    action,
+    modifier,
+    system: character.system,
+    edition: rulesOf(character).edition,
+    kind,
+  })));
 }
 
 function Abilities({ character, commit }: { character: Character; commit: (next: Character) => void }) {
@@ -185,7 +206,7 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
   if (derived) {
     return (
       <>
-        <p className="tiny">Числа собраны из повышений. Нажмите модификатор, чтобы увидеть формулу и бросить.</p>
+        <p className="tiny">Числа собраны из повышений. Модификатор бросает кость, справка остаётся у значка.</p>
         {ABILITIES.map((ability) => {
           const row = derived.abilities[ability];
           return (
@@ -194,7 +215,7 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
                 <b>{ABILITY_NAME[ability]}</b>
                 <div className="tiny">{row.score}{row.partial ? " · частичное повышение" : ""}</div>
               </div>
-              <button type="button" className="mod" onClick={() => rollTo(character, ABILITY_NAME[ability], row.mod)}>{fmt(row.mod)}</button>
+              <button type="button" className="mod" aria-label={checkName(ABILITY_NAME[ability])} onClick={() => rollStat(character, commit, checkName(ABILITY_NAME[ability]), row.mod)}>{fmt(row.mod)}</button>
               <Info title={ABILITY_NAME[ability]} text={row.formula} />
             </div>
           );
@@ -209,19 +230,19 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
                 <b>{name}</b>
                 <span className="tiny">{save.rank}</span>
               </div>
-              <button type="button" className="mod" onClick={() => rollTo(character, name, save.value)}>{fmt(save.value)}</button>
+              <button type="button" className="mod" aria-label={saveName(name)} onClick={() => rollStat(character, commit, saveName(name), save.value)}>{fmt(save.value)}</button>
               <Info title={name} text={[save.formula, ...save.aside].join("\n")} />
             </div>
           );
         })}
         <div className="skill">
           <div><b>Восприятие</b></div>
-          <button type="button" className="mod" onClick={() => rollTo(character, "Восприятие", derived.perception.value)}>{fmt(derived.perception.value)}</button>
+          <button type="button" className="mod" aria-label="Восприятие" onClick={() => rollStat(character, commit, "Восприятие", derived.perception.value)}>{fmt(derived.perception.value)}</button>
           <Info title="Восприятие" text={derived.perception.formula} />
         </div>
         <div className="skill">
           <div><b>Инициатива</b></div>
-          <button type="button" className="mod" onClick={() => rollTo(character, "Инициатива", derived.initiative.value)}>{fmt(derived.initiative.value)}</button>
+          <button type="button" className="mod" aria-label="Инициатива" onClick={() => rollStat(character, commit, "Инициатива", derived.initiative.value)}>{fmt(derived.initiative.value)}</button>
           <Info title="Инициатива" text={[derived.initiative.formula, ...derived.initiative.aside].join("\n")} />
         </div>
         {derived.classDc && <p className="tiny">{derived.classDc.formula}</p>}
@@ -256,7 +277,7 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
             <b>{character.abilities[ability]}</b>
             <button type="button" aria-label="Больше" onClick={() => setAbility(ability, character.abilities[ability] + 1)}>+</button>
           </div>
-          <button type="button" className="mod" onClick={() => rollTo(character, ABILITY_NAME[ability], mod(character.abilities[ability]))}>
+          <button type="button" className="mod" aria-label={checkName(ABILITY_NAME[ability])} onClick={() => rollStat(character, commit, checkName(ABILITY_NAME[ability]), mod(character.abilities[ability]))}>
             {fmt(mod(character.abilities[ability]))}
           </button>
           <Info title={ABILITY_NAME[ability]} text={sheetDnd(character)?.abilities[ability].formula ?? ABILITY_INFO[ability]} />
@@ -271,7 +292,7 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
               <b>{save.name}</b>
               <span className="tiny">{rankLabel(character.system, character.saves[save.key] ?? "untrained")}</span>
             </div>
-            <button type="button" className="mod" onClick={() => rollTo(character, save.name, value)}>{fmt(value)}</button>
+            <button type="button" className="mod" aria-label={saveName(save.name)} onClick={() => rollStat(character, commit, saveName(save.name), value)}>{fmt(value)}</button>
             <Info title={save.name} text={character.system === "dnd5e" ? (sheetDnd(character)?.saves[save.ability].formula ?? save.info) : save.info} />
           </div>
         );
@@ -282,7 +303,7 @@ function Abilities({ character, commit }: { character: Character; commit: (next:
             <b>Восприятие</b>
             <span className="tiny">{RANK_NAME[character.perceptionRank] ?? character.perceptionRank}. Инициатива равна восприятию.</span>
           </div>
-          <button type="button" className="mod" onClick={() => rollTo(character, "Восприятие", initiativeOf(character).value)}>{fmt(initiativeOf(character).value)}</button>
+          <button type="button" className="mod" aria-label="Восприятие" onClick={() => rollStat(character, commit, "Восприятие", initiativeOf(character).value)}>{fmt(initiativeOf(character).value)}</button>
           <Info title="Восприятие" text={initiativeOf(character).text} />
         </div>
       )}
@@ -297,7 +318,7 @@ function Skills({ character, commit }: { character: Character; commit: (next: Ch
     const names = new Map(skillRows(character).map(row => [row.id, row.name]));
     return (
       <>
-        <p className="tiny">Ранг берётся из истории развития. Модификатор открывает формулу и бросок.</p>
+        <p className="tiny">Ранг берётся из истории развития. Модификатор бросает кость, справка остаётся у значка.</p>
         {rows.map(([id, skill]) => {
           const name = names.get(id) ?? skill.formula.split(" = ")[0].replace(/\s[+−-]?\d+$/, "");
           return <div key={id} className="skill" data-testid={`sheet-skill-${id}`}>
@@ -305,7 +326,7 @@ function Skills({ character, commit }: { character: Character; commit: (next: Ch
               <b>{name}</b>
               <span className="tiny">{ABILITY_SHORT[skill.ability]} · {rankLabel(character.system, skill.rank)}</span>
             </div>
-            <button type="button" className="mod" onClick={() => rollTo(character, name, skill.value)}>{fmt(skill.value)}</button>
+            <button type="button" className="mod" aria-label={`Проверка: ${name}`} onClick={() => rollStat(character, commit, `Проверка: ${name}`, skill.value)}>{fmt(skill.value)}</button>
             <Info title={name} text={[skill.formula, ...skill.aside].join("\n")} />
           </div>;
         })}
@@ -327,7 +348,7 @@ function Skills({ character, commit }: { character: Character; commit: (next: Ch
             <b>{skill.name}</b>
             <span className="tiny">{ABILITY_SHORT[skill.ability]} · {rankLabel(character.system, skill.rank)}</span>
           </button>
-          <button type="button" className="mod" data-testid={`roll-${skill.id}`} onClick={() => rollTo(character, skill.name, skill.mod)}>{fmt(skill.mod)}</button>
+          <button type="button" className="mod" data-testid={`roll-${skill.id}`} aria-label={`Проверка: ${skill.name}`} onClick={() => rollStat(character, commit, `Проверка: ${skill.name}`, skill.mod)}>{fmt(skill.mod)}</button>
           <Info title={skill.name} text={sheetDnd(character)?.skills[skill.id]?.formula ?? skill.info} />
         </div>
       ))}
@@ -719,11 +740,19 @@ function Inventory({ character, commit }: { character: Character; commit: (next:
                 {item.equipped ? "Надето" : "Надеть"}
               </button>
             )}
-            {attack && <p className="tiny">Атака {fmt(attack.attack)}, урон {attack.damage}. {attack.text}</p>}
             {attack && (
-              <button type="button" className="btn" onClick={() => rollTo(character, item.name, attack.attack)}>
-                Бросить атаку
-              </button>
+              <p className="tiny">
+                <button type="button" className="text-btn" aria-label={attackName(item.name)} onClick={() => rollStat(character, commit, attackName(item.name), attack.attack, "attack")}>Атака {fmt(attack.attack)}</button>
+                {parseDamageFormula(attack.damage) ? (
+                  <button type="button" className="text-btn" aria-label={damageName(item.name)} onClick={() => {
+                    const rolled = rollDamage({ action: damageName(item.name), formula: attack.damage });
+                    if (rolled) commit(withRoll(character, rolled));
+                  }}>урон {attack.damage.replace(/(\d)d(?=\d)/g, "$1к")}</button>
+                ) : (
+                  <>урон {attack.damage}</>
+                )}
+                . {attack.text}
+              </p>
             )}
             <button type="button" className="text-btn" onClick={() => commit({ ...character, items: character.items.filter((row) => row.uid !== item.uid) })}>
               Убрать
@@ -943,7 +972,7 @@ function Spells({ character, commit }: { character: Character; commit: (next: Ch
     <>
       {numbers && (
         <div className="quick">
-          <Stat label="Атака" value={fmt(numbers.attack)} info={numbers.text} />
+          <Stat label="Атака" value={fmt(numbers.attack)} info={numbers.text} onRoll={() => rollStat(character, commit, "Атака заклинанием", numbers.attack, "attack")} />
           <Stat label="СЛ" value={String(numbers.dc)} info={`Сложность заклинаний: ${numbers.text}.`} />
           {dc != null && <Stat label="СЛ класса" value={String(dc)} info="10 + ключевая характеристика + владение классом. Ею закрывают умения вроде деморализации воина, если стол так ведёт." />}
         </div>

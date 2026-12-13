@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { naturalVerdict } from "../play/sheet-roll";
 
 export interface RollPreset {
   label: string;
@@ -108,8 +109,11 @@ export function DicePanel() {
       const natural = values.length === 1 || mode === "adv" || mode === "dis" ? (mode === "adv" ? Math.max(...values) : mode === "dis" ? Math.min(...values) : values[0]) : null;
       const dcNum = Number(dc);
       const verdict = dc !== "" && !Number.isNaN(dcNum) ? degree(pf ? "pf2e" : "dnd5e", total, dcNum, natural, useSides) : "";
+      const bone = !verdict && useSides === 20 && natural != null
+        ? naturalVerdict(pf ? "pf2e" : "dnd5e", undefined, /атак/i.test(label) ? "attack" : "check", natural)
+        : "";
       const shown = values.join(" + ");
-      const text = `${label ? label + ": " : ""}${shown}${mod ? ` ${mod >= 0 ? "+" : "−"} ${Math.abs(mod)}` : ""} = ${total}${mode === "adv" ? " (преимущество)" : mode === "dis" ? " (помеха)" : ""}${verdict ? ` · ${verdict}` : ""}`;
+      const text = `${label ? label + ": " : ""}${shown}${mod ? ` ${mod >= 0 ? "+" : "−"} ${Math.abs(mod)}` : ""} = ${total}${mode === "adv" ? " (преимущество)" : mode === "dis" ? " (помеха)" : ""}${verdict ? ` · ${verdict}` : bone ? ` · ${bone}` : ""}`;
       setBanner(text);
       setHistory((prev) => [text, ...prev].slice(0, 8));
       if (navigator.vibrate) navigator.vibrate(18);
