@@ -1,11 +1,13 @@
 import { lazy, Suspense, useRef, useState } from "react";
 import type { Character } from "../types";
 import { loadDraft } from "../storage";
+import { EDITION_NAME, type RulesEdition } from "../data/editions";
 import { applySave, previewSave, serialize } from "../transfer";
 import { APP_BUILD } from "../build-id";
 import { systemTitle } from "../labels";
 import { ART, ART_CAPTION, artSrc, portraitSrc } from "./art";
 import { go } from "./common";
+import { downloadTextFile, HeroCarry } from "./share";
 const LegalText = lazy(() => import("./legal").then((mod) => ({ default: mod.LegalText })));
 import { tourSeen } from "../tour-key";
 import { Tour } from "./tour";
@@ -25,7 +27,7 @@ export function Home({
   const [message, setMessage] = useState("");
   const [about, setAbout] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ text: string; rows: { id: string; name: string; system: string; level: number }[] } | null>(null);
+  const [preview, setPreview] = useState<{ text: string; rows: { id: string; name: string; system: string; level: number; edition: RulesEdition }[] } | null>(null);
   const [tour, setTour] = useState(() => !tourSeen());
   const [loadingSample, setLoadingSample] = useState(false);
   const draft = loadDraft();
@@ -39,17 +41,16 @@ export function Home({
   }
 
   function exportAll() {
-    const blob = new Blob([serialize(characters)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "rpg-hero.json";
-    link.click();
-    URL.revokeObjectURL(url);
-    setMessage("Файл сохранён. На телефоне он обычно попадает в «Загрузки». Данные браузера сами на другой телефон не переезжают — нужен этот файл.");
+    downloadTextFile("rpg-hero.json", serialize(characters));
+    setMessage("Файл со всеми героями сохранён. На телефоне он обычно попадает в загрузки.");
   }
 
   async function onFile(file: File) {
+    if (file.size > 8 * 1024 * 1024) {
+      setPreview(null);
+      setMessage("Файл слишком большой. Текущие герои не изменены.");
+      return;
+    }
     const text = await file.text();
     const result = previewSave(text);
     if ("error" in result) {
@@ -173,6 +174,7 @@ export function Home({
               <div className="tiny">
                 {systemTitle(hero.system)} · {hero.ancestryName} · {hero.className} · {hero.level} ур.
               </div>
+              <HeroCarry character={hero} />
               {pendingDelete === hero.id ? (
                 <div className="row">
                   <button type="button" className="btn danger" onClick={() => { onDelete(hero.id); setPendingDelete(null); }}>
@@ -211,20 +213,27 @@ export function Home({
           }}
         />
         {preview && (
-          <div className="card stack">
+          <div className="card stack" data-testid="import-preview">
             <b>Что в файле</b>
-            {preview.rows.map((row) => (
-              <p key={row.id}>{row.name} · {systemTitle(row.system)} · {row.level} ур.</p>
+            {preview.rows.map((row, index) => (
+              <p key={`${row.id}-${index}`}>{row.name} · {systemTitle(row.system)} · {EDITION_NAME[row.edition]} · {row.level} ур.</p>
             ))}
+            {preview.rows.some((row) => characters.some((hero) => hero.id === row.id)) && (
+              <p className="tiny">Совпадающий герой уже в списке. Копия не затрёт его. Замена случится только если нажмёте её сами.</p>
+            )}
             <div className="row">
-              <button type="button" className="btn" onClick={() => finishImport("copy")}>Добавить копию</button>
-              <button type="button" className="btn primary" onClick={() => finishImport("update")}>Обновить совпадающих</button>
+              <button type="button" className="btn primary" data-testid="import-copy" onClick={() => finishImport("copy")}>
+                {preview.rows.some((row) => characters.some((hero) => hero.id === row.id)) ? "Добавить копией" : "Добавить к своим"}
+              </button>
+              {preview.rows.some((row) => characters.some((hero) => hero.id === row.id)) && (
+                <button type="button" className="btn" data-testid="import-replace" onClick={() => finishImport("update")}>Заменить совпадающего</button>
+              )}
             </div>
             <button type="button" className="text-btn" onClick={() => setPreview(null)}>Отмена</button>
           </div>
         )}
         {message && <p className="warn">{message}</p>}
-        <p className="tiny">Память браузера сама не переносится на другой телефон и не уходит на сервер. Чтобы открыть героя на втором устройстве, выгрузите файл и загрузите его там. Сборка {APP_BUILD}.</p>
+        <p className="tiny">Под именем героя есть файл и ссылка. Ссылка удобна, чтобы открыть лист на другом телефоне или отправить его другу. Свой портрет надёжнее везти файлом. Память браузера сама никуда не уходит. Сборка {APP_BUILD}.</p>
         <details className="source-foot">
           <summary>Источники и права</summary>
           <p className="tiny">{ART_CAPTION}</p>

@@ -3,6 +3,7 @@ import type { Character } from "./types";
 import { loadCharacters, saveCharacters } from "./storage";
 import { go, InfoProvider, useHash } from "./ui/common";
 import { Home } from "./ui/home";
+import { SharePage } from "./ui/share";
 import { MusicControl, SettingsPage } from "./ui/music";
 import { SkinButton, ThemeToggle } from "./ui/theme";
 import { LoadFailBoundary, Loading } from "./ui/loading";
@@ -20,8 +21,17 @@ const QuickStart = lazy(() => import("./ui/beginner").then((m) => ({ default: m.
 const SkillPicksPage = lazy(() => import("./ui/skill-guide").then((m) => ({ default: m.SkillPicksPage })));
 const Training = lazy(() => import("./ui/tactical-training").then((m) => ({ default: m.Training })));
 
-function routeOf(hash: string): { page: "home" | "new" | "quick" | "glossary" | "picks" | "settings" | "sheet" | "library" | "lore" | "bestiary" | "table" | "training"; id?: string; panel?: string | null } {
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function routeOf(hash: string): { page: "home" | "new" | "quick" | "glossary" | "picks" | "settings" | "sheet" | "library" | "lore" | "bestiary" | "table" | "training" | "share"; id?: string; panel?: string | null } {
   const parts = hash.replace(/^#/, "").split("/").filter(Boolean);
+  if (parts[0] === "h") return { page: "share", id: parts.length > 1 ? safeDecode(parts.slice(1).join("/")) : "" };
   if (parts[0] === "training") return { page: "training", id: parts[1] ? decodeURIComponent(parts[1]) : undefined };
   if (parts[0] === "library") return { page: "library" };
   if (parts[0] === "lore") return { page: "lore" };
@@ -91,6 +101,9 @@ export function App() {
       <div className={route.page === "new" ? "has-quickbar creating" : "has-quickbar"}>
       <LoadFailBoundary resetKey={hash}>
       <Suspense fallback={<Loading />}>
+      {route.page === "share" && (
+        <SharePage token={route.id ?? ""} characters={characters} onCommit={write} />
+      )}
       {route.page === "home" && (
         <Home
           characters={characters}
@@ -144,7 +157,7 @@ export function App() {
       </Suspense>
       </LoadFailBoundary>
       </div>
-      {route.page !== "new" && (route.page !== "home" || idle) && <LoadFailBoundary resetKey={hash} quiet><Suspense fallback={null}><QuickBar
+      {route.page !== "new" && route.page !== "share" && (route.page !== "home" || idle) && <LoadFailBoundary resetKey={hash} quiet><Suspense fallback={null}><QuickBar
         character={active ?? null}
         roster={characters}
         allowSwitch={route.page !== "sheet"}
