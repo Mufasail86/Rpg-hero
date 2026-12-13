@@ -18,13 +18,13 @@ This work includes material from the System Reference Document 5.2 (“SRD 5.2�
 
 ## Следопыт
 
-В приложении народы, классы, навыки, черты и предметы, которые входят в открытое ядро игрока ремастера. Имена сеттинга и имена божеств не используются: у жреца вместо них общие портфели (свет, война, природа, знание, тайна).
+В приложении открытые правила ремастера из публикаций Paizo по лицензии ORC и, отдельно, три книги до ремастера по Open Game License 1.0a. Эти две лицензии не смешиваются. Имена сеттинга и имена божеств не входят в формулы листа. Полный перечень публикаций, которые реально лежат в данных, и строки их прав — в приложении и в `src/data/paizo-sources.json`. Полный текст OGL 1.0a тоже в приложении.
 
-Текст ниже — обязательная пометка лицензии. Её формулировка задана лицензией и остаётся на английском.
+Текст ниже — обязательная пометка лицензии ORC. Её формулировка задана лицензией и остаётся на английском.
 
-This product is licensed under the Open RPG Creative (ORC) License, located at the Library of Congress under number TX 9-307-067, and available online at <https://paizo.com/orclicense> and <https://azoralaw.com/orclicense>. This product is based on the following product: Pathfinder Player Core, © 2023, Paizo Inc. Authors: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter.
+This product is licensed under the Open RPG Creative (ORC) License, located at the Library of Congress under number TX 9-307-067, and available online at <https://paizo.com/orclicense> and <https://azoralaw.com/orclicense>. All warranties are disclaimed as set forth therein. This product includes Licensed Material from the Paizo Inc. works named in the application. Reserved Material is not included.
 
-Pathfinder, Paizo, and the Paizo golem logo are trademarks of Paizo Inc. Reserved Material is not included.
+Pathfinder, Paizo, and the Paizo golem logo are trademarks of Paizo Inc.
 
 ## Свои записи
 

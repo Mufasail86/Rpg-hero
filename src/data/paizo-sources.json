@@ -1,0 +1,380 @@
+[
+ {
+  "title": "Gatewalkers Player's Guide (Remastered)",
+  "license": "orc",
+  "group": "story",
+  "notice": "Gatewalkers Player’s Guide (Remastered) © 2025, Paizo Inc.; Authors: James Case, Ivis K. Flanagan, Patrick Renie, and Mark Seifter"
+ },
+ {
+  "title": "Paizo Blog: Foolish Housekeeping and Other Articles",
+  "license": "orc",
+  "group": "story",
+  "notice": "Paizo Blog: Foolish Housekeeping and Other Articles © Paizo Inc."
+ },
+ {
+  "title": "Pathfinder #201: Pactbreaker",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #201: Pactbreaker © 2024, Paizo Inc.; Authors: Andrew White, with John Compton, Josh Foster, and Diego Valdez."
+ },
+ {
+  "title": "Pathfinder #202: Severed at the Root",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #202: Severed at the Root © 2024, Paizo Inc.; Authors: Jessica Catalan, with John Compton and Alexi Greer."
+ },
+ {
+  "title": "Pathfinder #203: Shepherd of Decay",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #203: Shepherd of Decay © 2024, Paizo Inc.; Authors: Mike Kimmel, with Logan Bonner, Jessica Catalan, John Compton, and Sen H.H.S."
+ },
+ {
+  "title": "Pathfinder #204: Stage Fright",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #204: Stage Fright © 2024, Paizo Inc.; Authors: Richard Pett, with Rue Dickey, Sasha Laranoa Harving, Katrina Hennessy, James Jacobs, Dave Nelson, and Isis Wozniakowska."
+ },
+ {
+  "title": "Pathfinder #205: Singer, Stalker, Skinsaw Man",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #205: Singer, Stalker, Skinsaw Man © 2024, Paizo Inc.; Authors: Kendra Leigh Speedling, with Minty Belmont, James Jacobs, Chesley Oxendine, and Isabelle Thorne."
+ },
+ {
+  "title": "Pathfinder #206: Bring the House Down",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #206: Bring the House Down © 2024, Paizo Inc.; Authors: Sen H.H.S."
+ },
+ {
+  "title": "Pathfinder #207: The Resurrection Flood",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #207: The Resurrection Flood © 2024, Paizo Inc.; Authors: Brian Duckwitz, with John Compton and Michelle Y. Kim."
+ },
+ {
+  "title": "Pathfinder #208: Hoof, Cinder, and Storm",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #208: Hoof, Cinder, and Storm © 2024, Paizo Inc.; Authors: David Schwartz and Shay Snow, with Leo Glass and Ruvaid Virk."
+ },
+ {
+  "title": "Pathfinder #209: Destroyer's Doom",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #209: Destroyer's Doom © 2024, Paizo Inc.; Authors: Kendra Leigh Speedling, with John Compton, Michelle Y. Kim, and Genevieve Rudat Olejnik."
+ },
+ {
+  "title": "Pathfinder #210: Whispers in the Dirt",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #210: Whispers in the Dirt © 2025, Paizo Inc.; Authors: Jason Bulmahn, with James Jacobs, Michelle Y. Kim, Grady Wang, Scott D. Young."
+ },
+ {
+  "title": "Pathfinder #211: The Secret of Deathstalk Tower",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #211: The Secret of Deathstalk Tower © 2025, Paizo Inc.; Authors: James Jacobs with Aoife Ester and Linda Zayas-Palmer."
+ },
+ {
+  "title": "Pathfinder #212: A Voice in the Blight",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #212: A Voice in the Blight © 2025, Paizo Inc.; Authors: Rigby Bendele, with James Jacobs."
+ },
+ {
+  "title": "Pathfinder #213: Thirst for Blood",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #213: Thirst for Blood © 2025, Paizo Inc.; Authors: Luis Loza, with Brian Bauman, Adam Daigle, and Jim Groves."
+ },
+ {
+  "title": "Pathfinder #214: The Broken Palace",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #214: The Broken Palace © 2025, Paizo Inc. Author: James Jacobs."
+ },
+ {
+  "title": "Pathfinder #215: To Blot Out the Sun",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #215: To Blot Out the Sun © 2025, Paizo Inc.; Author: Jessica Catalan."
+ },
+ {
+  "title": "Pathfinder #216: The Acropolis Pyre",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #216: The Acropolis Pyre © 2025, Paizo Inc.; Authors: John Compton and Kendra Leigh Speedling, with Adam Daigle"
+ },
+ {
+  "title": "Pathfinder #217: Death Sails a Wine-Dark Sea",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #217: Death Sails a Wine-Dark Sea © 2025, Paizo Inc.; Authors: Brian Duckwitz, with Rigby Bendele and John Compton."
+ },
+ {
+  "title": "Pathfinder #218: Titanbane",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #218: Titanbane © 2025, Paizo Inc.; Authors: Dave Nelson, with Rigby Bendele, John Compton, James Jacobs, Erik Mona, and Jack Wery."
+ },
+ {
+  "title": "Pathfinder #219: Lord of the Trinity Star",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #219: Lord of the Trinity Star © 2025, Paizo Inc.; Authors: Michelle Y. Kim, with Jeremy Corff, Steven T. Helt, James Jacobs, and Erin Roberts."
+ },
+ {
+  "title": "Pathfinder #220: Crypt of Runes",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #220: Crypt of Runes © 2025, Paizo Inc. Authors: Bill Fischer, with Laura Lynn Horst and Greg A. Vaughan."
+ },
+ {
+  "title": "Pathfinder #221: Into the Apocalypse Archive",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #221: Into the Apocalypse Archive © 2025, Paizo Inc.; Author: Jessica Redekop, with Jeremy Corff, Bill Fischer, James Jacobs, and Linda Zayas-Palmer."
+ },
+ {
+  "title": "Pathfinder #222: Hellbreakers",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #222: Hellbreakers © 2026, Paizo Inc.; Authors: Sen H.H.S., Jason Keeley, and Jacob W. Michaels, with Eren Ahn, Joseph Blomquist, Matthew Fu, Michelle Y. Kim, Lynne M. Meyer, Kienna Shaw, and TAN Shao Han."
+ },
+ {
+  "title": "Pathfinder #223: Hell's Destiny",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #223: Hell's Destiny © 2026, Paizo Inc.; Authors: Rigby Bendele, Michael Bramnik, Jason Keeley, and Cole Kronewitter, with John Compton, John Curtin, Joshua Foster, and Collette Quach."
+ },
+ {
+  "title": "Pathfinder #224: Bastion of Blasphemies",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path #224: Bastion of Blasphemies © 2026, Paizo Inc. Paizo, the Paizo golem, Pathfinder, Starfinder, and other trademarks owned by Paizo are property of Paizo Inc. All rights reserved."
+ },
+ {
+  "title": "Pathfinder Advanced Player's Guide",
+  "license": "ogl",
+  "group": "legacy",
+  "notice": "Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Genie, Marid from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax. Pathfinder Advanced Player’s Guide © 2020, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander Augunas, Kate Baker, Brian Bauman, Logan Bonner, Carlos Cabrera, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Jesse Decker, Fabby Garza Marroquín, Steven Hammond, Sasha Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Erik Keith, Lyz Liddell, Luis Loza, Ron Lundeen, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Jason Tondro, Clark Valentine, and Andrew White."
+ },
+ {
+  "title": "Pathfinder Adventure Path: Gatewalkers",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventure Path: Gatewalkers © 2025, Paizo Inc.; Authors: James Jacobs, Jason Keeley, and James L. Sutter with Ivis K. Flanagan, Jacob W. Michaels, Patrick Renie, Jordan Shiveley, and Rodney Sloan"
+ },
+ {
+  "title": "Pathfinder Adventure: Prey for Death",
+  "license": "orc",
+  "group": "story",
+  "notice": "Prey for Death © 2024, Paizo Inc.; Authors: Vanessa Hoskins, James Jacobs, Nicolas Logue, and Robert G. McCreary."
+ },
+ {
+  "title": "Pathfinder Adventures: Troubles in Grayce",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Adventures: Troubles in Grayce © 2026, Paizo Inc.; Authors: Joseph Blomquist, Bill Fischer, Mikko Kallio, Jason Keeley, Quinn Murphy, and Solomon St. John, with Adam Daigle and James Jacobs"
+ },
+ {
+  "title": "Pathfinder Battlecry!",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Battlecry! © 2025 Paizo Inc., Authors: Logan Bonner, Jason Keeley, and Michael Sayre, with Saif Ansari, Kate Baker, Rigby Bendele, Tineke Bolleman, Jessica Catalan, Jeremy Corff, Rue Dickey, John Godek III, Alastor Guzman, Luis Loza, Dennis Muldoon, Ianara Natividad, Collette Quach, Stephen Radney-MacFarland, Mikhail Rekun, Mark Seifter, Shay Snow, Kendra Leigh Speedling, Andrew White, and Linda Zayas-Palmer."
+ },
+ {
+  "title": "Pathfinder Beginner Box",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Beginner Box © Paizo Inc."
+ },
+ {
+  "title": "Pathfinder Beginner Box: Secrets of the Unlit Star",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Beginner Box: Secrets of the Unlit Star © 2026, Paizo Inc."
+ },
+ {
+  "title": "Pathfinder Claws of the Tyrant",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Claws of the Tyrant © 2025, Paizo Inc.; Authors: Alexander Augunas, Rigby Bendele, and Erin Roberts, with Joseph Blomquist and Sasha Laranoa Harving."
+ },
+ {
+  "title": "Pathfinder Core Rulebook (Second Edition)",
+  "license": "ogl",
+  "group": "legacy",
+  "notice": "Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter."
+ },
+ {
+  "title": "Pathfinder Dark Archive (Remastered)",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Dark Archive (Remastered) © 2026, Paizo Inc. Authors: James Case, Mikhail Rekun, and Mark Seifter, with Rigby Bendele, Logan Bonner, Dan Cascone, Jessica Catalan, Banana Chan, Ivis K. Flanagan, Sen H.H.S., Kay Hashimoto, Patrick Hurley, Jason Keeley, Joshua Kim, Avi Kool, Daniel Kwan, Luis Loza, Ron Lundeen, Liane Merciel, Jacob W. Michaels, Andrew Mullen, Quinn Murphy, K. Tessa Newton, Patrick Renie, Ember Rose, Solomon St. John, Michael Sayre, Shay Snow, Kendra Leigh Speedling, Alex Speidel, Ruvaid Virk, Jabari Weathers, and Isis Wozniakowska."
+ },
+ {
+  "title": "Pathfinder Feybound",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Feybound © 2026 Paizo Inc., Authors: Alexander Augunas, Rigby Bendele, Logan Bonner, Matt Byrd, Felix Dritz, Eleanor Ferron, Ivis K. Flanagan, Josh Foster, Stephen Glicker, Steven Hammond, Logan Harper, BJ Hensley, Vanessa Hoskins, Patrick Hurley, James Jacobs, Michelle Jones, Virginia Jordan, Jason Keeley, Priscilla N. Lagares, Luis Loza, Ron Lundeen, Jacob W. Michaels, Ianara Natividad, K. Tessa Newton, Randy Price, Danita Rambo, Jessica Redekop, Mikhail Rekun, Alistair Rigg, Alex Riggs, David N. Ross, Solomon St. John, Simone D. Sallé, David Schwartz, Mark Seifter, Shay Snow, Kendra Leigh Speedling, Tan Shao Han, Jason Tondro, Andrew White, Costin Wilken-Schelling, Scott D. Young, and Linda Zayas-Palmer"
+ },
+ {
+  "title": "Pathfinder Gamemastery Guide",
+  "license": "ogl",
+  "group": "legacy",
+  "notice": "The Book of Fiends © 2003, Green Ronin Publishing; Authors: Aaron Loeb, Erik Mona, Chris Pramas, and Robert J. Schwalb. Armies of the Abyss © 2002, Green Ronin Publishing; Authors: Erik Mona and Chris Pramas. The Avatar's Handbook © 2003, Green Ronin Publishing; Authors: Jesse Decker and Chris Thomasson. Book of the Righteous © 2002, Aaron Loeb. Legions of Hell © 2001, Green Ronin Publishing; Author: Chris Pramas. The Unholy Warrior's Handbook © 2003, Green Ronin Publishing; Author: Robert J. Schwalb. Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Genie, Marid from the Tome of Horrors Complete © 2011, Necromancer Games, Inc., published and distributed by Frog God Games; Author: Scott Greene, based on original material by Gary Gygax. Pathfinder Gamemastery Guide © 2020, Paizo Inc.; Authors: Alexander Augunas, Jesse Benner, John Bennett, Logan Bonner, Clinton J. Boomer, Jason Bulmahn, James Case, Paris Crenshaw, Jesse Decker, Robert N. Emerson, Eleanor Ferron, Jaym Gates, Matthew Goetz, T.H. Gulliver, Kev Hamilton, Sasha Laranoa Harving, BJ Hensley, Vanessa Hoskins, Brian R. James, Jason LeMaitre, Lyz Liddell, Luis Loza, Colm Lundberg, Ron Lundeen, Stephen Radney-MacFarland, Jessica Redekop, Alistair Rigg, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Christina Stiles, Landon Winkler, and Linda Zayas-Palmer."
+ },
+ {
+  "title": "Pathfinder GM Core",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder GM Core © 2023 Paizo Inc., Designed by Logan Bonner and Mark Seifter. Authors: Amirali Attar Olyaee, Logan Bonner, Creighton Broadhurst, Jason Bulmahn, James Case, Jesse Decker, Eleanor Ferron, Fabby Garza Marroquín, Jaym Gates, Matthew Goetz, James Jacobs, Brian R. James, Jenny Jarzabski, Dustin Knight, Jason LeMaitre, Lyz Liddell, Luis Loza, Ron Lundeen, Stephen Radney-MacFarland, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Amber Stewart, Clark Valentine, Landon Winkler, and Linda Zayas-Palmer"
+ },
+ {
+  "title": "Pathfinder Guns & Gears",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Guns & Gears © 2021, Paizo Inc.; Authors: Logan Bonner, Jessica Catalan, John Compton, Andrew D. Geels, Steven Hammond, Sen H.H.S., Brent Holtsberry, Jason Keeley, Dustin Knight, Luis Loza, Ron Lundeen, Chris Mastey, Liane Merciel, Jacob W. Michaels, Dave Nelson, Samantha Phelan, Mikhail Rekun, Stephen Radney-MacFarland, Sydney Meeker, Kendra Leigh Speedling, Michael Sayre, Mark Seifter, Andrew Stoeckle, Calliope Lee Taylor, Andrew White, and Scott D. Young."
+ },
+ {
+  "title": "Pathfinder Howl of the Wild",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Howl of the Wild © 2024 Paizo Inc. Authors: Kate Baker, Joshua Birdsong, Rigby Bendele, Chris Bissette, Jeremy Blum, Logan Bonner, Dan Cascone, James Case, Jessica Catalan, Brite Cheney, Rue Dickey, Caryn DiMarco, Matthew Fu, Leo Glass, Steven Hammond, Patrick Hurley, Michelle Y. Kim, Dustin Knight, Kendra Leigh Speedling, Christiana Lewis, Jessie “Aki” Lo, Luis Loza, Letterio Mammoliti, Jonathan “Ryomasa” Mendoza, Quinn Murphy, Dave Nelson, Mikhail Rekun, Kai Revius, Ember Rose, Simone D. Sallé, Michael Sayre, Shay Snow, Levi Steadman, Kyle Tam, Ruvaid Virk, and Andrew White"
+ },
+ {
+  "title": "Pathfinder Impossible Magic",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Impossible Magic © 2026 Paizo Inc., Authors: Kate Baker, Minty Belmont, Rigby Bendele, Joshua Birdsong, Chris Bissette, Logan Bonner, James Case, Jessica Catalan, Katina Davis, Jesse Decker, Caryn DiMarco, Chris Eng, Ivis K. Flanagan, Leo Glass, Sen H.H.S., Joan Hong, Joshua Kim, Daniel Kwan, Luis Loza, Ron Lundeen, Derry Luttrell, Jonathan “Ryomasa” Mendoza, Jacob W. Michaels, Jaime Reyes Mondragon, Ianara Natividad, Kenneth Olson, Chesley Oxendine, Collette Quach, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Simone D. Sallé, Mark Seifter, Shay Snow, Kendra Leigh Speedling, Shu Qing Tan, Tan Shao Han, Mari Tokuda, Ruvaid Virk, Grady Wang, Andrew White, Landon Winkler, and Isis Wozniakowska"
+ },
+ {
+  "title": "Pathfinder Lost Omens Cheliax, Infernal Inheritance",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Cheliax, Infernal Inheritance © 2026, Authors: John Joseph Adams, Dan Cascone, Hiromi Cota, Felix Dritz, Matthew Fu, Laura Lynn Horst, Jason Keeley, Stephanie Lundeen, Derry Luttrell, Letterio Mammoliti, Liane Merciel, Jaime Reyes Mondragon, Andrew Mullen, AJ Neuro, Samantha Phelan, Collette Quach, Erin Roberts, Gina Susanna, and Brian Yaksha"
+ },
+ {
+  "title": "Pathfinder Lost Omens Divine Mysteries",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Divine Mysteries © 2024, Paizo Inc.; Authors: Misha Bushyager, Jessica Catalan, Carlos Cisco, Rue Dickey, Brian Duckwitz, Aoife Ester, Eleanor Ferron, Ivis K. Flanagan, Tomas Gimenez Rioja, Leo Glass, Alastor Guzman, Thurston Hillman, Laura Lynn Horst, James Jacobs, Jason Keeley, Michelle Y. Kim, Monte Lin, Luis Loza, Stephanie Lundeen, Poorna M., Adam Ma, Jacob W. Michaels, Jaime Reyes Mondragon, Zac Moran, Jon Morgantini, Matt Morris, Morgan Nuncio, Kevin Thien Vu Long Nguyen, Daniel “Drakoniques” Oleh, Pam Punzalan, Jessica Redekop, Erin Roberts, quinn b. rodriguez, Michael Sayre, Mark Seifter, Austin Taylor, Isis Wozniakowska, and Sebastian Yue"
+ },
+ {
+  "title": "Pathfinder Lost Omens Draconic Codex",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Draconic Codex © 2025, Authors: Joshua Birdsong, Chris Bissette, Jeremy Blum, Alyx Bui, Hiromi Cota, Katina Davis, Caryn DiMarco, Dana Ebert, Sen H.H.S., Kent Hamilton, Laura Lynn Horst, Michelle Y. Kim, Letterio Mammoliti, Jonathan “Ryomasa” Mendoza, Matt Morris, Collette Quach, Mikhail Rekun, Erin Roberts, Simone D. Sallé, Rodney Sloan, Kendra Leigh Speedling, Isabelle Thorne, Ruvaid Virk, Jacob W. Michaels, Andrew White, Shan Wolf, and Brian Yaksha."
+ },
+ {
+  "title": "Pathfinder Lost Omens Hellfire Dispatches",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Hellfire Dispatches © 2026, Authors: Rigby Bendele, Caryn DiMarco, Jason Keeley, Stephanie Lundeen, Liane Merciel, Matt Morris, Erin Roberts, Kendra Leigh Speedling, Tan Shao Han, Andrew White, and Landon Winkler"
+ },
+ {
+  "title": "Pathfinder Lost Omens High Seas",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens High Seas © 2026, Authors: Logan Bonner, Luis Castro, Carlos Cisco, Amber M. Davies, Alice Grizzle, Laura Lynn Horst, Jason Keeley, Aaron Lascano, Monte Lin, Stephanie Lundeen, Derry Luttrell, Jacob W. Michaels, Jaime Reyes Mondragon, Zac Moran, Daniel “Drakoniques” Oleh, Jessica Redekop, and Erin Tierney"
+ },
+ {
+  "title": "Pathfinder Lost Omens Rival Academies",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Rival Academies © 2025, Authors: Joshua Birdsong, Sharang Biswas, Jeremy Blum, Jessica Catalan, Carlos Cisco, Aoife Ester, Laura Lynn Horst, Stephanie Lundeen, Mahpiya, Andrew Mullen, Collette Quach, Mikhail Rekun, Erin Roberts, Mark Seifter, Navaar Seik-Jackson, Shahreena Shahrani, Kendra Leigh Speedling, Gina Susanna, Tan Shao Han, Esther Wallace, and Landon Winkler"
+ },
+ {
+  "title": "Pathfinder Lost Omens Shining Kingdoms",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Shining Kingdoms © 2025, Authors: Dan Cascone, Caryn DiMarco, Sen H.H.S., Laura Lynn Horst, Michelle Y. Kim, Stephanie Lundeen, Derry Luttrell, Matt Morris, Collette Quach, Gina Susanna, Esther Wallace, and Andrew White."
+ },
+ {
+  "title": "Pathfinder Lost Omens Tian Xia Character Guide",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Tian Xia Character Guide © 2024, Paizo Inc.; Authors: Eren Ahn, Jeremy Blum, Logan Bonner, Alyx Bui, James Case, Banana Chan, Rick Chia, Hiromi Cota, Dana Ebert, Eleanor Ferron, Basheer Ghouse, John Godek III, Sen H.H.S., Joan Hong, Daniel Kwan, Jacky Leung, Jesse J. Leung, Monte Lin, Jessie “Aki” Lo, Adam Ma, Ashley Moni, Collette Quach, Christopher Rondeau, Joaquin Kyle “Makapatag” Saavedra, Michael Sayre, Shahreena Shahrani, Kienna Shaw, Philip Shen, Tan Shao Han, Mari Tokuda, Ruvaid Virk, Viditya Voleti, Grady Wang, and Jay Zhang"
+ },
+ {
+  "title": "Pathfinder Lost Omens Tian Xia World Guide",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Lost Omens Tian Xia World Guide © 2024, Paizo Inc.; Authors: Eren Ahn, Jeremy Blum, Alyx Bui, James Case, Banana Chan, Connie Chang, Rick Chia, Hans Chun, Theta Chun, Hiromi Cota, Dana Ebert, Basheer Ghouse, John Godek III, Sen H.H.S., Joan Hong, Michelle Jones, Joshua Kim, Daniel Kwan, Dash Kwiatkowski, Jacky Leung, Jesse J. Leung, Monte Lin, Luis Loza, Adam Ma, Liane Merciel, Ashley Moni, Kevin Thien Vu Long Nguyen, Andrew Quon, Danita Rambo, K Arsenault Rivera, Christopher Rondeau, Joaquin Kyle “Makapatag” Saavedra, Kienna Shaw, Philip Shen, Tan Shao Han, Mari Tokuda, Ruvaid Virk, Viditya Voleti, Grady Wang, Emma Yasui, and Jay Zhang"
+ },
+ {
+  "title": "Pathfinder Monster Core",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Monster Core © 2024 Paizo Inc., Authors: Alexander Augunas, Dennis Baker, Kate Baker, Joshua Birdsong, Joseph Blomquist, Logan Bonner, Jason Bulmahn, James Case, John Compton, Paris Crenshaw, Adam Daigle, Darrin Drader, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Leo Glass, Matthew Goodall, BJ Hensley, Thurston Hillman, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Miko Kallio, Jason Keeley, Jeff Lee, Lyz Liddell, Luis Loza, Ron Lundeen, Robert G. McCreary, Philippe-Antoine Menard, Jacob W. Michaels, Dave Nelson, Jason Nelson, Tim Nightengale, Stephen Radney-MacFarland, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Chris S. Sims, Amber Stewart, Jeffrey Swank, William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya Woldridge, and Linda Zayas-Palmer"
+ },
+ {
+  "title": "Pathfinder Monster Core 2",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Monster Core 2 © 2025 Paizo Inc., Authors: Alexander Augunas, Jesse Benner, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Adam Daigle, Katina Davis, Jesse Decker, Darrin Drader, Felix Dritz, Brian Duckwitz, Robert N. Emerson, Scott Fernandez, Eleanor Ferron, Hexe Fey, Benjamin U. Fields, Keith Garret, Scott Gladstein, Leo Glass, Matthew Goodall, Alice Grizzle, T.H. Gulliver, Sen H.H.S., Steven Hammond, Tim Hitchcock, Joan Hong, Vanessa Hoskins, James Jacobs, Brian R. James, Michelle Jones, TJ Kahn, Mikko Kallio, Jason Keeley, Joshua Kim, Avi Kool, John Laffan, Lyz Liddell, Luis Loza, Colm Lundberg, Ron Lundeen, Mahpiya, Philippe-Antoine Menard, Jacob W. Michaels, Patchen Mortimer, Dennis Muldoon, Andrew Mullen, Quinn Murphy, Dave Nelson, Jason Nelson, K. Tessa Newton, Tim Nightengale, Samantha Phelan, Randy Price, Stephen Radney-MacFarland, BJ Recio, Jessica Redekop, Mikhail Rekun, Patrick Renie, Alex Riggs, David N. Ross, Simone D. Sallé, Michael Sayre, David Schwartz, Mark Seifter, Chris S. Sims, Rodney Sloan, Shay Snow, Kendra Leigh Speedling, Amber Stewart, Jeffrey Swank, Tan Shao Han, Russ Taylor, William Thompson, Jason Tondro, Clark Valentine, Ruvaid Virk, Andrew White, Landon Winkler, and Linda Zayas-Palmer"
+ },
+ {
+  "title": "Pathfinder NPC Core",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder NPC Core © 2025, Paizo Inc."
+ },
+ {
+  "title": "Pathfinder Player Core",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Player Core © 2023 Paizo Inc., Designed by Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Authors: Alexander Augunas, Kate Baker, Logan Bonner, Jason Bulmahn, Carlos Cabrera, Calder CaDavid, James Case, Eleanor Ferron, Steven Hammond, Joan Hong, Vanessa Hoskins, James Jacobs, Jenny Jarzabski, Erik Keith, Dustin Knight, Lyz Liddell, Luis Loza, Patchen Mortimer, Dennis Muldoon, Stephen Radney-MacFarland, Mikhail Rekun, David N. Ross, Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Mark Thompson, Clark Valentine, Andrew White, Landon Winkler, and Linda Zayas-Palmer"
+ },
+ {
+  "title": "Pathfinder Player Core 2",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Player Core 2 © 2024, Paizo Inc.; Authors: Amirali Attar Olyaee, Alexander Augunas, Brian Bauman, Joshua Birdsong, Logan Bonner, Jason Bulmahn, James Case, Jessica Catalan, John Compton, Paris Crenshaw, Jesse Decker, Eleanor Ferron, Fabby Garza Marroquín, Steven Hammond, Sasha Laranoa Harving, Joan Hong, Nicolas Hornyak, Vanessa Hoskins, James Jacobs, Jason Keeley, Dustin Knight, Avi Kool, Lyz Liddell, Nicolas Logue, Luis Loza, Ron Lundeen, Patchen Mortimer, Stephen Radney-MacFarland, Jessica Redekop, Mikhail Rekun, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Owen K.C. Stephens, Jason Tondro, Clark Valentine, Andrew White, Landon Winkler, and Tonya Woldridge."
+ },
+ {
+  "title": "Pathfinder Revenge of the Runelords Player's Guide",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Revenge of the Runelords Player's Guide © 2025, Paizo Inc.; Author: James Jacobs"
+ },
+ {
+  "title": "Pathfinder Season of Ghosts Hardcover Compilation",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Season of Ghosts Adventure Path © 2026 Paizo Inc., Authors: Dan Cascone, Eleanor Ferron, Sen H.H.S., Joan Hong, and Liane Merciel, with Jeremy Blum, Dana Ebert, James Jacobs, Joshua Kim, Michelle Y. Kim, Tan Shao Han, and Grady Wang."
+ },
+ {
+  "title": "Pathfinder Society Scenario #6-05: Silver Bark, Golden Blades",
+  "license": "orc",
+  "group": "story",
+  "notice": "Pathfinder Society Scenario #6-05: Silver Bark, Golden Blades © 2024, Paizo Inc. Author: Hilary Moon Murphy."
+ },
+ {
+  "title": "Pathfinder Treasure Vault",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Core Rulebook (Second Edition) © 2019, Paizo Inc.; Authors: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Pathfinder Treasure Vault © 2023, Paizo Inc.; Authors: Michael Sayre, Mark Seifter, Kendra Leigh Speedling, Logan Bonner, Dan Cascone, Jessica Catalan, Kim Frandsen, Andrew Geels, Steven Hammond, Sen H.H.S., Joshua Kim, Dustin Knight, Luis Loza, Jacob W. Michaels, Matt Morris, Dave Nelson, Stephen Radney-McFarland, Jessica Redekop, Andrew Stoeckle, Mari Tokuda, and Andrew White."
+ },
+ {
+  "title": "Pathfinder Treasure Vault (Remastered)",
+  "license": "orc",
+  "group": "rules",
+  "notice": "Pathfinder Treasure Vault (Remastered) © 2025, Paizo Inc.; Authors: Michael Sayre, Mark Seifter, and Kendra Leigh Speedling, with Logan Bonner, Dan Cascone, Jessica Catalan, Kim Frandsen, Andrew Geels, Sen H.H.S., Steven Hammond, Joshua Kim, Dustin Knight, Luis Loza, Jacob W. Michaels, Matt Morris, Dave Nelson, Stephen Radney-McFarland, Jessica Redekop, Andrew Stoeckle, Mari Tokuda, and Andrew White."
+ },
+ {
+  "title": "Pathfinder War of Immortals",
+  "license": "orc",
+  "group": "rules",
+  "notice": "War of Immortals © 2024, Paizo Inc.; Authors: James Case, Liane Merciel, and Michael Sayre. Additional writing by Jessica Catalan, Matt Chapmond, Steven Hammond, Steven T. Helt, Brent Holtsberry, Jason Keeley, Michelle Y. Kim, Luis Loza, Erik Mona, AJ Neuro, Joaquin Kyle “Makapatag” Saavedra, Tony Saunders, Andrew Stoeckle, Greg A. Vaughan, and Ruvaid Virk."
+ },
+ {
+  "title": "The Dead God's Hand",
+  "license": "orc",
+  "group": "story",
+  "notice": "The Dead God’s Hand © 2026, Paizo Inc.; Author: Erik Mona"
+ }
+]

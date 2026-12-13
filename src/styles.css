@@ -211,7 +211,12 @@ textarea { min-height: 88px; resize: vertical; }
 .en-name { color: var(--muted); font-size: 0.78rem; }
 .rule-card b { font-weight: 650; }
 .source-foot { margin-top: 4px; }
-.source-foot summary { cursor: pointer; color: var(--muted); font-size: 0.78rem; }
+.source-foot > summary { cursor: pointer; color: var(--muted); font-size: 0.78rem; }
+.legal-fold, .legal-book { margin-top: 8px; }
+.legal-fold > summary, .legal-book > summary { cursor: pointer; padding: 8px 0; }
+.legal-fold .prose, .legal-book .prose { overflow-wrap: anywhere; }
+.legal-group { margin: 14px 0 4px; font-size: 1.02rem; }
+.legal-license { max-height: 18rem; overflow: auto; }
 .level-plan { display: grid; gap: 8px; }
 .level-row { display: grid; grid-template-columns: 1.6rem 1fr; gap: 8px; align-items: start; }
 .level-row > b { padding-top: 8px; }
