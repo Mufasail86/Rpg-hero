@@ -323,9 +323,9 @@ describe("заклинания, эффекты и спасброски", () => {
     const result = executeTactical(row, state, { type: "attack", target: "guard", weapon: 0 }, fixed(20));
     expect(result.actors.find(row => row.id === "guard")!.hp).toBeLessThan(100);
   });
-  it("не смешивает старые редакции с новым договором стола", () => {
-    const row = hero("dnd5e"); row.rules = { ...row.rules!, edition: "dnd-2014" };
-    expect(() => start(row)).toThrow("2024");
+  it("не пускает лист до ремастера", () => {
+    const row = hero("pf2e"); row.rules = { ...row.rules!, edition: "pf-legacy" };
+    expect(() => start(row)).toThrow(/ремастер/);
   });
   it("учебный страж зала испытаний не падает от одного критического удара воина 1 уровня", () => {
     const row = hero("pf2e");

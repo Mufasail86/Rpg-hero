@@ -1,3 +1,4 @@
+import { BATTLE_MAPS } from "./tactical-map";
 import { EFFECTS, type TacticalSetup, type TacticalState } from "./tactical";
 import { validEnvironment } from "./tactical-vision";
 
@@ -9,7 +10,8 @@ export function readTacticalSave(text: string | null, source: string): { prefere
     const { state, preferences } = value;
     if (!preferences || typeof preferences.weapon !== "string" || typeof preferences.armor !== "string" || typeof preferences.shield !== "boolean" || !Array.isArray(preferences.prepared) || !preferences.prepared.every((id: unknown) => typeof id === "string")) return null;
     if (preferences.spare != null && typeof preferences.spare !== "string") return null;
-    if (!["arena", "tavern"].includes(state.setup?.map) || !["dummy", "duel", "ambush"].includes(state.setup?.scenario) || !["easy", "normal", "hard"].includes(state.setup?.difficulty) || JSON.stringify(state.setup) !== JSON.stringify(preferences.setup)) return null;
+    if (!(BATTLE_MAPS as readonly string[]).includes(state.setup?.map) || !["dummy", "duel", "ambush"].includes(state.setup?.scenario) || !["easy", "normal", "hard"].includes(state.setup?.difficulty) || JSON.stringify(state.setup) !== JSON.stringify(preferences.setup)) return null;
+    if (state.setup.foes != null && (!Array.isArray(state.setup.foes) || state.setup.foes.length > 4 || state.setup.foes.some((id: unknown) => typeof id !== "string" || !/^[a-z0-9-]+$/.test(id)))) return null;
     if (state.setup.environment != null && !validEnvironment(state.setup.environment)) return null;
     if (state.setup.ally != null && !["none", "fighter", "target"].includes(state.setup.ally)) return null;
     if (state.setup.grip != null && state.setup.grip !== 1 && state.setup.grip !== 2) return null;

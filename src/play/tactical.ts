@@ -8,8 +8,9 @@ import { initiativeOf, saveMod, skillRows, spellNumbers } from "../rules";
 import { resolveCheck, characterHasFeat } from "../skills/guide";
 import { fmt, mod, type Character, type CombatState, type DndCombat } from "../types";
 import { portraitSrc } from "../ui/art";
+import { arenaEdition, arenaRoster, type ArenaFoe } from "./arena-foes";
 import { trainingStats, criticalFormula, damageFormula, trainingFoeHp, weaponGrip, type TrainingDifficulty, type TrainingStats, type TrainingWeapon } from "./training";
-import { battleMap, coneCells, findPath, gridDistance, lineOfSight, pathCost, sameCell, walkable, type Cell } from "./tactical-map";
+import { ALLY_START, FOE_SPAWNS, HERO_START, battleMap, coneCells, difficult, findPath, gridDistance, lineOfSight, pathCost, sameCell, walkable, type Cell, type MapId } from "./tactical-map";
 import { sightAt, DEFAULT_ENVIRONMENT, type Environment } from "./tactical-vision";
 
 export type EffectId = "prone" | "frightened" | "poisoned" | "grabbed" | "restrained" | "shield" | "magic-shield" | "cold" | "bless" | "fortune" | "hidden" | "dodge" | "fleeing" | "enfeebled";
@@ -29,8 +30,10 @@ export interface TacticalActor {
   grip?: 1 | 2;
   activeWeapon?: 0 | 1; weaponSwapUsed?: boolean;
   lightAttacks?: number; lightExtraUsed?: boolean; sneakAttackTurn?: string;
+  strikes?: number; reach?: number; range?: number; rangedAttack?: number; rangedDamage?: string;
+  agile?: boolean; roster?: boolean; athletics?: number; acrobatics?: number; bonusLeveled?: boolean;
 }
-export interface TacticalSetup { map: "arena" | "tavern"; scenario: "dummy" | "duel" | "ambush"; difficulty: TrainingDifficulty; environment?: Environment; ally?: "none" | "fighter" | "target"; grip?: 1 | 2 }
+export interface TacticalSetup { map: MapId; scenario: "dummy" | "duel" | "ambush"; difficulty: TrainingDifficulty; environment?: Environment; ally?: "none" | "fighter" | "target"; grip?: 1 | 2; foes?: string[] }
 export interface BattleVisual { kind: "move" | "arrow" | "strike" | "fire" | "cold" | "lightning" | "force" | "heal" | "ward" | "fear"; from: Cell; to: Cell; actor?: string; hit?: boolean; cells?: Cell[]; amount?: number }
 export interface BattleEvent { title: string; detail: string; kind: "roll" | "move" | "damage" | "spell" | "turn" | "effect"; total?: number; formula?: string }
 export interface TacticalState { version: 1; setup: TacticalSetup; actors: TacticalActor[]; order: string[]; cursor: number; round: number; status: "active" | "won" | "lost"; log: BattleEvent[]; hint: string; autoReactions: boolean; visuals?: BattleVisual[] }
@@ -86,11 +89,19 @@ export function lightPair(hero: Character, stats: TrainingStats) {
     stats.weapons.every(weapon => weapon.light && !weapon.unarmed && !weapon.ranged && weapon.hands === 1);
 }
 
+export function rules2014(hero: Character): boolean {
+  return hero.system === "dnd5e" && hero.rules?.edition === "dnd-2014";
+}
+
+export function weaponNick(hero: Character, weapon?: { nick?: boolean }): boolean {
+  return !rules2014(hero) && Boolean(weapon?.nick);
+}
+
 export function lightExtraBlock(hero: Character, actor: TacticalActor, stats: TrainingStats, index: number): string {
   if (!lightPair(hero, stats) || !stats.weapons[index]) return "Нужны два разных лёгких оружия в руках.";
   if (actor.lightExtraUsed) return "Дополнительная атака лёгким оружием уже сделана в этом ходу.";
   if (!((actor.lightAttacks ?? 0) & (index === 0 ? 2 : 1))) return "Сначала атакуйте другим лёгким оружием основным действием.";
-  if (!stats.weapons[index].nick && !actor.dnd.bonus) return "Нужно свободное бонусное действие.";
+  if (!weaponNick(hero, stats.weapons[index]) && !actor.dnd.bonus) return "Нужно свободное бонусное действие.";
   return "";
 }
 
@@ -139,11 +150,38 @@ function heroData(hero: Character): TacticalActor {
   for (const [key, ability] of [["fort", "con"], ["ref", "dex"], ["will", "wis"]] as const) saves[key] = pf?.saves[key].value ?? saveMod(hero, key, ability);
   const slots: Record<string, number> = {};
   for (const slot of hero.slots.filter(row => row.rank > 0 && row.note !== "шрифт")) slots[slot.rank] = (slots[slot.rank] ?? 0) + slot.max;
-  return { id: "hero", name: hero.name, team: "party", pos: { x: 2, y: 6 }, hp: stats.hp, maxHp: stats.hp, ac: stats.ac, attack: stats.weapons[0]?.attack ?? nums?.attack ?? 0, damage: stats.weapons[0]?.damage ?? "1d4", speed: stats.speed, initiative: dnd?.initiative.value ?? pf?.initiative.value ?? initiativeOf(hero).value, saves, portrait: hero.photo || portraitSrc(hero.ancestryId, hero.classId) || "art/dwarf-portrait.jpg", effects: [], pf: emptyCombat(), dnd: emptyDndCombat(), move: stats.speed, turns: 0, diagonals: 0, disengaged: false, slotSpent: false, slots, opportunity: hero.system === "dnd5e" || characterHasFeat(hero, "reactive-strike") || hero.classId === "fighter", demoralizedBy: [] };
+  return { id: "hero", name: hero.name, team: "party", pos: { ...HERO_START }, hp: stats.hp, maxHp: stats.hp, ac: stats.ac, attack: stats.weapons[0]?.attack ?? nums?.attack ?? 0, damage: stats.weapons[0]?.damage ?? "1d4", speed: stats.speed, initiative: dnd?.initiative.value ?? pf?.initiative.value ?? initiativeOf(hero).value, saves, portrait: hero.photo || portraitSrc(hero.ancestryId, hero.classId) || "art/dwarf-portrait.jpg", effects: [], pf: emptyCombat(), dnd: emptyDndCombat(), move: stats.speed, turns: 0, diagonals: 0, disengaged: false, slotSpent: false, slots, opportunity: hero.system === "dnd5e" || characterHasFeat(hero, "reactive-strike") || hero.classId === "fighter", demoralizedBy: [] };
+}
+
+function chosenFoes(hero: Character, setup: TacticalSetup): ArenaFoe[] {
+  const ids = setup.scenario === "dummy" ? [] : setup.foes ?? [];
+  if (!ids.length) return [];
+  requireRule(ids.length <= 4, "За один бой можно выставить не больше четырёх существ.");
+  const roster = arenaRoster(arenaEdition(hero));
+  return ids.map(id => {
+    const foe = roster.find(row => row.id === id);
+    requireRule(foe, "Это существо не подходит к правилам героя. Выберите из списка.");
+    return foe;
+  });
+}
+
+const FOE_ORDER = ["", ", второй", ", третий", ", четвёртый"];
+
+function rosterActor(base: TacticalActor, foe: ArenaFoe, index: number, seen: Map<string, number>): TacticalActor {
+  const count = (seen.get(foe.name) ?? 0) + 1;
+  seen.set(foe.name, count);
+  return {
+    ...structuredClone(base), id: `foe-${index + 1}`, name: `${foe.name}${FOE_ORDER[count - 1] ?? ""}`, team: "enemy", pos: { ...FOE_SPAWNS[index] },
+    portrait: foe.portrait, hp: foe.hp, maxHp: foe.hp, ac: foe.ac, attack: foe.attack, damage: foe.damage, speed: foe.speed, initiative: foe.initiative,
+    saves: { ...foe.saves }, slots: {}, caster: foe.rangedAttack != null, dummy: false, opportunity: foe.opportunity, strikes: foe.strikes,
+    reach: foe.reach, range: foe.range, rangedAttack: foe.rangedAttack, rangedDamage: foe.rangedDamage, agile: foe.agile, roster: true,
+    athletics: foe.athletics, acrobatics: foe.acrobatics, effects: [], demoralizedBy: [], pf: emptyCombat(), dnd: emptyDndCombat(), font: 0,
+    preparedSlots: undefined, shieldHp: undefined, shieldMax: undefined, concentration: undefined,
+  };
 }
 
 export function startTactical(hero: Character, setup: TacticalSetup, roller: BattleRoller): TacticalState {
-  requireRule(hero.rules?.edition !== "dnd-2014" && hero.rules?.edition !== "pf-legacy", "Этот учебный стол использует D&D 2024 и Pathfinder Remaster. Выберите учебного героя подходящей редакции.");
+  requireRule(hero.rules?.edition !== "pf-legacy", "Учебный стол не ведёт бой по правилам до ремастера. Выберите героя ремастера.");
   const player = heroData(hero); player.dnd = emptyDndCombat(hero.system === "dnd5e" ? sheetDnd(hero)?.resources : []); const power = setup.difficulty === "hard" ? 2 : setup.difficulty === "easy" ? -2 : 0;
   const foeHp = trainingFoeHp(player.maxHp, player.damage, setup.difficulty, hero.system);
   if (setup.grip === 2) {
@@ -160,12 +198,19 @@ export function startTactical(hero: Character, setup: TacticalSetup, roller: Bat
   player.shieldHp = shield?.hp ?? 20; player.shieldMax = player.shieldHp;
   if (trainingStats(hero).weapons[0]?.ranged) player.opportunity = false;
   const npc = (id: string, name: string, pos: Cell, team: TacticalActor["team"], caster = false): TacticalActor => ({ ...structuredClone(player), id, name, pos, team, portrait: team === "party" ? "art/elf-portrait.jpg" : caster ? "art/goblin-portrait.jpg" : "art/orc-portrait.jpg", hp: foeHp, maxHp: foeHp, ac: Math.max(10, player.attack + 9 + power), attack: player.ac - 11 + power, damage: `1d6+${Math.floor(hero.level / 3)}`, speed: 25, initiative: 2 + power, saves: Object.fromEntries(Object.keys(SAVES).map(key => [key, Math.max(1, player.attack - 3 + power)])), slots: {}, caster, opportunity: team === "enemy" && !caster && setup.scenario !== "dummy" });
-  const ally = npc("ally", "Союзник Лис", { x: 2, y: 3 }, "party");
+  const ally = npc("ally", "Союзник Лис", { ...ALLY_START }, "party");
   if (setup.ally !== "fighter") ally.hp = Math.max(1, Math.floor(ally.maxHp / 2));
   ally.opportunity = false;
-  const guard = npc("guard", setup.scenario === "dummy" ? "Манекен" : "Учебный страж", setup.scenario === "duel" ? { x: 7, y: 6 } : { x: 8, y: 3 }, "enemy"); guard.dummy = setup.scenario === "dummy";
-  const actors = setup.ally === "none" ? [player, guard] : [player, ally, guard];
-  if (setup.scenario !== "duel") { const caster = npc("caster", setup.scenario === "dummy" ? "Второй манекен" : "Учебный чародей", { x: 9, y: 6 }, "enemy", true); caster.dummy = setup.scenario === "dummy"; actors.push(caster); }
+  const actors = setup.ally === "none" ? [player] : [player, ally];
+  const picked = chosenFoes(hero, setup);
+  if (picked.length) {
+    const seen = new Map<string, number>();
+    picked.forEach((foe, index) => actors.push(rosterActor(player, foe, index, seen)));
+  } else {
+    const guard = npc("guard", setup.scenario === "dummy" ? "Манекен" : "Учебный страж", setup.scenario === "duel" ? { x: 7, y: 6 } : { x: 8, y: 3 }, "enemy"); guard.dummy = setup.scenario === "dummy";
+    actors.push(guard);
+    if (setup.scenario !== "duel") { const caster = npc("caster", setup.scenario === "dummy" ? "Второй манекен" : "Учебный чародей", { x: 9, y: 6 }, "enemy", true); caster.dummy = setup.scenario === "dummy"; actors.push(caster); }
+  }
   const state: TacticalState = { version: 1, setup, actors, order: [], cursor: 0, round: 1, status: "active", log: [], hint: "Выберите действие и цель. В журнале раскрывается каждый расчёт.", autoReactions: true };
   for (const actor of actors) {
     const die = roller("1d20", `Инициатива: ${actor.name}`); actor.initiative += die;
@@ -184,7 +229,7 @@ function beginTurn(state: TacticalState, actor: TacticalActor, hero: Character) 
   for (const row of state.actors) row.slotSpent = false;
   actor.turns++; expire(state, actor, "start"); actor.pf = pfRound(actor.pf).state; actor.dnd = dndRound(actor.dnd).state; actor.diagonals = 0; actor.disengaged = false; actor.slotSpent = false;
   actor.escapeLocked = false;
-  actor.extraActionAvailable = false; actor.surgeUsed = false;
+  actor.extraActionAvailable = false; actor.surgeUsed = false; actor.bonusLeveled = false;
   actor.lightAttacks = 0; actor.lightExtraUsed = false; actor.weaponSwapUsed = false;
   actor.move = Math.max(0, actor.speed - effect(actor, "cold"));
   if (actor.hp > 0) addLog(state, `Ход · ${actor.name}`, hero.system === "pf2e" ? "Три действия и реакция обновились. Здоровье и ячейки не восстановились." : "Действие, бонусное действие, реакция и движение обновились. Здоровье и ячейки не восстановились.", "turn");
@@ -203,11 +248,11 @@ function spend(actor: TacticalActor, hero: Character, cost: number, bonus = fals
   if (hero.system === "pf2e") { requireRule(actor.pf.actions >= cost, `Нужно действий: ${cost}; осталось ${actor.pf.actions}.`); actor.pf.actions -= cost; }
   else if (bonus) { requireRule(actor.dnd.bonus, "Бонусное действие уже потрачено."); actor.dnd.bonus = false; }
   else if (attacking) {
-    const cap = actor.id === "hero" ? trainingStats(hero).perAction : 1;
+    const cap = actor.id === "hero" ? trainingStats(hero).perAction : Math.max(1, actor.strikes ?? 1);
     if (!actor.dnd.action && actor.extraActionAvailable) { actor.extraActionAvailable = false; actor.dnd = { ...actor.dnd, action: true, attacks: 0 }; }
     requireRule(actor.dnd.action, "Атаки этого хода закончены или основное действие уже потрачено."); actor.dnd = spendAttack(actor.dnd, cap).state;
   } else if (actor.dnd.action && actor.dnd.attacks === 0) actor.dnd.action = false;
-  else if (!magic && actor.extraActionAvailable) actor.extraActionAvailable = false;
+  else if (actor.extraActionAvailable && (!magic || rules2014(hero))) actor.extraActionAvailable = false;
   else throw new Error(magic && actor.extraActionAvailable ? "Всплеском действий нельзя взять магическое действие." : "Основное действие уже занято атакой или потрачено.");
 }
 
@@ -279,23 +324,27 @@ function attack(state: TacticalState, hero: Character, from: TacticalActor, targ
     requireRule(!effect(from, "restrained"), "Вы скованы: сначала освободитесь.");
   }
   const weapon = baseWeapon && weaponGrip(baseWeapon, swapping ? 1 : from.grip);
-  const ranged = spell ? true : weapon?.ranged ?? Boolean(from.caster);
-  const reach = spell?.range ?? (ranged ? weapon?.range ?? 60 : weapon?.reach ?? 5);
   const distance = gridDistance(from.pos, target.pos, hero.system), sight = lineOfSight(map, from.pos, target.pos);
+  const meleeReach = weapon?.reach ?? from.reach ?? 5;
+  const shooting = !spell && !weapon && Boolean(from.caster) && distance > meleeReach;
+  const ranged = spell ? true : weapon?.ranged ?? shooting;
+  const reach = spell?.range ?? (ranged ? weapon?.range ?? from.range ?? 60 : meleeReach);
   requireRule(target.hp > 0 && target.team !== from.team, "Нужна живая враждебная цель.");
   requireRule(distance <= reach, `До цели ${distance} футов; дальность ${reach}.`); requireRule(sight.visible, "Стена перекрывает линию атаки.");
   requireRule(!weapon?.limited || Boolean(spell), "Особый эффект этого оружия пока не поддерживается автоматически.");
   const isPf = hero.system === "pf2e";
-  const penalty = isPf && !reaction ? mapPenalty(from.pf.strikes, !spell && weapon?.agile) : 0;
+  const agileStrike = !spell && Boolean(weapon?.agile || (!weapon && from.agile && !shooting));
+  const penalty = isPf && !reaction ? mapPenalty(from.pf.strikes, agileStrike) : 0;
+  const nick = weaponNick(hero, weapon);
   if (!reaction && !spell) {
     if (extra) {
       const blocked = lightExtraBlock(hero, from, stats, weaponIndex);
       requireRule(!blocked, blocked);
-      if (!weapon?.nick) spend(from, hero, 1, true);
+      if (!nick) spend(from, hero, 1, true);
       from.lightExtraUsed = true;
-      addLog(state, "Дополнительная атака лёгким оружием", weapon?.nick ? "Рассечение (Nick): часть действия «Атака». Бонусное действие не потрачено." : "Потрачено бонусное действие.");
+      addLog(state, "Дополнительная атака лёгким оружием", nick ? "Рассечение: часть действия «Атака». Бонусное действие не потрачено." : "Потрачено бонусное действие.");
     } else if (isPf) {
-      const step = strike(from.pf, { agile: weapon?.agile }); requireRule(step.spent, step.note); from.pf = step.state;
+      const step = strike(from.pf, { agile: agileStrike }); requireRule(step.spent, step.note); from.pf = step.state;
     } else {
       spend(from, hero, 1, false, true);
       if (lightPair(hero, stats) && weapon?.light) from.lightAttacks = (from.lightAttacks ?? 0) | (1 << weaponIndex);
@@ -303,12 +352,12 @@ function attack(state: TacticalState, hero: Character, from: TacticalActor, targ
         from.activeWeapon = weaponIndex === 1 ? 1 : 0;
         from.weaponSwapUsed = true;
         from.opportunity = !ranged;
-        addLog(state, "Смена оружия", `${weapon!.name}: убрать прежнее оружие свободным взаимодействием и достать новое в составе атаки.`);
+        addLog(state, "Смена оружия", rules2014(hero) ? `${weapon!.name}: одно свободное взаимодействие за ход, вместе с атакой.` : `${weapon!.name}: убрать прежнее оружие свободным взаимодействием и достать новое в составе атаки.`);
       }
     }
   }
   if (spell && isPf) from.pf.strikes++;
-  const innate = spell ? spellNumbers(hero)?.attack ?? 0 : weapon?.attack ?? from.attack;
+  const innate = spell ? spellNumbers(hero)?.attack ?? 0 : weapon?.attack ?? (shooting ? from.rangedAttack ?? from.attack : from.attack);
   const strength = !spell && (weapon?.strengthAttack ?? !ranged);
   let bonus = innate + penalty + bonusFor(state, hero, from, roller, false, strength);
   const seen = actorSight(state, hero, from, target.pos), seenByTarget = actorSight(state, hero, target, from.pos);
@@ -338,7 +387,7 @@ function attack(state: TacticalState, hero: Character, from: TacticalActor, targ
   cue(state, { kind: spell ? spellVisual(spell.id) : ranged ? "arrow" : "strike", from: from.pos, to: target.pos, hit: actualHit });
   addLog(state, `${spell?.name ?? weapon?.name ?? "Атака"} · ${from.name}`, `к20 ${natural} ${fmt(bonus)} = ${natural + bonus} против КБ ${ac}${ranged && sight.cover ? `, в том числе укрытие +${sight.cover}` : ""}: ${actualHit ? critical ? "критическое попадание" : "попадание" : "промах"}${penalty ? `; штраф повторной атаки ${penalty}` : ""}${advantage !== disadvantage ? disadvantage ? "; помеха" : "; преимущество" : ""}${gripLabel}.`, "roll", { total: natural, formula: "1d20" });
   if (actualHit) {
-    const formula = spell ? spellDamage(spell, hero) : extra && weapon ? lightExtraDamage(hero, weapon) : damageFormula(weapon?.damage ?? from.damage);
+    const formula = spell ? spellDamage(spell, hero) : extra && weapon ? lightExtraDamage(hero, weapon) : damageFormula(weapon?.damage ?? (shooting ? from.rangedDamage ?? from.damage : from.damage));
     requireRule(formula, "Формула урона не поддерживается.");
     const turnKey = `${state.round}:${state.cursor}`;
     const allyAtTarget = state.actors.some(row => row.id !== from.id && row.team === from.team && row.hp > 0 && gridDistance(row.pos, target.pos, hero.system) <= 5);
@@ -402,7 +451,7 @@ export function movePreview(state: TacticalState, hero: Character, to: Cell, ste
   const path = findPath(map, actor.pos, to, occupied), cost = pathCost(map, path, hero.system, actor.diagonals);
   const speed = Math.max(0, actor.speed - effect(actor, "cold"));
   const budget = hero.system === "pf2e" ? step ? 5 : speed : actor.move;
-  const reason = state.status !== "active" ? "Бой завершён." : currentActor(state).id !== "hero" ? "Сейчас чужой ход." : !path.length || path.length === 1 ? "Нет свободного пути." : effect(actor, "grabbed") || effect(actor, "restrained") ? "Вы схвачены: сначала освободитесь." : effect(actor, "prone") ? "Сначала встаньте." : hero.system === "pf2e" && actor.pf.actions < 1 ? "Нет действия на перемещение." : step && path.some(cell => map.tiles[cell.y][cell.x] === "rubble") ? "Осторожный шаг не проходит по сложной местности." : cost.feet > budget ? `Путь ${cost.feet} футов; доступно ${budget}.` : "";
+  const reason = state.status !== "active" ? "Бой завершён." : currentActor(state).id !== "hero" ? "Сейчас чужой ход." : !path.length || path.length === 1 ? "Нет свободного пути." : effect(actor, "grabbed") || effect(actor, "restrained") ? "Вы схвачены: сначала освободитесь." : effect(actor, "prone") ? "Сначала встаньте." : hero.system === "pf2e" && actor.pf.actions < 1 ? "Нет действия на перемещение." : step && path.some(cell => difficult(map.tiles[cell.y][cell.x])) ? "Осторожный шаг не проходит по сложной местности." : cost.feet > budget ? `Путь ${cost.feet} футов; доступно ${budget}.` : "";
   return { path, feet: cost.feet, allowed: !reason, reason };
 }
 
@@ -431,7 +480,7 @@ function moveActor(state: TacticalState, hero: Character, actor: TacticalActor, 
   actor.diagonals = cost.diagonals;
   if (actor.effects.some(row => row.id === "hidden") && state.actors.some(enemy => enemy.team !== actor.team && enemy.hp > 0 && lineOfSight(map, actor.pos, enemy.pos).visible && lineOfSight(map, actor.pos, enemy.pos).cover === 0)) { actor.effects = actor.effects.filter(row => row.id !== "hidden"); addLog(state, "Выход из укрытия", `${actor.name} снова виден противникам.`); }
   for (const target of state.actors) target.effects = target.effects.filter(row => !["grabbed", "restrained"].includes(row.id) || row.source !== actor.id || gridDistance(target.pos, actor.pos, hero.system) <= 5);
-  addLog(state, `${actor.name} · перемещение`, `${cost.feet} футов до ${String.fromCharCode(65 + actor.pos.x)}${actor.pos.y + 1}. ${hero.system === "pf2e" ? "Диагонали чередуются: 5 и 10 футов." : "Клетка, включая диагональную, стоит 5 футов."} Завалы стоят вдвое дороже.`, "move");
+  addLog(state, `${actor.name} · перемещение`, `${cost.feet} футов до ${String.fromCharCode(65 + actor.pos.x)}${actor.pos.y + 1}. ${hero.system === "pf2e" ? "Диагонали чередуются: 5 и 10 футов." : "Клетка, включая диагональную, стоит 5 футов."} Завалы и заросли стоят вдвое дороже.`, "move");
 }
 
 export function spellArea(state: TacticalState, hero: Character, spell: TutorialSpell, point: Cell): Cell[] {
@@ -461,11 +510,15 @@ function cast(state: TacticalState, hero: Character, intent: Extract<TacticalInt
   requireRule(!(spell.kind === "shield" && actor.shieldSpent), "Магический щит уже использован для блока; нужна новая тренировка.");
   requireRule(!(spell.kind === "fortune" && actor.fortuneSpent), "Верный удар уже использован; действует временная невосприимчивость.");
   const font = hero.system === "pf2e" && spell.id === "heal" && (actor.font ?? 0) > 0;
-  if (spell.rank > 0) { requireRule((actor.slots[spell.rank] ?? 0) > 0 || font, "Ячейки первого круга закончились. Заговоры можно применять без ячеек."); requireRule(hero.system !== "dnd5e" || !actor.slotSpent, "В правилах 2024 года за один ход тратится ячейка только на одно заклинание."); }
+  if (spell.rank > 0) {
+    requireRule((actor.slots[spell.rank] ?? 0) > 0 || font, "Ячейки первого круга закончились. Заговоры можно применять без ячеек.");
+    if (hero.system === "dnd5e" && !rules2014(hero)) requireRule(!actor.slotSpent, "В правилах 2024 года за один ход тратится ячейка только на одно заклинание.");
+    if (rules2014(hero) && actor.slotSpent && (spell.bonus || actor.bonusLeveled)) requireRule(false, "В правилах 2014 года, если заклинание заняло бонусное действие, другим заклинанием в этот ход может быть только заговор.");
+  }
   if (spell.rank && actor.preparedSlots && !font) requireRule((actor.preparedSlots[spell.id] ?? 0) > 0, "Эта подготовленная ячейка уже потрачена. В PF каждое подготовленное заклинание занимает свою ячейку.");
   if (["sacred-flame", "magic-missile", "healing-word", "bless"].includes(spell.id) && hero.system === "dnd5e") requireRule(targets.every(target => actorSight(state, hero, actor, target.pos).visible), "Для этого заклинания нужно видеть цель.");
   spend(actor, hero, spell.cost, spell.bonus, false, true);
-  if (spell.rank > 0) { if (font) actor.font!--; else { actor.slots[spell.rank]--; if (actor.preparedSlots) actor.preparedSlots[spell.id]--; } actor.slotSpent = true; }
+  if (spell.rank > 0) { if (font) actor.font!--; else { actor.slots[spell.rank]--; if (actor.preparedSlots) actor.preparedSlots[spell.id]--; } actor.slotSpent = true; if (spell.bonus) actor.bonusLeveled = true; }
   if (hero.system === "pf2e" && effect(actor, "grabbed") && roller("1d20", "Чистая проверка сотворения в захвате, СЛ 5") < 5) { addLog(state, "Заклинание сорвано захватом", "Действия и ячейка потрачены, эффекта нет: чистая проверка ниже СЛ 5."); return; }
   addLog(state, `${spell.name} · сотворение`, `${hero.system === "pf2e" ? `${spell.cost} действия` : spell.bonus ? "Бонусное действие" : "Основное действие"}${spell.rank ? ", ячейка первого круга потрачена" : ", ячейка не нужна"}. ${spell.explanation}`, "spell");
   if (hero.system === "pf2e" && spell.kind !== "attack" && !area.length && spell.kind !== "bless") targets = targets.filter(target => {
@@ -561,7 +614,17 @@ function basicAction(state: TacticalState, hero: Character, action: Extract<Tact
       spend(actor, hero, 1, false, !isPf);
       const bonus = skillRows(hero).find(row => row.id === "athletics")?.mod ?? 0;
       let success = false, critical = false;
-      if (isPf) {
+      if (rules2014(hero)) {
+        const athletics = skillRows(hero).find(row => row.id === "athletics")?.mod ?? mod(hero.abilities.str);
+        const mine = roller("1d20", "Атлетика");
+        const foeAth = target.athletics ?? target.saves.str ?? 0;
+        const foeAcr = target.acrobatics ?? target.saves.dex ?? 0;
+        const useAcr = foeAcr > foeAth;
+        const foeMod = useAcr ? foeAcr : foeAth;
+        const theirs = roller("1d20", useAcr ? "Акробатика цели" : "Атлетика цели");
+        success = mine + athletics > theirs + foeMod;
+        addLog(state, "Состязание", `к20 ${mine} ${fmt(athletics)} = ${mine + athletics} против к20 ${theirs} ${fmt(foeMod)} = ${theirs + foeMod}: ${success ? "успех" : "провал"}. В правилах 2014 года это сравнение бросков, не спасбросок.`, "roll", { total: mine, formula: "1d20" });
+      } else if (isPf) {
         const penalty = mapPenalty(actor.pf.strikes++, true), die = roller("1d20", "Атлетика");
         const key = action.action === "trip" ? "ref" : "fort", dc = 10 + target.saves[key] - effect(target, "frightened");
         const adjusted = bonus + penalty - Math.max(effect(actor, "enfeebled"), effect(actor, "frightened"));
@@ -608,8 +671,9 @@ function npcTurn(state: TacticalState, hero: Character, npc: TacticalActor, roll
     if (count > 1) moveActor(state, hero, npc, path.slice(0, count), roller); return;
   }
   if (effect(npc, "grabbed")) { addLog(state, `${npc.name} связан захватом`, "В учебной логике удерживаемый противник не перемещается, но может атаковать рядом."); }
-  const sight = lineOfSight(map, npc.pos, target.pos), rangedReady = npc.caster && sight.visible && actorSight(state, hero, npc, target.pos).visible && gridDistance(npc.pos, target.pos, hero.system) <= 60;
-  if (!rangedReady && gridDistance(npc.pos, target.pos, hero.system) > 5 && !effect(npc, "grabbed") && (hero.system !== "pf2e" || npc.pf.actions > 0)) {
+  const shotRange = npc.range ?? 60;
+  const sight = lineOfSight(map, npc.pos, target.pos), rangedReady = npc.caster && sight.visible && actorSight(state, hero, npc, target.pos).visible && gridDistance(npc.pos, target.pos, hero.system) <= shotRange;
+  if (!rangedReady && gridDistance(npc.pos, target.pos, hero.system) > (npc.reach ?? 5) && !effect(npc, "grabbed") && (hero.system !== "pf2e" || npc.pf.actions > 0)) {
     const occupied = state.actors.filter(row => row.id !== npc.id && row.hp > 0).map(row => row.pos);
     const paths: Cell[][] = [];
     for (let y = target.pos.y - 1; y <= target.pos.y + 1; y++) for (let x = target.pos.x - 1; x <= target.pos.x + 1; x++) { const path = findPath(map, npc.pos, { x, y }, occupied); if (path.length) paths.push(path); }
@@ -618,6 +682,20 @@ function npcTurn(state: TacticalState, hero: Character, npc: TacticalActor, roll
     if (count > 1) { moveActor(state, hero, npc, path.slice(0, count), roller); if (hero.system === "pf2e") npc.pf.actions--; }
   }
   if (state.status !== "active") return;
+  if (npc.roster) {
+    const times = hero.system === "pf2e" ? Math.min(2, Math.max(0, npc.pf.actions)) : Math.max(1, npc.strikes ?? 1);
+    for (let n = 0; n < times && target.hp > 0 && npc.hp > 0 && state.status === "active"; n++) {
+      const dist = gridDistance(npc.pos, target.pos, hero.system);
+      const meleeReach = npc.reach ?? 5;
+      const sightNow = lineOfSight(map, npc.pos, target.pos);
+      const canMelee = meleeReach > 0 && dist <= meleeReach && sightNow.visible;
+      const canShoot = Boolean(npc.caster) && sightNow.visible && actorSight(state, hero, npc, target.pos).visible && dist <= (npc.range ?? 60);
+      if (!canMelee && !canShoot) break;
+      if (hero.system === "pf2e" && npc.pf.actions <= 0) break;
+      attack(state, hero, npc, target, roller);
+    }
+    return;
+  }
   if (npc.caster && lineOfSight(map, npc.pos, target.pos).visible && actorSight(state, hero, npc, target.pos).visible && gridDistance(npc.pos, target.pos, hero.system) <= 60) {
     if (hero.system === "pf2e" && npc.pf.actions < 2) return;
     addLog(state, "Учебный разряд", `${npc.name} атакует магией. Бросает не заклинатель, а цель: спасбросок ${hero.system === "pf2e" ? "Рефлексов" : "Ловкости"}.`, "spell");
@@ -650,7 +728,9 @@ export function executeTactical(hero: Character, previous: TacticalState, intent
     const skill = skillRows(hero).find(row => row.id === intent.skill) ?? (hero.system === "pf2e" && intent.skill === "perception" && derived && "perception" in derived ? { id: "perception", name: "Восприятие", mod: derived.perception.value } : undefined);
     requireRule(skill && Number.isInteger(intent.dc) && intent.dc >= 1 && intent.dc <= 99, "Выберите навык и СЛ от 1 до 99.");
     const bonus = derived?.skills[skill.id]?.value ?? skill.mod;
-    const sight = actorSight(state, hero, actor, state.actors.find(row => row.id === "guard")!.pos);
+    const focus = state.actors.find(row => row.id === "guard") ?? state.actors.find(row => row.team === "enemy");
+    requireRule(focus, "Нет цели для зрительной проверки.");
+    const sight = actorSight(state, hero, actor, focus.pos);
     requireRule(!intent.visual || sight.visible, "Зрительная проверка невозможна: цель не видна. Это не запрет слушать или искать другим чувством.");
     const first = roller("1d20", `${skill.name}: учебная проверка`);
     const natural = intent.visual && skill.id === "perception" && sight.dimPerception ? Math.min(first, roller("1d20", "Помеха зрительной Внимательности")) : first;
@@ -674,7 +754,7 @@ export function executeTactical(hero: Character, previous: TacticalState, intent
     } else {
       requireRule(hero.level >= 2 && (actor.dnd.resources.surge ?? 0) > 0 && !actor.surgeUsed, "Всплеск недоступен: нужен 2 уровень, использование и не чаще одного за ход.");
       actor.dnd.resources.surge--; actor.extraActionAvailable = true; actor.surgeUsed = true;
-      addLog(state, "Всплеск действий", "Дополнительное действие доступно до конца хода. Его нельзя тратить на магическое действие."); cue(state, { kind: "ward", from: actor.pos, to: actor.pos });
+      addLog(state, "Всплеск действий", rules2014(hero) ? "Дополнительное действие доступно до конца хода. Им можно и атаковать, и сотворить заклинание." : "Дополнительное действие доступно до конца хода. Его нельзя тратить на магическое действие."); cue(state, { kind: "ward", from: actor.pos, to: actor.pos });
     }
     return state;
   }
