@@ -280,6 +280,8 @@ export interface Character {
   death?: DeathTrack;
   /** Один шаг отмены урона, лечения и оплаты. Журнал бросков сюда не входит. */
   undo?: PlayUndo | null;
+  /** Лист до последнего повышения уровня. Портрет и журнал бросков сюда не кладутся. */
+  levelUndo?: Character;
 }
 
 export interface RollEntry {

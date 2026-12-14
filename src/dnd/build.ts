@@ -110,7 +110,7 @@ export function slotsForProgress(progress: DndProgress, level: number): Slot[] {
   return slots;
 }
 
-export function deriveProgress(progress: DndProgress, items: ItemInst[], conditions: Record<string, number>, flags: string[], level: number, effects: StructuredEffect[] = [], hpBonus = 0): DndDerived {
+export function deriveProgress(progress: DndProgress, items: ItemInst[], conditions: Record<string, number>, flags: string[], level: number, effects: StructuredEffect[] = [], hpBonus = 0, hpRolls?: number[]): DndDerived {
   const issues: Issue[] = [];
   const scores = { ...progress.base };
   const skills = new Map<string, "untrained" | "proficient" | "expertise">();
@@ -178,7 +178,8 @@ export function deriveProgress(progress: DndProgress, items: ItemInst[], conditi
     toggles: new Set(progress.toggles),
     unarmored: progress.classId === "barbarian" ? "barbarian" : progress.classId === "monk" ? "monk" : "none",
     issues,
-    averageHp: true,
+    averageHp: !hpRolls?.length,
+    hpRolls,
     effects,
     hpBonus,
     edition: progress.edition ?? "dnd-2024",
@@ -283,7 +284,7 @@ function deriveNumbers(input: NumberInput): DndDerived {
   if (tough) hp += level * 2;
   hp += input.hpBonus ?? 0;
   const hpParts = [`(кость ${die} + Телосложение ${fmt(con)})`];
-  if (level > 1) hpParts.push(`(${average} + Телосложение ${fmt(con)}) × ${level - 1}`);
+  if (level > 1) hpParts.push(input.averageHp ? `(${average} + Телосложение ${fmt(con)}) × ${level - 1}` : `кости хитов дальше и Телосложение ${fmt(con)} на каждом уровне`);
   if (tough) hpParts.push(`Живучесть ${level * 2}`);
 
   const armor = input.items.find((item) => item.kind === "armor" && item.equipped);
@@ -486,7 +487,8 @@ export function sheetDnd(character: Character, level = character.level): DndDeri
   const edition = character.rules?.edition === "dnd-2014" ? "dnd-2014" : character.dnd.edition ?? "dnd-2024";
   const progress = { ...character.dnd, edition };
   const hardy = character.tough ? level : 0;
-  return deriveProgress(progress, character.items, character.conditionValues, character.conditions, level, effectsFrom(character), (character.hpBonus ?? 0) + hardy);
+  const rolls = level === character.level && character.hpRolls.length > 0 ? character.hpRolls : undefined;
+  return deriveProgress(progress, character.items, character.conditionValues, character.conditions, level, effectsFrom(character), (character.hpBonus ?? 0) + hardy, rolls);
 }
 
 export function snapshotDnd(character: Character): Character {

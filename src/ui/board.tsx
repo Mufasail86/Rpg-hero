@@ -6,6 +6,7 @@ import { VERSATILE } from "../data/versatile";
 import { sheetDnd } from "../dnd/build";
 import { attackName, checkName, damageName, parseDamageFormula, rememberRoll, rollCheck, rollDamage, saveName, type SheetRollResult } from "../play/sheet-roll";
 import { conditionList } from "../create";
+import { undoLevelUp } from "../levelup";
 import { armorClass, initiativeOf, saveMod, skillRows, speedOf, xpToNext } from "../rules";
 import {
   ABILITIES,
@@ -191,6 +192,16 @@ export function CharacterBoard({ character, commit, hints = false }: { character
           ))}
         </div>
       </header>
+      <div className="board-rise">
+        <button type="button" className="btn primary" data-testid="open-level-up" disabled={character.level >= 20} onClick={() => go(`#/c/${character.id}/level-up`)}>
+          Повысить уровень
+        </button>
+        {character.levelUndo && (
+          <button type="button" className="text-btn" data-testid="undo-level-up" onClick={() => commit(undoLevelUp(character))}>
+            Отменить последнее повышение
+          </button>
+        )}
+      </div>
       <RollStrip rolls={character.rolls} />
       <div className="board-carry">
         <HeroCarry character={character} />

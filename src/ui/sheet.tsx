@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CLASSES as CL5, GENERAL_FEATS, SKILLS as SK5 } from "../data/dnd5e";
+import { GENERAL_FEATS, SKILLS as SK5 } from "../data/dnd5e";
 import { rulesCatalog } from "../data/catalog";
 import { RANK_NAME } from "../data/pf2e";
 import { isDevotionSpell } from "../data/champion-devotion";
@@ -8,9 +8,7 @@ import { dndCoinPounds, exchange, formatCoins, parsePurse, pay, pfCoinBulk, tota
 import { deathSave, emptyDeath, endTurn, pfRestHeal, previewDamage, previewHeal, recoveryCheck, type Body, type HarmPreview } from "../play/vitality";
 import {
   abilityMod,
-  applyLevelUp,
   attackFor,
-  canLevel,
   classDc,
   hpMax,
   initiativeOf,
@@ -48,6 +46,8 @@ import { KNOWN_SUBCLASSES, sheetDnd, subclassIdOf } from "../dnd/build";
 import { rulesOf } from "../data/editions";
 import { RulesPanel } from "./rules";
 import { useHints } from "./beginner";
+import { LevelUpPage } from "./level-up";
+import { undoLevelUp } from "../levelup";
 import { PlayNow } from "./play-now";
 import { planForCharacter, SkillPicks } from "./skill-guide";
 
@@ -75,7 +75,7 @@ export function Sheet({
   onChange: (character: Character) => void;
   onDelete: () => void;
 }) {
-  const title = panel === "now" ? "Играю сейчас" : panel === "skill-picks" ? "Какие навыки брать" : panel === "growth" ? "Развитие" : panel === "combat" ? "Бой" : panel === "notes" ? "Заметки" : panel === "rules" ? "Редакция" : panel === "feats" ? "Черты" : panel === "reminder" ? "Памятка" : PANELS.find((item) => item[0] === panel)?.[1] ?? character.name;
+  const title = panel === "now" ? "Играю сейчас" : panel === "skill-picks" ? "Какие навыки брать" : panel === "level-up" ? "Повышение уровня" : panel === "growth" ? "Развитие" : panel === "combat" ? "Бой" : panel === "notes" ? "Заметки" : panel === "rules" ? "Редакция" : panel === "feats" ? "Черты" : panel === "reminder" ? "Памятка" : PANELS.find((item) => item[0] === panel)?.[1] ?? character.name;
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [hints, toggleHints] = useHints();
 
@@ -120,9 +120,10 @@ export function Sheet({
           {panel === "skill-picks" && <SkillPicks system={character.system} plan={planForCharacter(character)} />}
           {panel === "now" && <PlayNow character={character} />}
           {panel === "growth" && (character.dnd ? <DndAdvance character={character} onChange={commit} /> : <AdvancePanel character={character} onChange={commit} />)}
+          {panel === "level-up" && <LevelUpPage character={character} onChange={commit} />}
           {panel === "combat" && (character.system === "dnd5e" ? <DndCombatPanel character={character} onChange={commit} /> : <CombatTracker character={character} onChange={commit} />)}
-          {panel && !["abilities", "skills", "hp", "inventory", "xp", "hero", "spells", "feats", "reminder", "dice", "notes", "growth", "combat", "rules", "skill-picks", "now"].includes(panel) && <p>Такого раздела нет.</p>}
-          {panel !== "skill-picks" && panel !== "now" && (confirmDelete ? (
+          {panel && !["abilities", "skills", "hp", "inventory", "xp", "hero", "spells", "feats", "reminder", "dice", "notes", "growth", "combat", "rules", "skill-picks", "now", "level-up"].includes(panel) && <p>Такого раздела нет.</p>}
+          {panel !== "skill-picks" && panel !== "now" && panel !== "level-up" && (confirmDelete ? (
             <div className="row">
               <button type="button" className="btn danger" onClick={onDelete}>Удалить насовсем</button>
               <button type="button" className="btn" onClick={() => setConfirmDelete(false)}>Оставить</button>
@@ -806,33 +807,10 @@ function Inventory({ character, commit }: { character: Character; commit: (next:
 
 function Experience({ character, commit }: { character: Character; commit: (next: Character) => void }) {
   const need = xpToNext(character);
-  const [mode, setMode] = useState<"average" | "roll">("average");
-  const [boosts, setBoosts] = useState<Ability[]>([]);
   const [asiMode, setAsiMode] = useState<"two" | "pair" | "feat">("two");
   const [asiA, setAsiA] = useState<Ability>("str");
   const [asiB, setAsiB] = useState<Ability>("dex");
   const [featId, setFeatId] = useState("asi");
-  const nextLevel = character.level + 1;
-  const wantsBoosts = character.system === "pf2e" && [5, 10, 15, 20].includes(nextLevel);
-  function level() {
-    if (!canLevel(character)) return;
-    if (wantsBoosts && boosts.length !== 4) return;
-    const roll = mode === "average" ? "average" : 1 + Math.floor(Math.random() * character.hitDie);
-    let next = applyLevelUp(character, roll, boosts);
-    if (next.system === "dnd5e" && next.level === 3) {
-      const cls = CL5.find((item) => item.id === next.classId);
-      if (cls && !next.features.some((feature) => feature.name === cls.subclass.name)) {
-        next = { ...next, subclassName: cls.subclass.name, features: [...next.features, { name: cls.subclass.name, info: cls.subclass.info }] };
-      }
-      if (next.dnd && !next.dnd.subclassId && next.subclassName) {
-        const id = subclassIdOf(next.subclassName);
-        if (id && id !== "other") next = { ...next, dnd: { ...next.dnd, subclassId: id } };
-      }
-    }
-    if (next.system === "dnd5e" && [4, 8, 12, 16, 19].includes(next.level)) next = { ...next, pendingAsi: true };
-    commit(next);
-    setBoosts([]);
-  }
   function applyAsi() {
     const abilities = { ...character.abilities };
     const cap = (ability: Ability, delta: number) => {
@@ -880,27 +858,16 @@ function Experience({ character, commit }: { character: Character; commit: (next
           </select>
         </label>
       )}
-      {character.system === "dnd5e" && (
-        <div className="seg">
-          <button type="button" className={`pill ${mode === "average" ? "on" : ""}`} onClick={() => setMode("average")}>Средние хиты</button>
-          <button type="button" className={`pill ${mode === "roll" ? "on" : ""}`} onClick={() => setMode("roll")}>Бросок кости</button>
-        </div>
-      )}
-      {wantsBoosts && !character.progress && (
-        <div className="wrap">
-          {ABILITIES.map((ability) => (
-            <button key={ability} type="button" className={`pill ${boosts.includes(ability) ? "on" : ""}`} onClick={() => setBoosts((prev) => prev.includes(ability) ? prev.filter((item) => item !== ability) : prev.length >= 4 ? prev : [...prev, ability])}>
-              {ABILITY_SHORT[ability]}
-            </button>
-          ))}
-        </div>
-      )}
-      {character.progress || character.dnd ? (
-        <button type="button" className="btn" data-testid="open-growth" onClick={() => go(`#/c/${character.id}/growth`)}>Что нового на этом уровне</button>
-      ) : (
-      <button type="button" className="btn primary" disabled={!canLevel(character) || (wantsBoosts && boosts.length !== 4)} onClick={level}>
+      <button type="button" className="btn primary" data-testid="open-level-up" disabled={character.level >= 20} onClick={() => go(`#/c/${character.id}/level-up`)}>
         Повысить уровень
       </button>
+      {character.levelUndo && (
+        <button type="button" className="text-btn" data-testid="undo-level-up" onClick={() => commit(undoLevelUp(character))}>
+          Отменить последнее повышение
+        </button>
+      )}
+      {(character.progress || character.dnd) && (
+        <button type="button" className="text-btn" data-testid="open-growth" onClick={() => go(`#/c/${character.id}/growth`)}>Что уже выбрано по уровням</button>
       )}
       {character.pendingAsi && (
         <div className="card stack">
