@@ -1281,6 +1281,50 @@ select {
 .tactical-map-scroll { overflow: auto; max-width: 100%; background: #171e23; border: 1px solid #465258; border-radius: 4px; scrollbar-gutter: stable; }
 .tactical-map { position: relative; display: grid; width: max-content; margin: 0 auto; isolation: isolate; background-color: #333c3f; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
 .tactical-cell { position: relative; width: var(--cell); height: var(--cell); padding: 0; margin: 0; border: 0; border-right: 1px solid #ffffff40; border-bottom: 1px solid #ffffff40; border-radius: 0; background: transparent; }
+.tactical-map.painted { background-image: none; }
+.tactical-map.clearing { background-color: #1b3a22; }
+.tactical-map.clearing .tactical-cell.floor { background: radial-gradient(circle at 30% 30%, #8fce73 0 12%, transparent 13%), linear-gradient(#3f7d3b, #2c5c2c); }
+.tactical-map.clearing .tactical-cell.wall { background: radial-gradient(circle at 50% 42%, #2f6a32 0 34%, #6a4324 36% 48%, #24160e 50%); }
+.tactical-map.clearing .tactical-cell.brush { background: repeating-linear-gradient(90deg, #1f5a28 0 3px, #143c1c 3px 7px); }
+.tactical-map.clearing .tactical-cell.rubble { background: radial-gradient(circle at 30% 60%, #6d7a3a 0 18%, transparent 19%), linear-gradient(#4d6230, #31421f); }
+.tactical-map.clearing .tactical-cell.table { background: linear-gradient(#8a5a32, #4a2e16); }
+.tactical-map.clearing .tactical-cell.rune { background: #2a6840; }
+.tactical-map.corridor { background-color: #24262b; }
+.tactical-map.corridor .tactical-cell.floor { background: repeating-linear-gradient(90deg, #5c6168 0 8px, #4e545b 8px 9px), linear-gradient(#6a7078, #555b63); }
+.tactical-map.corridor .tactical-cell.wall { background: repeating-linear-gradient(#3a3e46 0 6px, #2a2e34 6px 8px); }
+.tactical-map.corridor .tactical-cell.table { background: linear-gradient(#8d7048, #5c4630); }
+.tactical-map.corridor .tactical-cell.rubble { background: radial-gradient(circle at 40% 40%, #9aa0a6 0 16%, transparent 17%), #4a4e54; }
+.tactical-map.corridor .tactical-cell.brush { background: #3d4a38; }
+.tactical-map.corridor .tactical-cell.rune { background: #5a6270; }
+.tactical-map.cave { background-color: #1a242c; }
+.tactical-map.cave .tactical-cell.floor { background: radial-gradient(circle at 70% 30%, #4e6270 0 20%, transparent 21%), linear-gradient(#3a4a56, #2a3842); }
+.tactical-map.cave .tactical-cell.wall { background: radial-gradient(circle at 40% 40%, #4a5560 0 30%, #1a2228 32%); }
+.tactical-map.cave .tactical-cell.table { background: linear-gradient(#7d8b86, #3e4c48); }
+.tactical-map.cave .tactical-cell.brush { background: repeating-linear-gradient(45deg, #2f4a3c 0 4px, #24382e 4px 8px); }
+.tactical-map.cave .tactical-cell.rubble { background: radial-gradient(circle at 50% 50%, #6a6458 0 18%, #323830 20%); }
+.tactical-map.cave .tactical-cell.rune { background: #314858; }
+.tactical-map.ruins { background-color: #3a342c; }
+.tactical-map.ruins .tactical-cell.floor { background: linear-gradient(#c4b49a 0 40%, #8ea36a 40% 100%); }
+.tactical-map.ruins .tactical-cell.wall { background: repeating-linear-gradient(90deg, #a89078 0 7px, #8c7460 7px 9px); }
+.tactical-map.ruins .tactical-cell.table { background: linear-gradient(#d9cbb6, #7d6a56); }
+.tactical-map.ruins .tactical-cell.brush { background: repeating-linear-gradient(90deg, #6d8a48 0 3px, #4e6834 3px 6px); }
+.tactical-map.ruins .tactical-cell.rubble { background: radial-gradient(circle at 35% 40%, #b7a48c 0 20%, #6e6254 22%); }
+.tactical-map.ruins .tactical-cell.rune { background: #8ea36a; }
+.arena-foe-picker { display: grid; gap: 10px; margin: 8px 0 16px; }
+.arena-foe-picker h2 { font-size: 18px; }
+.arena-foe-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.arena-foe-list { display: grid; gap: 8px; max-height: 320px; overflow: auto; }
+.arena-foe-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: var(--well); }
+.arena-foe-row b { display: block; }
+.arena-foe-row small { color: var(--muted); }
+.arena-foe-row .btn, .arena-foe-picked .btn { min-height: 44px; }
+.arena-foe-picked { display: flex; flex-wrap: wrap; gap: 8px; }
+.tactical-terrain { flex-basis: 100%; }
+.tactical-terrain p { margin: 4px 0; }
+@media (max-width: 600px) {
+  .arena-foe-filters { grid-template-columns: minmax(0, 1fr); }
+  .arena-foe-row { align-items: stretch; flex-direction: column; }
+}
 .tactical-cell::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .tactical-cell.in-range::after { background: #42c9ba29; }
 .tactical-cell.path::after { background: #43d5ad50; outline: 1px dashed #a8ffda; outline-offset: -3px; }
@@ -1456,7 +1500,10 @@ body:has(.tactical-app) .quickbar { display: none; }
 .tactical-extra-action { display: flex; align-items: center; gap: 6px; min-height: 22px; margin-top: 10px; font-size: 12px; color: var(--muted); }
 .tactical-extra-action.available { color: #70dfb7; }
 .tactical-slot-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
-@media (min-width: 1180px) { .tactical-turn-meters.dnd { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1180px) {
+  .tactical-turn-meters.dnd { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tactical-layout .tactical-turn-meters.dnd { grid-template-columns: 1fr 1fr; }
+}
 .tactical-simple .tactical-tabs { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); }
 .tactical-simple .tactical-tabs button { min-height: 52px; }
 .tactical-simple .tactical-initiative button { flex: 0 0 auto; min-width: 140px; padding: 6px 10px; }
