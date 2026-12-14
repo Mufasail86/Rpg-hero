@@ -34,6 +34,7 @@ import {
   uid,
 } from "../types";
 import { CharacterBoard, FeatsPage } from "./board";
+import { PrintSheet } from "./print-sheet";
 import { go, Info } from "./common";
 import { ReminderPane } from "./quickbar";
 import { DicePanel } from "./dice";
@@ -132,6 +133,7 @@ export function Sheet({
           ))}
         </main>
       )}
+      <PrintSheet character={character} />
     </div>
   );
 }
