@@ -17,6 +17,7 @@ import {
   uid,
 } from "../types";
 import { portraitSrc } from "./art";
+import { HeroCarry } from "./share";
 import { CropDialog } from "./lightbox";
 import { go, useInfo } from "./common";
 import { sheetDerived } from "./remaster";
@@ -190,6 +191,9 @@ export function CharacterBoard({ character, commit, hints = false }: { character
         </div>
       </header>
       <RollStrip rolls={character.rolls} />
+      <div className="board-carry">
+        <HeroCarry character={character} />
+      </div>
 
       <div className="board-meta">
         <Field label={pf ? "Народ" : "Вид"} value={character.ancestryName} onOpen={() => tell(character.ancestryName, character.ancestryInfo || "Народ листа.")} />
