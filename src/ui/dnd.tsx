@@ -8,7 +8,7 @@ import { DevelopmentPlanner } from "./development";
 import { hpMax, refreshSlots } from "../rules";
 import type { Ability, Character, DndCombat, FeatInst, FeatureInst, ItemInst, StructuredEffect } from "../types";
 import { ABILITY_NAME, fmt, uid } from "../types";
-import { useCompact } from "./common";
+import { go, useCompact } from "./common";
 import { LevelWizard } from "./beginner";
 import { advicePicks, planForCharacter } from "./skill-guide";
 
@@ -155,7 +155,7 @@ export function DndAdvance({ character, onChange }: { character: Character; onCh
         onRemove={(id) => commit({ ...character, dnd: { ...progress, choices: progress.choices.filter((choice) => choice.id !== id) } })}
         advice={advicePicks(planForCharacter(character))}
       />
-      <button type="button" className="btn primary" data-testid="dnd-level-up" disabled={character.level >= 20} onClick={() => applyLevel(character.level + 1, false)}>
+      <button type="button" className="btn primary" data-testid="dnd-level-up" disabled={character.level >= 20} onClick={() => go(`#/c/${character.id}/level-up`)}>
         Повысить уровень
       </button>
       <label className="field">

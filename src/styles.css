@@ -545,6 +545,7 @@ body:has(.board-app),
   grid-auto-rows: auto;
   grid-template-areas:
     "head"
+    "rise"
     "roll"
     "carry"
     "meta"
@@ -556,6 +557,8 @@ body:has(.board-app),
     "hint";
 }
 .board-head { grid-area: head; }
+.board-rise { grid-area: rise; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.board-rise .btn { flex: 1 1 12rem; }
 .character-board .sheet-roll { grid-area: roll; }
 .board-carry { grid-area: carry; }
 .board-meta { grid-area: meta; }
@@ -1027,6 +1030,7 @@ button.strike-damage { color: var(--gold); font-weight: 650; }
     align-items: start;
     grid-template-areas:
       "head head"
+      "rise rise"
       "roll roll"
       "carry carry"
       "meta meta"
@@ -1530,3 +1534,28 @@ body:has(.tactical-app) .quickbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
 /* Обёртка лёгких картинок главного экрана не меняет раскладку */
 .banner-art picture, .cast-portrait picture { display: contents; }
+.level-up-wizard { max-width: 40rem; }
+.level-up-gains { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.level-up-gains li { line-height: 1.35; }
+.level-up-gains details { margin-top: 4px; }
+.level-up-nav { display: flex; gap: 8px; }
+.level-up-nav .btn { flex: 1 1 0; }
+.level-up-wizard .advise-row { text-align: left; width: 100%; }
+.level-up-wizard select, .level-up-wizard input { width: 100%; }
+@media (max-width: 899px) {
+  .level-up-nav {
+    position: sticky;
+    bottom: calc(104px + env(safe-area-inset-bottom));
+    z-index: 3;
+    background: var(--paper);
+    padding: 8px 0;
+  }
+  .level-up-wizard { margin-bottom: 12px; }
+}
+@media (max-width: 420px) {
+  .level-up-nav { flex-direction: column; }
+  .board-rise .btn { flex-basis: 100%; }
+}
+@media print {
+  .board-rise { display: none; }
+}

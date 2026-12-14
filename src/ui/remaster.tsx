@@ -7,7 +7,7 @@ import { rulesCatalog } from "../data/catalog";
 import type { Character, CombatState, ItemInst, Placement, StructuredEffect } from "../types";
 import { fmt, uid } from "../types";
 import { hpMax, refreshSlots, spellCountText } from "../rules";
-import { useCompact } from "./common";
+import { go, useCompact } from "./common";
 import { PickList } from "./feat-picker";
 import { levelAdvice } from "../data/build-advice";
 import { developmentAdvice } from "../data/development";
@@ -116,11 +116,6 @@ export function AdvancePanel({ character, onChange }: { character: Character; on
     next.hpCurrent = hpMax(next);
     onChange(next);
     setView(nextLevel);
-  }
-
-  function levelUp() {
-    if (character.xp < 1000 || character.level >= 20) return;
-    applyLevel(character.level + 1, true);
   }
 
   function addEntry() {
@@ -282,7 +277,7 @@ export function AdvancePanel({ character, onChange }: { character: Character; on
           <p className="tiny">Текущий лист остаётся {character.level} уровня. Опыт не списан.</p>
         </div>
       )}
-      <button type="button" className="btn primary" data-testid="level-up" disabled={character.xp < 1000 || character.level >= 20} onClick={levelUp}>
+      <button type="button" className="btn primary" data-testid="level-up" disabled={character.level >= 20} onClick={() => go(`#/c/${character.id}/level-up`)}>
         Повысить уровень
       </button>
       <label className="field">
