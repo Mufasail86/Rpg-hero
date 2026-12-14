@@ -17,6 +17,7 @@ import {
   uid,
 } from "../types";
 import { portraitSrc } from "./art";
+import { printHeroSheet } from "../print/sheet";
 import { HeroCarry } from "./share";
 import { CropDialog } from "./lightbox";
 import { go, useInfo } from "./common";
@@ -193,6 +194,9 @@ export function CharacterBoard({ character, commit, hints = false }: { character
       <RollStrip rolls={character.rolls} />
       <div className="board-carry">
         <HeroCarry character={character} />
+        <button type="button" className="btn print-open" data-testid="print-hero" onClick={printHeroSheet}>
+          Распечатать / PDF
+        </button>
       </div>
 
       <div className="board-meta">
